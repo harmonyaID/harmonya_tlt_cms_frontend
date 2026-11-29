@@ -119,6 +119,7 @@ export interface FormUploadFileWithActionPreviewLogicProps {
     columnSizeImg?: string
 
     nameInput?: string
+    recommendedSize?: string
 }
 
 // Modal With Action Form CRUD

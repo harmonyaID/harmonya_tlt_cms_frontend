@@ -139,6 +139,7 @@ const ExpTypeMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                     isUseHook={false}
                                                     isPreview={false}
                                                     accept="image/*"
+                                                    recommendedSize="1200 x 675px"
                                                     actions={{
                                                         onChange: (
                                                             _,
@@ -205,6 +206,7 @@ const ExpTypeMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                     isUseHook={false}
                                                     isPreview={false}
                                                     accept="image/*"
+                                                    recommendedSize="1620 x 275px"
                                                     actions={{
                                                         onChange: (
                                                             _,

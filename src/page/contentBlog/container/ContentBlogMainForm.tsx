@@ -433,7 +433,7 @@ const ContentBlogMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                     required
                                                     isUseHook={false}
                                                     isPreview={false}
-                                                    recommendedSize="1200 x 627 px"
+                                                    recommendedSize="1600 x 900px or 1200 x 675px"
                                                     accept="image/*"
                                                     actions={{
                                                         onChange: (

@@ -167,6 +167,7 @@ const IslandGuideTypeMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                     // label="Featured Image"
                                                     name="featuredImage"
                                                     required
+                                                    recommendedSize="1200 x 675px"
                                                     isUseHook={false}
                                                     isPreview={false}
                                                     accept="image/*"
@@ -233,6 +234,7 @@ const IslandGuideTypeMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                     // label="Banner Image"
                                                     name="banner"
                                                     required
+                                                    recommendedSize="1620 x 275px"
                                                     isUseHook={false}
                                                     isPreview={false}
                                                     accept="image/*"
