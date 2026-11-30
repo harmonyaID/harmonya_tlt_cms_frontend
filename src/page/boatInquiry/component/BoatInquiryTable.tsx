@@ -47,15 +47,7 @@ const BoatInquiryTable = ({
                     <TableThemeLogic
                         isLoading={__isLoading}
                         isNoWrap
-                        ths={[
-                            'Name',
-                            'Boat',
-                            'Ticket Info',
-                            'Departure',
-                            'Status',
-                            'Read',
-                            '',
-                        ]}
+                        ths={['Name', 'Boat', 'Ticket Info', 'Departure', '']}
                         tds={__list}>
                         {__list.map((vm, index) => {
                             return (
@@ -104,94 +96,91 @@ const BoatInquiryTable = ({
                                     <td>
                                         <TblPointData
                                             title="From Bali"
-                                            value={vm?.departureDateFromBali}
+                                            value={vm?.departureDate}
                                             className="mb-2"
                                         />
                                         <TblPointData
                                             title="From Lembongan"
-                                            value={
-                                                vm?.departureDateFromLembongan
-                                            }
+                                            value={vm?.returnDate}
                                             className="my-2"
                                         />
                                     </td>
-                                    <td>
-                                        <div className="hstack gap-2">
-                                            <BoatInquiryStatus
-                                                status={vm?.status}
-                                            />
-                                            {vm?.status?.id !== 3 && (
-                                                <BtnCircleEdit
-                                                    title="Edit Data"
-                                                    actions={{
-                                                        edit: (e) => {
-                                                            e.stopPropagation()
-                                                            actions?.__handleUpdateStatus(
-                                                                vm.id,
-                                                            )
-                                                        },
-                                                    }}
-                                                />
-                                            )}
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div className="hstack gap-2">
-                                            <TextTrueOrFalse
-                                                value={vm?.isRead}
-                                            />
-                                            {!vm.isRead && (
-                                                <BtnCircleEdit
-                                                    title="Edit Data"
-                                                    actions={{
-                                                        edit: (e) => {
-                                                            e.stopPropagation()
-                                                            actions?.__handleRead(
-                                                                vm.id,
-                                                            )
-                                                        },
-                                                    }}
-                                                />
-                                            )}
-                                        </div>
-                                    </td>
+                                    {/*<td>*/}
+                                    {/*    <div className="hstack gap-2">*/}
+                                    {/*        <BoatInquiryStatus*/}
+                                    {/*            status={vm?.status}*/}
+                                    {/*        />*/}
+                                    {/*        {vm?.status?.id !== 3 && (*/}
+                                    {/*            <BtnCircleEdit*/}
+                                    {/*                title="Edit Data"*/}
+                                    {/*                actions={{*/}
+                                    {/*                    edit: (e) => {*/}
+                                    {/*                        e.stopPropagation()*/}
+                                    {/*                        actions?.__handleUpdateStatus(*/}
+                                    {/*                            vm.id,*/}
+                                    {/*                        )*/}
+                                    {/*                    },*/}
+                                    {/*                }}*/}
+                                    {/*            />*/}
+                                    {/*        )}*/}
+                                    {/*    </div>*/}
+                                    {/*</td>*/}
+                                    {/*<td>*/}
+                                    {/*    <div className="hstack gap-2">*/}
+                                    {/*        <TextTrueOrFalse*/}
+                                    {/*            value={vm?.isRead}*/}
+                                    {/*        />*/}
+                                    {/*        {!vm.isRead && (*/}
+                                    {/*            <BtnCircleEdit*/}
+                                    {/*                title="Edit Data"*/}
+                                    {/*                actions={{*/}
+                                    {/*                    edit: (e) => {*/}
+                                    {/*                        e.stopPropagation()*/}
+                                    {/*                        actions?.__handleRead(*/}
+                                    {/*                            vm.id,*/}
+                                    {/*                        )*/}
+                                    {/*                    },*/}
+                                    {/*                }}*/}
+                                    {/*            />*/}
+                                    {/*        )}*/}
+                                    {/*    </div>*/}
+                                    {/*</td>*/}
                                     <td>
                                         <div className="hstack gap-2 justify-content-end">
-                                            {isTrash ? (
-                                                <TrashActionButtons
-                                                    selected={vm}
-                                                    actions={{
-                                                        restore:
-                                                            actions?.__handleChooseRestore,
-                                                        permanentRemove:
-                                                            actions?.__handleChoosePermanentRemove,
-                                                    }}
-                                                />
-                                            ) : (
-                                                <>
-                                                    <BtnCircleRemove
-                                                        actions={{
-                                                            remove: (e) => {
-                                                                e.stopPropagation()
-                                                                actions?.__handleChooseRemove(
-                                                                    vm,
-                                                                )
-                                                            },
-                                                        }}
-                                                    />
-
-                                                    <BtnCircleDetail
-                                                        actions={{
-                                                            onClick: (e) => {
-                                                                e.stopPropagation()
-                                                                actions?.__handleChooseDetail(
-                                                                    vm,
-                                                                )
-                                                            },
-                                                        }}
-                                                    />
-                                                </>
-                                            )}
+                                            {/*    {isTrash ? (*/}
+                                            {/*        <TrashActionButtons*/}
+                                            {/*            selected={vm}*/}
+                                            {/*            actions={{*/}
+                                            {/*                restore:*/}
+                                            {/*                    actions?.__handleChooseRestore,*/}
+                                            {/*                permanentRemove:*/}
+                                            {/*                    actions?.__handleChoosePermanentRemove,*/}
+                                            {/*            }}*/}
+                                            {/*        />*/}
+                                            {/*    ) : (*/}
+                                            {/*        <>*/}
+                                            {/*            <BtnCircleRemove*/}
+                                            {/*                actions={{*/}
+                                            {/*                    remove: (e) => {*/}
+                                            {/*                        e.stopPropagation()*/}
+                                            {/*                        actions?.__handleChooseRemove(*/}
+                                            {/*                            vm,*/}
+                                            {/*                        )*/}
+                                            {/*                    },*/}
+                                            {/*                }}*/}
+                                            {/*            />*/}
+                                            {/*        </>*/}
+                                            {/*    )}*/}
+                                            <BtnCircleDetail
+                                                actions={{
+                                                    onClick: (e) => {
+                                                        e.stopPropagation()
+                                                        actions?.__handleChooseDetail(
+                                                            vm,
+                                                        )
+                                                    },
+                                                }}
+                                            />
                                         </div>
                                     </td>
                                 </tr>

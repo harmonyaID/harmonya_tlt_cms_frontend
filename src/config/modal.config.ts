@@ -37,6 +37,9 @@ export const MDPSTabTLTTestimonialAdd = 'modalSettingPageTLTTestimonialAdd'
 export const MDPSTabTLTTestimonialRemove =
     'modalSettingPageTLTTestimonialRemove'
 
+export const MDBSTabAffiliateAdd = 'modalSettingBlogAffiliateAdd'
+export const MDBSTabAffiliateRemove = 'modalSettingBlogAffiliateRemove'
+
 export const MDPSTabMediaPartnerAdd = 'modalSettingPageMediaPartnerAdd'
 export const MDPSTabMediaPartnerRemove = 'modalSettingPageMediaPartnerRemove'
 
@@ -114,6 +117,13 @@ export const MDPropertySettingAmenitiesCategory =
 export const MDPropertySettingAmenitiesCategoryRemove =
     'modalPropertySettingAmenitiesCategoryRemove'
 
+export const MDPropertySettingFeature = 'modalPropertySettingFeature'
+
+export const MDPropertySettingFeatureRemove =
+    'modalPropertySettingFeatureRemove'
+
+export const MDPropertyPhotoForm = 'modalPropertyPhotoForm'
+
 // Property Form Request
 export const MDPropertyFormRequestRemove = 'modalPropertyInquiryRemove'
 
@@ -124,3 +134,12 @@ export const MDPSTabRedirectionRemove = 'modalRedirectionRemove'
 // Tracking Analytic
 export const MDPSTabTrackingAnalyticAdd = 'modalTrackingAnalyticAdd'
 export const MDPSTabTrackingAnalyticRemove = 'modalTrackingAnalyticRemove'
+
+// Notification
+export const MDPSTabNotificationAdd = 'modalNotificationAdd'
+export const MDPSTabNotificationRemove = 'modalNotificationemove'
+
+//Session
+export const MDAuthSessions = 'modalAuthSessions'
+export const MDAuthSessionsRemove = 'modalAuthSessionsRemove'
+export const MDAuthSessionsRemoveAll = 'modalAuthSessionsRemoveAll'

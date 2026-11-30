@@ -11,6 +11,7 @@ export const propertyMapFormAddress = (passData: Record<string, any> = {}) => ({
 })
 
 export const propertyMapFormRoom = (passData: Record<string, any> = {}) => ({
+    ...(passData?.id ? { id: passData.id } : {}),
     roomTypeId: passData?.roomType?.id || '',
     bedTypeId: passData?.bedType?.id || '',
     bedCount: passData.bedCount || '',
@@ -20,7 +21,7 @@ export const propertyMapFormRoom = (passData: Record<string, any> = {}) => ({
 
 export const propertyMapFormDesc = (passData: Record<string, any> = {}) => ({
     channel: passData.channel || '',
-    language: passData.language || '',
+    language: passData.language || 'en',
     title: passData.title || '',
     summary: passData.summary || '',
     theSpace: passData.theSpace || '',
@@ -37,6 +38,13 @@ export const propertyMapFormDesc = (passData: Record<string, any> = {}) => ({
     // theNeighborhood: passData.theNeighborhood || '',
     // theSpace: passData.theSpace || '',
     // title: passData.title || '',
+})
+
+export const propertyMpaFormWhyYouLoveThis = (
+    passData: Record<string, any> = {},
+) => ({
+    title: passData?.title || '',
+    value: passData?.value || '',
 })
 
 export const propertyInitForm = {
@@ -61,6 +69,7 @@ export const propertyInitForm = {
         // trashInstructions: ''
     },
     rooms: [],
+    deleteRoomIds: [],
     availability: {
         defaultAvailabilityId: '',
         advanceNoticeValue: '',
@@ -75,7 +84,7 @@ export const propertyInitForm = {
         weeklyDiscount: '',
         monthlyDiscount: '',
     },
-    descriptions: [],
+    descriptions: [propertyMapFormDesc()],
     amenityIds: [],
     tagIds: [],
     features: [],
@@ -84,6 +93,11 @@ export const propertyInitForm = {
     seo: {
         ...initSEOFormConfig,
     },
+
+    isPopular: 0,
+    isNewVilla: 0,
+
+    whyYoullLoveThis: [],
 }
 
 export const propertyMapInitForm = (passData) => ({
@@ -91,7 +105,7 @@ export const propertyMapInitForm = (passData) => ({
     propertyTypeId: passData?.type?.id || '',
     unitTypeId: passData?.unitType?.id || '',
     listingTypeId: passData?.listingType?.id || '',
-    occupancy: passData.occupancy || '',
+    occupancy: passData?.occupancy || '',
     statusId: passData?.status?.id || '',
     cleaningStatusId: passData?.cleaningStatus?.id || '',
     sourceTypeId: passData?.sourceType?.id || '',
@@ -100,13 +114,14 @@ export const propertyMapInitForm = (passData) => ({
         ? passData.addresses.map((vm) => propertyMapFormAddress(vm))
         : [],
     guestInfo: {
-        hostName: passData.guestInfo.hostName || '',
-        wifiName: passData.guestInfo.wifiName || '',
-        wifiPassword: passData.guestInfo.wifiPassword || '',
+        hostName: passData?.guestInfo?.hostName || '',
+        wifiName: passData?.guestInfo?.wifiName || '',
+        wifiPassword: passData?.guestInfo?.wifiPassword || '',
     },
     rooms: !isEmpty(passData.rooms)
         ? passData.rooms.map((vm) => propertyMapFormRoom(vm))
         : [],
+    deleteRoomIds: [],
     availability: {
         defaultAvailabilityId:
             passData?.availability?.defaultAvailability?.id || '',
@@ -125,11 +140,15 @@ export const propertyMapInitForm = (passData) => ({
     },
     descriptions: !isEmpty(passData.descriptions)
         ? passData.descriptions.map((vm) => propertyMapFormDesc(vm))
-        : [],
+        : [propertyMapFormDesc()],
     amenityIds: [],
     tagIds: [],
     features: [],
     floorplanImage: '',
     deleteFloorplanImage: 0,
     seo: { ...mapSEOFormConfig(passData?.seo || {}) },
+
+    isPopular: passData.isPopular ? 1 : 0,
+    isNewVilla: passData.isNewVilla ? 1 : 0,
+    whyYoullLoveThis: passData?.whyYoullLoveThis || [],
 })

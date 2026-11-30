@@ -39,12 +39,22 @@ export const objectListDetail = (
 })
 
 export const IS_TYPE_FILE_WORD = (type: string = ''): boolean => {
-    return type === 'application/msword' || type === 'doc' || type === 'docx'
+    return (
+        type === 'application/msword' ||
+        type ===
+            'application/vnd.openxmlformats-officedocument.wordprocessingml.document' ||
+        type === 'doc' ||
+        type === 'docx'
+    )
 }
 
 export const IS_TYPE_FILE_EXCEL = (type: string = ''): boolean => {
     return (
-        type === 'application/vnd.ms-excel' || type === 'xls' || type === 'xlsx'
+        type === 'application/vnd.ms-excel' ||
+        type ===
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' ||
+        type === 'xls' ||
+        type === 'xlsx'
     )
 }
 
@@ -64,19 +74,22 @@ export const sortFileFromImageToPDF: SortDataType = ({
     data = [],
     key = 'type',
 }) => {
-    return data.sort((a, b) => {
-        const isImageA = !IS_TYPE_FILE_PDF(a[key])
-        const isImageB = !IS_TYPE_FILE_PDF(b[key])
-        const isPdfA = IS_TYPE_FILE_PDF(a[key])
-        const isPdfB = IS_TYPE_FILE_PDF(b[key])
+    if (data && data.length) {
+        return data.sort((a, b) => {
+            const isImageA = !IS_TYPE_FILE_PDF(a[key])
+            const isImageB = !IS_TYPE_FILE_PDF(b[key])
+            const isPdfA = IS_TYPE_FILE_PDF(a[key])
+            const isPdfB = IS_TYPE_FILE_PDF(b[key])
 
-        if (isImageA && !isImageB) return -1
-        if (!isImageA && isImageB) return 1
-        if (isPdfA && !isPdfB) return -1
-        if (!isPdfA && isPdfB) return 1
+            if (isImageA && !isImageB) return -1
+            if (!isImageA && isImageB) return 1
+            if (isPdfA && !isPdfB) return -1
+            if (!isPdfA && isPdfB) return 1
 
-        return 0
-    })
+            return 0
+        })
+    }
+    return []
 }
 
 export const sortDataByNameWithOrder: SortDataType = ({

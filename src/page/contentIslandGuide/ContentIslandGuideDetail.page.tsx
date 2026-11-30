@@ -20,10 +20,8 @@ import LoadingStatePreviewData from '@/component/loading/LoadingStatePreviewData
 import { objectListDetail } from '@/config/objectList.config.ts'
 import { objectTab, objectTabContent } from '@/config/objectNavTab.config.ts'
 import { formatDateTimeByTlt } from '@/helper/actionFormatDate.helper.ts'
-import TabInquiryForm from '@/page/contentExperience/container/TabInquiryForm.tsx'
-import useContentExDetail from '@/page/contentExperience/hook/useContentExDetail.hook.ts'
-import contentExperiencePath from '@/path/contentExperience.path.ts'
 import useContentIslandGuideDetail from '@/page/contentIslandGuide/hook/useContentIslandGuideDetail.hook.ts'
+import contentIslandGuidePath from '@/path/contentIslandGuide.path.ts'
 
 const ContentExperienceDetailPage = () => {
     const {
@@ -45,7 +43,7 @@ const ContentExperienceDetailPage = () => {
                     {
                         name: 'Island Guide',
                         actions: {
-                            url: contentExperiencePath.main,
+                            url: contentIslandGuidePath.main,
                             state: { ...__pageStateDataSearch },
                         },
                     },
@@ -138,7 +136,7 @@ const ContentExperienceDetailPage = () => {
                             ),
                             objectTab('General', 'tabGeneral'),
                             objectTab('Photos', 'tabPhotos'),
-                            objectTab('Catalogs', 'tabCatalogs'),
+                            // objectTab('Catalogs', 'tabCatalogs'),
                             // objectTab('Inquiry Form', 'tabInquiryForm'),
                             objectTab('SEO Information', 'tabSEOInformation'),
                         ]}
@@ -163,11 +161,6 @@ const ContentExperienceDetailPage = () => {
                                                             '-',
                                                     ),
                                                     objectListDetail(
-                                                        'Area',
-                                                        __detail?.area?.name ||
-                                                            '-',
-                                                    ),
-                                                    objectListDetail(
                                                         'Open Hours',
                                                         __detail?.openHours ||
                                                             '-',
@@ -188,21 +181,20 @@ const ContentExperienceDetailPage = () => {
                                                         ),
                                                     ),
                                                     objectListDetail(
-                                                        'With Page',
-                                                        <TextTrueOrFalse
-                                                            value={
-                                                                __detail?.isPage
-                                                            }
-                                                        />,
+                                                        'Additional Content',
+                                                        __detail.additionalContent ? (
+                                                            <div
+                                                                className="p-3 bg-neutral-600 rounded-2 border-neutral-500"
+                                                                dangerouslySetInnerHTML={{
+                                                                    __html:
+                                                                        __detail?.additionalContent ||
+                                                                        '-',
+                                                                }}
+                                                            />
+                                                        ) : (
+                                                            '-'
+                                                        ),
                                                     ),
-                                                    __detail?.isPage
-                                                        ? objectListDetail(
-                                                              'Page',
-                                                              __detail
-                                                                  ?.pageReference
-                                                                  ?.title,
-                                                          )
-                                                        : null,
                                                 ]}
                                             />
                                         </div>

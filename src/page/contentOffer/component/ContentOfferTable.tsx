@@ -17,6 +17,8 @@ import Pagination from '@/component/general/Pagination.tsx'
 import { configDefaultPagination } from '@/config/pagination.config.ts'
 import TrashActionButtons from '@/common/dataFeature/trash/TrashActionButtons.tsx'
 import PreviewFileModalLogic from '@/common/misc/PreviewFileModal.logic.tsx'
+import Image from 'rc-image'
+import ImgGeneralDefault from '@/asset/image/default/general-default.svg'
 
 const ContentOfferTable = ({
     isTrash = false,
@@ -59,13 +61,67 @@ const ContentOfferTable = ({
                                     }>
                                     <td>
                                         <div className="hstack gap-3 align-items-start">
-                                            <PreviewFileModalLogic
-                                                classNameWidth="avatar-46"
-                                                dataUrl={vm.thumbnail || ''}
-                                            />
-                                            <TblLineFirstPrimary
-                                                value={vm?.title || '-'}
-                                            />
+                                            <div className="position-relative float-end">
+                                                <div className="overflow-hidden rounded position-relative">
+                                                    <div
+                                                        className="wp-img-preview"
+                                                        onClick={() => {}}>
+                                                        <Image
+                                                            src={vm?.thumbnail}
+                                                            alt="Preview File"
+                                                            fallback={
+                                                                ImgGeneralDefault
+                                                            }
+                                                            className="data-img data-img-contain avatar-46 object-fit-cover"
+                                                        />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <TblLineFirstPrimary
+                                                    value={vm?.title || '-'}
+                                                />
+                                                <TblPointData title="Categories">
+                                                    <div className="hstack gap-2 flex-wrap">
+                                                        {vm?.categories?.length
+                                                            ? vm.categories.map(
+                                                                  (cat) => (
+                                                                      <BadgeStatusGeneral
+                                                                          key={
+                                                                              cat.id
+                                                                          }
+                                                                          value={
+                                                                              cat.name ||
+                                                                              '-'
+                                                                          }
+                                                                          className="text-bg-neutral-300 fw-normal"
+                                                                      />
+                                                                  ),
+                                                              )
+                                                            : '-'}
+                                                    </div>
+                                                </TblPointData>
+                                                <TblPointData title="Tags">
+                                                    <div className="hstack gap-2 flex-wrap">
+                                                        {vm?.tags?.length
+                                                            ? vm?.tags?.map(
+                                                                  (tag) => (
+                                                                      <BadgeStatusGeneral
+                                                                          key={
+                                                                              tag.id
+                                                                          }
+                                                                          value={
+                                                                              tag.name ||
+                                                                              '-'
+                                                                          }
+                                                                          className="text-bg-neutral-300 fw-normal"
+                                                                      />
+                                                                  ),
+                                                              )
+                                                            : '-'}
+                                                    </div>
+                                                </TblPointData>
+                                            </div>
                                         </div>
                                     </td>
 

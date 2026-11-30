@@ -15,10 +15,14 @@ import islandGuideTypePath from '@/path/islandGuideType.path.ts'
 const initForm = {
     name: '',
     description: '',
+    additionalContent: '',
     featuredImage: '',
     deleteFeaturedImage: '',
     banner: '',
     deleteBanner: '',
+    isPage: 0,
+    pageId: '',
+    excerpt: '',
     seo: {
         ...initSEOFormConfig,
     },
@@ -27,10 +31,14 @@ const initForm = {
 const initMapForm = (passData) => ({
     name: passData.name || '',
     description: passData?.description || '',
+    additionalContent: passData?.additionalContent || '',
     featuredImage: '', //passData?.featuredImage || '',
     deleteFeaturedImage: passData?.deleteFeaturedImage || '',
     banner: '', //passData?.banner || '',
     deleteBanner: passData?.deleteBanner || '',
+    isPage: passData?.isPage ? 1 : 0,
+    pageId: passData?.pageReference?.title || '',
+    excerpt: passData?.excerpt || '',
 
     seo: { ...mapSEOFormConfig(passData?.seo || {}) },
 })

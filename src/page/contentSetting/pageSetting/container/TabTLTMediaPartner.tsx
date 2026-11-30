@@ -50,29 +50,41 @@ import {
 import { APIResponse } from '@/type/resultAPI.ts'
 import useTrash from '@/common/dataFeature/trash/hook/useTrash.ts'
 import TrashConfirmModals from '@/common/dataFeature/trash/TrashConfirmModals.tsx'
+import FormInputDatePicker from '@/component/form/FormInputDatePicker.tsx'
+import { actionFormatDateStrict } from '@/helper/actionFormatDate.helper.ts'
+import Image from 'rc-image'
+import ImgGeneralDefault from '@/asset/image/default/general-default.svg'
 
 const initForm = {
     name: '',
     description: '',
+    additionalContent: '',
     url: '',
     isPublish: 1,
     logo: '',
-    // featureImage: '',
+    featuredImage: '',
+    title: '',
+    date: '',
     typeId: '',
+    isPublishHomepage: 0,
 }
 
 const initMapForm = (passData) => ({
     name: passData.name || '',
     description: passData.description || '',
+    additionalContent: passData.additionalContent || '',
     url: passData.url || '',
     isPublish: passData.isPublish ? 1 : 0,
     logo: '',
-    // featureImage: '',
+    featuredImage: '',
+    title: passData.title || '',
+    date: passData.date || '',
     typeId: passData?.type?.id || '',
+    isPublishHomepage: passData?.isPublishHomepage ? 1 : 0,
 })
 
 const PARAM_LOGO = 'logo'
-const PARAM_FEATURE_IMAGE = 'featureImage'
+const PARAM_FEATURE_IMAGE = 'featuredImage'
 
 const TabTLTMediaPartner = () => {
     const [isShowTrash, setIsShowTrash] = useState<boolean>(false)
@@ -172,12 +184,18 @@ const TabTLTMediaPartner = () => {
     })
 
     const _handleAddSync = async (): Promise<APIResponse> => {
-        const dataForm = await objectToFormData({ ...__formRequest })
+        const dataForm = await objectToFormData({
+            ...__formRequest,
+            date: actionFormatDateStrict(__formRequest.date, 'YYYY-MM-DD'),
+        })
         return apiMediaPartner.addWithData(dataForm)
     }
 
     const _handleUpdateSync = async (): Promise<APIResponse> => {
-        const dataForm = await objectToFormData({ ...__formRequest })
+        const dataForm = await objectToFormData({
+            ...__formRequest,
+            date: actionFormatDateStrict(__formRequest.date, 'YYYY-MM-DD'),
+        })
         return apiMediaPartner.updateWithData(__selectedId, dataForm)
     }
 
@@ -218,9 +236,11 @@ const TabTLTMediaPartner = () => {
                         isLoading={__isLoading}
                         isNoWrap
                         ths={[
-                            { content: 'Logo', className: 'w-10' },
+                            'Logo',
+                            'Featured Image',
                             'Name',
                             'Type',
+                            'Date',
                             'Description',
                             'Publish',
                             'Link',
@@ -231,14 +251,58 @@ const TabTLTMediaPartner = () => {
                             return (
                                 <tr key={index}>
                                     <td>
-                                        {/*{vm.image}*/}
-                                        <PreviewFileModalLogic
-                                            classNameWidth="avatar-46"
-                                            dataUrl={vm.logo || ''}
-                                        />
+                                        <div className="row">
+                                            <div className="col-auto">
+                                                <div className="position-relative float-end">
+                                                    <div className="overflow-hidden rounded position-relative">
+                                                        <div
+                                                            className="wp-img-preview"
+                                                            onClick={() => {}}>
+                                                            <Image
+                                                                src={vm?.logo}
+                                                                alt="Preview File"
+                                                                fallback={
+                                                                    ImgGeneralDefault
+                                                                }
+                                                                className="data-img data-img-contain avatar-46 object-fit-cover"
+                                                            />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </td>
                                     <td>
+                                        <div className="row">
+                                            <div className="col-auto">
+                                                <div className="position-relative float-end">
+                                                    <div className="overflow-hidden rounded position-relative">
+                                                        <div
+                                                            className="wp-img-preview"
+                                                            onClick={() => {}}>
+                                                            <Image
+                                                                src={
+                                                                    vm?.featuredImage
+                                                                }
+                                                                alt="Preview File"
+                                                                fallback={
+                                                                    ImgGeneralDefault
+                                                                }
+                                                                className="data-img data-img-contain avatar-46 object-fit-cover"
+                                                            />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td className="max-w-300px">
                                         <TblLineFirst value={vm.name} />
+                                        <TblPointData
+                                            title="Title"
+                                            value={vm.title || '-'}
+                                            className="my-2"
+                                        />
                                     </td>
                                     <td>
                                         <TblLineFirst
@@ -246,12 +310,31 @@ const TabTLTMediaPartner = () => {
                                         />
                                     </td>
                                     <td>
+                                        <TblLineFirst value={vm?.date || '-'} />
+                                    </td>
+                                    <td className="max-w-300px">
                                         <TblLineSecond>
                                             {vm.description || '-'}
                                         </TblLineSecond>
+
+                                        <TblPointData
+                                            title="Additional Content"
+                                            value={vm.additionalContent || '-'}
+                                            className="my-2"
+                                        />
                                     </td>
                                     <td>
                                         <TextTrueOrFalse value={vm.isPublish} />
+
+                                        <TblPointData
+                                            title="Home Page"
+                                            className="mt-3"
+                                            value={
+                                                <TextTrueOrFalse
+                                                    value={vm.isPublishHomepage}
+                                                />
+                                            }
+                                        />
                                     </td>
                                     <td>
                                         <TblLineSecond>
@@ -339,6 +422,13 @@ const TabTLTMediaPartner = () => {
                                 placeholder="e.g Global X"
                             />
                             <FormInput
+                                label="Title"
+                                name="title"
+                                required
+                                placeholder="e.g Global X"
+                            />
+                            <FormInputDatePicker name="date" label="Date" />
+                            <FormInput
                                 label="Url"
                                 name="url"
                                 required
@@ -351,12 +441,33 @@ const TabTLTMediaPartner = () => {
                                 required
                                 placeholder="e.g Nusa Lembongan is a great place to bring children of all ages. It’s a very safe island and the locals adore children."
                             />
+                            <FormTextArea
+                                label="Additional Content"
+                                name="additionalContent"
+                                placeholder="e.g Nusa Lembongan is a great place to bring children of all ages. It’s a very safe island and the locals adore children."
+                            />
 
                             <SelectBaseOptionStaticMediaPartnerType />
 
                             <FormRadioButtonMulti
                                 label="Share Publish ?"
                                 name="isPublish"
+                                required
+                                checkBoxs={[
+                                    {
+                                        defaultValue: 0,
+                                        label: 'No',
+                                    },
+                                    {
+                                        defaultValue: 1,
+                                        label: 'Yes',
+                                    },
+                                ]}
+                            />
+
+                            <FormRadioButtonMulti
+                                label="Publish in Homepage"
+                                name="isPublishHomepage"
                                 required
                                 checkBoxs={[
                                     {
@@ -399,7 +510,7 @@ const TabTLTMediaPartner = () => {
                                         accept="image/*"
                                         actions={{
                                             onChange: (name, newFiles) => {
-                                                const img = new Image()
+                                                const img = new window.Image()
                                                 const objectUrl =
                                                     URL.createObjectURL(
                                                         newFiles,
@@ -425,66 +536,66 @@ const TabTLTMediaPartner = () => {
                                 </>
                             )}
 
-                            {/*{previewDataImage[PARAM_FEATURE_IMAGE] ? (*/}
-                            {/*    <div className="my-3">*/}
-                            {/*        <p className="mb-2 text-neutral-100">*/}
-                            {/*            Featured Image*/}
-                            {/*        </p>*/}
+                            {previewDataImage[PARAM_FEATURE_IMAGE] ? (
+                                <div className="my-3">
+                                    <p className="mb-2 text-neutral-100">
+                                        Featured Image
+                                    </p>
 
-                            {/*        <PreviewFileModalLogic*/}
-                            {/*            dataUrl={previewDataImage[*/}
-                            {/*                PARAM_FEATURE_IMAGE*/}
-                            {/*            ]?.toString()}*/}
-                            {/*            dataBy="file"*/}
-                            {/*            dataFile={*/}
-                            {/*                previewDataImage[*/}
-                            {/*                    PARAM_FEATURE_IMAGE*/}
-                            {/*                ]*/}
-                            {/*            }*/}
-                            {/*            isShowBtnRemove*/}
-                            {/*            actions={{*/}
-                            {/*                remove: () =>*/}
-                            {/*                    _handleRemoveImage(*/}
-                            {/*                        PARAM_FEATURE_IMAGE,*/}
-                            {/*                    ),*/}
-                            {/*            }}*/}
-                            {/*        />*/}
-                            {/*    </div>*/}
-                            {/*) : (*/}
-                            {/*    <>*/}
-                            {/*        <FormUploadFile*/}
-                            {/*            label="Feature Image"*/}
-                            {/*            name={PARAM_FEATURE_IMAGE}*/}
-                            {/*            isUseHook={false}*/}
-                            {/*            isPreview={false}*/}
-                            {/*            accept="image/*"*/}
-                            {/*            actions={{*/}
-                            {/*                onChange: (name, newFiles) => {*/}
-                            {/*                    const img = new Image()*/}
-                            {/*                    const objectUrl =*/}
-                            {/*                        URL.createObjectURL(*/}
-                            {/*                            newFiles,*/}
-                            {/*                        )*/}
+                                    <PreviewFileModalLogic
+                                        dataUrl={previewDataImage[
+                                            PARAM_FEATURE_IMAGE
+                                        ]?.toString()}
+                                        dataBy="file"
+                                        dataFile={
+                                            previewDataImage[
+                                                PARAM_FEATURE_IMAGE
+                                            ]
+                                        }
+                                        isShowBtnRemove
+                                        actions={{
+                                            remove: () =>
+                                                _handleRemoveImage(
+                                                    PARAM_FEATURE_IMAGE,
+                                                ),
+                                        }}
+                                    />
+                                </div>
+                            ) : (
+                                <>
+                                    <FormUploadFile
+                                        label="Feature Image"
+                                        name={PARAM_FEATURE_IMAGE}
+                                        isUseHook={false}
+                                        isPreview={false}
+                                        accept="image/*"
+                                        actions={{
+                                            onChange: (name, newFiles) => {
+                                                const img = new window.Image()
+                                                const objectUrl =
+                                                    URL.createObjectURL(
+                                                        newFiles,
+                                                    )
 
-                            {/*                    img.onload = () => {*/}
-                            {/*                        _handleChange(*/}
-                            {/*                            PARAM_FEATURE_IMAGE,*/}
-                            {/*                            newFiles,*/}
-                            {/*                        )*/}
-                            {/*                    }*/}
+                                                img.onload = () => {
+                                                    _handleChange(
+                                                        PARAM_FEATURE_IMAGE,
+                                                        newFiles,
+                                                    )
+                                                }
 
-                            {/*                    img.src = objectUrl*/}
-                            {/*                },*/}
+                                                img.src = objectUrl
+                                            },
 
-                            {/*                handleDataFiles: (newDataFiles) =>*/}
-                            {/*                    _handleDataImage(*/}
-                            {/*                        PARAM_FEATURE_IMAGE,*/}
-                            {/*                        newDataFiles.url,*/}
-                            {/*                    ),*/}
-                            {/*            }}*/}
-                            {/*        />*/}
-                            {/*    </>*/}
-                            {/*)}*/}
+                                            handleDataFiles: (newDataFiles) =>
+                                                _handleDataImage(
+                                                    PARAM_FEATURE_IMAGE,
+                                                    newDataFiles.url,
+                                                ),
+                                        }}
+                                    />
+                                </>
+                            )}
                         </>
                     }
                     configHandle={{

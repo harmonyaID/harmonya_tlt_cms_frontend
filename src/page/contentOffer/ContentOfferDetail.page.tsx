@@ -19,6 +19,7 @@ import useContentBlogDetail from '@/page/contentBlog/hook/useContentBlogDetail.h
 import boatPath from '@/path/boat.path.ts'
 import contentBlogPath from '@/path/contentBlog.path.ts'
 import useContentOfferDetail from '@/page/contentOffer/hook/useContentOfferDetail.hook.ts'
+import contentOfferPath from '@/path/contentOffer.path.ts'
 
 const ContentOfferDetailPage = () => {
     const {
@@ -31,6 +32,7 @@ const ContentOfferDetailPage = () => {
         __handleToAdd,
         __handleToEdit,
         __handleToMain,
+        __handleToPreview,
     } = useContentOfferDetail()
 
     return (
@@ -40,7 +42,7 @@ const ContentOfferDetailPage = () => {
                     {
                         name: 'Offer',
                         actions: {
-                            url: contentBlogPath.main,
+                            url: contentOfferPath.main,
                             state: { ...__pageStateDataSearch },
                         },
                     },
@@ -55,6 +57,12 @@ const ContentOfferDetailPage = () => {
 
                 <div className="col-auto">
                     <div className="hstack gap-2 flex-wrap">
+                        <BtnPrimary
+                            isOutline
+                            onClick={() => __handleToPreview(__detail.id)}>
+                            Preview
+                        </BtnPrimary>
+
                         <BtnPrimary
                             isOutline
                             onClick={() =>
@@ -106,6 +114,20 @@ const ContentOfferDetailPage = () => {
                                                     <TinyMCERenderer
                                                         content={
                                                             __detail.excerpt
+                                                        }
+                                                    />
+                                                </div>
+                                            ) : (
+                                                '-'
+                                            ),
+                                        ),
+                                        objectListDetail(
+                                            'Additional Content',
+                                            __detail.additionalContent ? (
+                                                <div className="p-3 bg-neutral-600 rounded-2 border-neutral-500">
+                                                    <TinyMCERenderer
+                                                        content={
+                                                            __detail.additionalContent
                                                         }
                                                     />
                                                 </div>
@@ -227,6 +249,50 @@ const ContentOfferDetailPage = () => {
                                             <TextTrueOrFalse
                                                 value={__detail.isActive}
                                             />,
+                                        ),
+                                        objectListDetail(
+                                            'Categories',
+                                            __detail?.categories?.length > 0 ? (
+                                                <div className="hstack gap-2 flex-wrap">
+                                                    {__detail.categories.map(
+                                                        (category) => (
+                                                            <BadgeStatusGeneral
+                                                                value={
+                                                                    category?.name ||
+                                                                    '-'
+                                                                }
+                                                                className="text-bg-neutral-300 fw-normal"
+                                                                key={
+                                                                    category.id
+                                                                }
+                                                            />
+                                                        ),
+                                                    )}
+                                                </div>
+                                            ) : (
+                                                '-'
+                                            ),
+                                        ),
+                                        objectListDetail(
+                                            'Tags',
+                                            __detail?.tags?.length > 0 ? (
+                                                <div className="hstack gap-2 flex-wrap">
+                                                    {__detail.tags.map(
+                                                        (tag) => (
+                                                            <BadgeStatusGeneral
+                                                                value={
+                                                                    tag?.name ||
+                                                                    '-'
+                                                                }
+                                                                className="text-bg-neutral-300 fw-normal"
+                                                                key={tag.id}
+                                                            />
+                                                        ),
+                                                    )}
+                                                </div>
+                                            ) : (
+                                                '-'
+                                            ),
                                         ),
                                         objectListDetail(
                                             'Properties',

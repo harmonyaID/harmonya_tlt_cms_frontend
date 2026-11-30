@@ -11,7 +11,11 @@ import FormRadioButtonMulti from '@/component/form/FormRadioButtonMulti.tsx'
 import FormTextArea from '@/component/form/FormTextArea.tsx'
 import FormUploadFile from '@/component/form/FormUploadFile.tsx'
 import GeneralRowForm from '@/component/form/GeneralRowForm.tsx'
-import { BtnCircleRemove, BtnPrimary } from '@/component/general/Button.tsx'
+import {
+    BtnCircleRemove,
+    BtnInfo,
+    BtnPrimary,
+} from '@/component/general/Button.tsx'
 import FooterSubmit from '@/component/general/FooterSubmit.tsx'
 import NavBreadcrumb from '@/component/general/NavBreadcrumb.tsx'
 import { Loading } from '@/component/general/TextDefault.tsx'
@@ -24,6 +28,18 @@ import boatPath from '@/path/boat.path.ts'
 import FormTinyMCE from '@/component/form/FormTinyMCE.tsx'
 import CustomInfoForm from '@/common/dataFeature/customInformation/CustomInfoForm.tsx'
 import BoatScheduleForm from '@/page/boat/component/BoatScheduleForm.tsx'
+import { Link } from 'react-router'
+import IconWORD from '@/asset/image/icon/flat-doc-icon.png'
+import IconPDF from '@/asset/image/icon/flat-pdf-icon.svg'
+import IconEXCEL from '@/asset/image/icon/flat-xls-icon.png'
+import {
+    checkFileTypeFromUrl,
+    IS_TYPE_FILE_EXCEL,
+    IS_TYPE_FILE_PDF,
+    IS_TYPE_FILE_WORD,
+} from '@/config/objectList.config.ts'
+import ImgGeneralDefault from '@/asset/image/default/general-default.svg'
+import Image from 'rc-image'
 
 const BoatMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
     const {
@@ -40,6 +56,8 @@ const BoatMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
         __handleChangeWithParent,
         __mapImage,
         __removeMapImage,
+        __featuredImage,
+        __removeFeaturedImage,
 
         __handleCustomInfoAdd,
         __handleCustomInfoRemove,
@@ -82,13 +100,16 @@ const BoatMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
         __actionRemoveDataFile: __actionRemoveDataFilePromo,
     } = useFormDataFilesHook(__formRequest, __setFormRequest, 'promoPhotos')
 
-    // Price File
+    // Price File (payload is plural, input is singular)
     const {
         __dataFiles: __dataFilePriceFiles,
-        __actionAddFiles: __actionAddFilePriceFiles,
         __actionSetDataFiles: __actionSetDataFilePriceFiles,
         __actionRemoveDataFile: __actionRemoveDataFilePriceFiles,
     } = useFormDataFilesHook(__formRequest, __setFormRequest, 'priceFiles')
+
+    const activePreviousPriceFiles = __listPreviousPriceFiles.filter(
+        (vm) => !vm.isDeleted,
+    )
 
     return (
         <>
@@ -141,13 +162,6 @@ const BoatMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                           ]
                                                         : []),
                                                 ]}
-                                            />
-                                        </GeneralRowForm>
-
-                                        <GeneralRowForm label="Promo Label">
-                                            <FormInput
-                                                name="promoLabel"
-                                                placeholder="20% Off"
                                             />
                                         </GeneralRowForm>
 
@@ -224,10 +238,11 @@ const BoatMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                         </GeneralRowForm>
 
                                         <GeneralRowForm label="Description">
-                                            <FormTinyMCE
-                                                name="description"
-                                                isSimple
-                                            />
+                                            <FormTinyMCE name="description" />
+                                        </GeneralRowForm>
+
+                                        <GeneralRowForm label="Additional Content">
+                                            <FormTinyMCE name="additionalContent" />
                                         </GeneralRowForm>
 
                                         <GeneralRowForm
@@ -249,71 +264,7 @@ const BoatMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                         </GeneralRowForm>
                                     </WrapFormContext>
 
-                                    {/*Price Files*/}
-                                    {isEdit &&
-                                    __listPreviousPriceFiles?.length ? (
-                                        <GeneralRowForm label="Previous Price Files">
-                                            <FormEditFileLogic
-                                                dataFiles={__listPreviousPriceFiles.filter(
-                                                    (vm) => !vm.isDeleted,
-                                                )}
-                                                dataBy="file"
-                                                actions={{
-                                                    remove: (data) =>
-                                                        __handleToggleDeletePrevPriceFiles(
-                                                            data.id,
-                                                        ),
-                                                    restore: () => {},
-                                                }}
-                                            />
-                                        </GeneralRowForm>
-                                    ) : null}
-
-                                    <WrapFormContext
-                                        formRequest={__formRequest}
-                                        actions={{
-                                            change: __handleChange,
-                                            handleAddFiles:
-                                                __actionAddFilePriceFiles,
-                                            handleSetDataFiles:
-                                                __actionSetDataFilePriceFiles,
-                                            handleRemoveDataFile:
-                                                __actionRemoveDataFilePriceFiles,
-                                            handleArrChange: __handleArrChange,
-                                        }}>
-                                        <GeneralRowForm
-                                            label="New Price Files"
-                                            isRequired>
-                                            <FormUploadFileWithActionPreviewLogic
-                                                isUseInputDesc={false}
-                                                accept=".pdf,.xlsx,.xls,.doc,.docx"
-                                                subTitle="PDF, XLSX, XLS, DOC, DOCX"
-                                                formName="priceFiles"
-                                                dataFiles={__dataFilePriceFiles}
-                                                formRequest={__formRequest}
-                                            />
-                                        </GeneralRowForm>
-                                    </WrapFormContext>
-
                                     {/*New Photos*/}
-                                    {isEdit && __lisPreviousPhotos?.length ? (
-                                        <GeneralRowForm label="Previous Photos">
-                                            <FormEditFileLogic
-                                                dataFiles={__lisPreviousPhotos.filter(
-                                                    (vm) => !vm.isDeleted,
-                                                )}
-                                                dataBy="photo"
-                                                actions={{
-                                                    remove: (data) =>
-                                                        __handleToggleDeletePrevPhotos(
-                                                            data.id,
-                                                        ),
-                                                    restore: () => {},
-                                                }}
-                                            />
-                                        </GeneralRowForm>
-                                    ) : null}
-
                                     <WrapFormContext
                                         formRequest={__formRequest}
                                         actions={{
@@ -326,7 +277,7 @@ const BoatMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                             handleArrChange: __handleArrChange,
                                         }}>
                                         <GeneralRowForm
-                                            label="New Photos"
+                                            label="Gallery Photos"
                                             isRequired>
                                             <FormUploadFileWithActionPreviewLogic
                                                 isUseInputDesc={false}
@@ -336,19 +287,16 @@ const BoatMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                             />
                                         </GeneralRowForm>
                                     </WrapFormContext>
-
-                                    {/*New Photos*/}
-                                    {isEdit &&
-                                    __lisPreviousPhotosPromotion?.length ? (
-                                        <GeneralRowForm label="Previous Photos Promotion">
+                                    {isEdit && __lisPreviousPhotos?.length ? (
+                                        <GeneralRowForm label="">
                                             <FormEditFileLogic
-                                                dataFiles={__lisPreviousPhotosPromotion.filter(
+                                                dataFiles={__lisPreviousPhotos.filter(
                                                     (vm) => !vm.isDeleted,
                                                 )}
-                                                dataBy="file"
+                                                dataBy="photo"
                                                 actions={{
                                                     remove: (data) =>
-                                                        __handleToggleDeletePrevPhotoPromotion(
+                                                        __handleToggleDeletePrevPhotos(
                                                             data.id,
                                                         ),
                                                     restore: () => {},
@@ -370,6 +318,13 @@ const BoatMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                 __actionRemoveDataFilePromo,
                                             handleArrChange: __handleArrChange,
                                         }}>
+                                        <GeneralRowForm label="Promo Label">
+                                            <FormInput
+                                                name="promoLabel"
+                                                placeholder="20% Off"
+                                            />
+                                        </GeneralRowForm>
+
                                         <GeneralRowForm label="Promo Photos">
                                             <FormUploadFileWithActionPreviewLogic
                                                 isUseInputDesc={false}
@@ -379,6 +334,25 @@ const BoatMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                             />
                                         </GeneralRowForm>
                                     </WrapFormContext>
+
+                                    {isEdit &&
+                                    __lisPreviousPhotosPromotion?.length ? (
+                                        <GeneralRowForm label="">
+                                            <FormEditFileLogic
+                                                dataFiles={__lisPreviousPhotosPromotion.filter(
+                                                    (vm) => !vm.isDeleted,
+                                                )}
+                                                dataBy="file"
+                                                actions={{
+                                                    remove: (data) =>
+                                                        __handleToggleDeletePrevPhotoPromotion(
+                                                            data.id,
+                                                        ),
+                                                    restore: () => {},
+                                                }}
+                                            />
+                                        </GeneralRowForm>
+                                    ) : null}
 
                                     <WrapFormContext
                                         formRequest={__formRequest}
@@ -415,6 +389,108 @@ const BoatMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                             )}
                                         </GeneralRowForm>
                                     </WrapFormContext>
+
+                                    <WrapFormContext
+                                        formRequest={__formRequest}
+                                        actions={{
+                                            change: __handleChange,
+                                        }}>
+                                        <GeneralRowForm label="Featured Image">
+                                            {__featuredImage ? (
+                                                <div className="pb-3">
+                                                    <PreviewFileModalLogic
+                                                        dataUrl={
+                                                            __featuredImage
+                                                        }
+                                                        dataBy="file"
+                                                        dataFile={
+                                                            __featuredImage
+                                                        }
+                                                        isShowBtnRemove
+                                                        actions={{
+                                                            remove: __removeFeaturedImage,
+                                                        }}
+                                                        classNameWidth="col-md-4"
+                                                    />
+                                                </div>
+                                            ) : (
+                                                <FormUploadFile
+                                                    name="featuredImage"
+                                                    isUseHook={false}
+                                                    classNameLayoutImage="col-md-5"
+                                                    value={
+                                                        __formRequest.featuredImage
+                                                    }
+                                                    actions={{
+                                                        onChange:
+                                                            __handleChange,
+                                                    }}
+                                                />
+                                            )}
+                                        </GeneralRowForm>
+                                    </WrapFormContext>
+
+                                    {/*Price File*/}
+                                    {isEdit &&
+                                    activePreviousPriceFiles.length ? (
+                                        <GeneralRowForm label="Price File">
+                                            <FormEditFileLogic
+                                                dataFiles={
+                                                    activePreviousPriceFiles
+                                                }
+                                                dataBy="file"
+                                                actions={{
+                                                    remove: (data) =>
+                                                        __handleToggleDeletePrevPriceFiles(
+                                                            data.id,
+                                                        ),
+                                                    restore: () => {},
+                                                }}
+                                            />
+                                        </GeneralRowForm>
+                                    ) : (
+                                        <WrapFormContext
+                                            formRequest={__formRequest}
+                                            actions={{
+                                                change: __handleChange,
+                                                handleAddFiles: (file) =>
+                                                    __setFormRequest(
+                                                        (prevState) => ({
+                                                            ...prevState,
+                                                            priceFiles: file
+                                                                ? [file]
+                                                                : [],
+                                                        }),
+                                                    ),
+                                                handleSetDataFiles: (
+                                                    dataFile,
+                                                ) =>
+                                                    __actionSetDataFilePriceFiles(
+                                                        dataFile
+                                                            ? [dataFile]
+                                                            : [],
+                                                        true,
+                                                    ),
+                                                handleRemoveDataFile:
+                                                    __actionRemoveDataFilePriceFiles,
+                                                handleArrChange:
+                                                    __handleArrChange,
+                                            }}>
+                                            <GeneralRowForm label="Price File">
+                                                <FormUploadFileWithActionPreviewLogic
+                                                    isUseInputDesc={false}
+                                                    isMulti={false}
+                                                    accept=".pdf,.xlsx,.xls,.doc,.docx"
+                                                    subTitle="PDF, XLSX, XLS, DOC, DOCX"
+                                                    formName="priceFiles"
+                                                    dataFiles={
+                                                        __dataFilePriceFiles
+                                                    }
+                                                    formRequest={__formRequest}
+                                                />
+                                            </GeneralRowForm>
+                                        </WrapFormContext>
+                                    )}
                                 </div>
                             </div>
                         </CardDropdown>

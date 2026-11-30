@@ -1,4 +1,5 @@
 import SearchPropertyAmenities from '@/common/dataForm/SearchPropertyAmenities.tsx'
+import SearchPropertyFeature from '@/common/dataForm/SearchPropertyFeature.tsx'
 import SectionFormSEOInfo from '@/common/dataForm/SectionFormSEOInfo.tsx'
 import SelectBaseOptionLanguage from '@/common/dataForm/SelectBaseOptionLanguage.tsx'
 import SelectBaseOptionStaticStatus from '@/common/dataForm/SelectBaseOptionStaticAddressType.tsx'
@@ -13,13 +14,17 @@ import SelectOptionPropertyRoomType from '@/common/dataForm/SelectOptionProperty
 import SelectOptionPropertySourceType from '@/common/dataForm/SelectOptionPropertySourceType.tsx'
 import SelectOptionPropertyTag from '@/common/dataForm/SelectOptionPropertyTag.tsx'
 import SelectOptionPropertyType from '@/common/dataForm/SelectOptionPropertyType.tsx'
+import PreviewFileModalLogic from '@/common/misc/PreviewFileModal.logic.tsx'
 import Card from '@/component/card/Card.tsx'
 import CardDropdown from '@/component/card/CardDropdown.tsx'
 import FormInput from '@/component/form/FormInput.tsx'
 import FormInputPassword from '@/component/form/FormInputPassword.tsx'
+import FormRadioButtonMulti from '@/component/form/FormRadioButtonMulti.tsx'
 import FormTextArea from '@/component/form/FormTextArea.tsx'
 import FormTinyMCE from '@/component/form/FormTinyMCE.tsx'
+import FormUploadFile from '@/component/form/FormUploadFile.tsx'
 import GeneralRowForm from '@/component/form/GeneralRowForm.tsx'
+import LocationPicker from '@/component/form/LocationPickert.tsx'
 import { BtnCircleRemove, BtnPrimary } from '@/component/general/Button.tsx'
 import FooterSubmit from '@/component/general/FooterSubmit.tsx'
 import NavBreadcrumb from '@/component/general/NavBreadcrumb.tsx'
@@ -32,11 +37,10 @@ import {
     propertyMapFormAddress,
     propertyMapFormDesc,
     propertyMapFormRoom,
+    propertyMpaFormWhyYouLoveThis,
 } from '@/page/property/param/propertyMainForm.param.ts'
 import contentExperiencePath from '@/path/contentExperience.path.ts'
 import propertyPath from '@/path/property.path.ts'
-import PreviewFileModalLogic from '@/common/misc/PreviewFileModal.logic.tsx'
-import FormUploadFile from '@/component/form/FormUploadFile.tsx'
 
 const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
     const {
@@ -52,6 +56,9 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
         // Data Page
         __pageStateDataSearch,
 
+        // Rooms
+        __handleRoomRemove,
+
         // Tag's
         __handleTagChoose,
         __handleTagRemove,
@@ -63,6 +70,13 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
         __listAmenitiesIds,
         __handleAmenitiesChoose,
         __handleAmenitiesRemove,
+
+        // Features
+        __listFeatures,
+        __listFeaturesIds,
+        __handleFeaturesChoose,
+        __handleFeaturesRemove,
+        __handleFeaturesValueChange,
 
         // SEO
         __seoThumbnail,
@@ -265,11 +279,38 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                                     </div>
 
                                                                     <div className="row">
+                                                                        <div className="col-md-12">
+                                                                            <LocationPicker
+                                                                                latitude={
+                                                                                    vm.latitude
+                                                                                }
+                                                                                longitude={
+                                                                                    vm.longitude
+                                                                                }
+                                                                                onChange={(
+                                                                                    lat,
+                                                                                    lng,
+                                                                                ) => {
+                                                                                    __handleArrChange(
+                                                                                        index,
+                                                                                        'latitude',
+                                                                                        lat,
+                                                                                        'addresses',
+                                                                                    )
+                                                                                    __handleArrChange(
+                                                                                        index,
+                                                                                        'longitude',
+                                                                                        lng,
+                                                                                        'addresses',
+                                                                                    )
+                                                                                }}
+                                                                            />
+                                                                        </div>
+
                                                                         <div className="col-md-6">
                                                                             <FormInput
                                                                                 label="Latitude"
                                                                                 name="latitude"
-                                                                                isNumberOnly
                                                                                 placeholder="e.g -8.679556"
                                                                             />
                                                                         </div>
@@ -277,7 +318,6 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                                             <FormInput
                                                                                 label="Longitude"
                                                                                 name="longitude"
-                                                                                isNumberOnly
                                                                                 placeholder="e.g 115.446632"
                                                                             />
                                                                         </div>
@@ -294,19 +334,22 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                     },
                                                 )}
 
-                                                <BtnPrimary
-                                                    type="button"
-                                                    isOutline
-                                                    className="w-100 mt-0 mb-3"
-                                                    handle={() =>
-                                                        __handleArrToggle(
-                                                            -1,
-                                                            'addresses',
-                                                            propertyMapFormAddress(),
-                                                        )
-                                                    }>
-                                                    Add New Address
-                                                </BtnPrimary>
+                                                {(__formRequest?.addresses
+                                                    ?.length || 0) < 1 ? (
+                                                    <BtnPrimary
+                                                        type="button"
+                                                        isOutline
+                                                        className="w-100 mt-0 mb-3"
+                                                        handle={() =>
+                                                            __handleArrToggle(
+                                                                -1,
+                                                                'addresses',
+                                                                propertyMapFormAddress(),
+                                                            )
+                                                        }>
+                                                        Add New Address
+                                                    </BtnPrimary>
+                                                ) : null}
                                             </GeneralRowForm>
 
                                             <GeneralRowForm
@@ -373,9 +416,8 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                                         <BtnCircleRemove
                                                                             actions={{
                                                                                 remove: () =>
-                                                                                    __handleArrToggle(
+                                                                                    __handleRoomRemove(
                                                                                         index,
-                                                                                        'rooms',
                                                                                     ),
                                                                             }}
                                                                         />
@@ -586,12 +628,6 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                     name="tagIds"
                                                     nameOfChange="changeTags"
                                                     isMarginBottom={false}
-                                                    required={
-                                                        __formRequest?.tagIds
-                                                            ?.length
-                                                            ? false
-                                                            : true
-                                                    }
                                                     isUseHook
                                                     isOnlyChoose
                                                     isMulti
@@ -665,6 +701,86 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                 ) : null}
                                             </GeneralRowForm>
 
+                                            <GeneralRowForm label="Features">
+                                                <SearchPropertyFeature
+                                                    isOnlyChoose
+                                                    isUseHook={false}
+                                                    name="features"
+                                                    featureIds={
+                                                        __listFeaturesIds
+                                                    }
+                                                    actions={{
+                                                        onChange: (
+                                                            name,
+                                                            value,
+                                                            data,
+                                                        ) =>
+                                                            __handleFeaturesChoose(
+                                                                data,
+                                                            ),
+                                                    }}
+                                                />
+
+                                                {__listFeatures?.length ? (
+                                                    <div className="mb-4 max-h-400px bg-neutral-600 px-3 pb-3 pt-1 rounded-2 overflow-auto">
+                                                        {__listFeatures.map(
+                                                            (vm) => (
+                                                                <div
+                                                                    className="hstack gap-3 justify-content-between align-items-center border-dashed border-neutral-400 border-1 py-2"
+                                                                    key={vm.id}>
+                                                                    <h6 className="fw-400 mb-0">
+                                                                        {
+                                                                            vm.name
+                                                                        }
+                                                                    </h6>
+
+                                                                    <div className="hstack gap-2 flex-shrink-0">
+                                                                        {vm.hasValue ? (
+                                                                            <input
+                                                                                type="text"
+                                                                                className="form-control"
+                                                                                placeholder="Value"
+                                                                                value={
+                                                                                    __formRequest?.features?.find(
+                                                                                        (
+                                                                                            f,
+                                                                                        ) =>
+                                                                                            f.featureId ===
+                                                                                            vm.id,
+                                                                                    )
+                                                                                        ?.value ||
+                                                                                    ''
+                                                                                }
+                                                                                onChange={(
+                                                                                    e,
+                                                                                ) =>
+                                                                                    __handleFeaturesValueChange(
+                                                                                        vm.id,
+                                                                                        e
+                                                                                            .target
+                                                                                            .value,
+                                                                                    )
+                                                                                }
+                                                                            />
+                                                                        ) : null}
+
+                                                                        <BtnCircleRemove
+                                                                            className="ms-auto"
+                                                                            actions={{
+                                                                                remove: () =>
+                                                                                    __handleFeaturesRemove(
+                                                                                        vm,
+                                                                                    ),
+                                                                            }}
+                                                                        />
+                                                                    </div>
+                                                                </div>
+                                                            ),
+                                                        )}
+                                                    </div>
+                                                ) : null}
+                                            </GeneralRowForm>
+
                                             <GeneralRowForm label="Floorplan Image">
                                                 {__floorplanImage ? (
                                                     <div className="pb-3">
@@ -698,6 +814,117 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                     />
                                                 )}
                                             </GeneralRowForm>
+
+                                            <GeneralRowForm label="Best Price">
+                                                <FormRadioButtonMulti
+                                                    name="isPopular"
+                                                    checkBoxs={[
+                                                        {
+                                                            defaultValue: 0,
+                                                            label: 'No',
+                                                        },
+                                                        {
+                                                            defaultValue: 1,
+                                                            label: 'Yes',
+                                                        },
+                                                    ]}
+                                                />
+                                            </GeneralRowForm>
+
+                                            <GeneralRowForm label="New Property">
+                                                <FormRadioButtonMulti
+                                                    name="isNewVilla"
+                                                    checkBoxs={[
+                                                        {
+                                                            defaultValue: 0,
+                                                            label: 'No',
+                                                        },
+                                                        {
+                                                            defaultValue: 1,
+                                                            label: 'Yes',
+                                                        },
+                                                    ]}
+                                                />
+                                            </GeneralRowForm>
+
+                                            <GeneralRowForm label="Why You'll Love This">
+                                                {__formRequest.whyYoullLoveThis.map(
+                                                    (vm, index) => {
+                                                        return (
+                                                            <div
+                                                                className="border border-neutral-400 p-3 rounded-3 mb-3"
+                                                                key={index}>
+                                                                <div
+                                                                    className="row align-items-top"
+                                                                    key={index}>
+                                                                    <div className="col-md">
+                                                                        <h6 className="mb-0">
+                                                                            Point{' '}
+                                                                            {index +
+                                                                                1}
+                                                                        </h6>
+                                                                    </div>
+                                                                    <div className="col-auto pb-2">
+                                                                        <BtnCircleRemove
+                                                                            actions={{
+                                                                                remove: () =>
+                                                                                    __handleArrToggle(
+                                                                                        index,
+                                                                                        'whyYoullLoveThis',
+                                                                                    ),
+                                                                            }}
+                                                                        />
+                                                                    </div>
+                                                                </div>
+
+                                                                <WrapFormContext
+                                                                    formRequest={
+                                                                        vm
+                                                                    }
+                                                                    actions={{
+                                                                        change: (
+                                                                            name,
+                                                                            value,
+                                                                        ) =>
+                                                                            __handleArrChange(
+                                                                                index,
+                                                                                name,
+                                                                                value,
+                                                                                'whyYoullLoveThis',
+                                                                            ),
+                                                                    }}>
+                                                                    <FormInput
+                                                                        label="Title"
+                                                                        name="title"
+                                                                        placeholder="e.g Private Pool"
+                                                                    />
+
+                                                                    <FormTextArea
+                                                                        label="Description"
+                                                                        name="value"
+                                                                        className="mb-0"
+                                                                        placeholder="e.g Infinity pool overlooking the bay"
+                                                                    />
+                                                                </WrapFormContext>
+                                                            </div>
+                                                        )
+                                                    },
+                                                )}
+
+                                                <BtnPrimary
+                                                    type="button"
+                                                    isOutline
+                                                    className="w-100 mt-0 mb-3"
+                                                    handle={() =>
+                                                        __handleArrToggle(
+                                                            -1,
+                                                            'whyYoullLoveThis',
+                                                            propertyMpaFormWhyYouLoveThis(),
+                                                        )
+                                                    }>
+                                                    Add New
+                                                </BtnPrimary>
+                                            </GeneralRowForm>
                                         </WrapFormContext>
                                     </div>
                                 </div>
@@ -708,200 +935,114 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                     <div className="col-md-10">
                                         <WrapFormContext
                                             formRequest={
-                                                __formRequest.descriptions
+                                                __formRequest.descriptions?.[0]
                                             }
                                             actions={{
                                                 change: (name, value) =>
-                                                    __handleChangeWithParent(
+                                                    __handleArrChange(
+                                                        0,
                                                         name,
                                                         value,
                                                         'descriptions',
                                                     ),
                                             }}>
-                                            {__formRequest?.descriptions?.map(
-                                                (vm, index) => {
-                                                    const order = index + 1
+                                            <GeneralRowForm
+                                                label="Language"
+                                                isRequired>
+                                                <SelectBaseOptionLanguage
+                                                    name="language"
+                                                    isRequired
+                                                />
+                                            </GeneralRowForm>
 
-                                                    return (
-                                                        <div
-                                                            className="border border-neutral-400 px-3 pt-3 rounded-3 mb-3"
-                                                            key={index}>
-                                                            <div
-                                                                className="row align-items-top pb-4"
-                                                                key={index}>
-                                                                <div className="col-md">
-                                                                    <h6 className="mb-0">
-                                                                        Description{' '}
-                                                                        {index +
-                                                                            1}
-                                                                    </h6>
-                                                                </div>
-                                                                <div className="col-auto">
-                                                                    <BtnCircleRemove
-                                                                        actions={{
-                                                                            remove: () =>
-                                                                                __handleArrToggle(
-                                                                                    index,
-                                                                                    'descriptions',
-                                                                                ),
-                                                                        }}
-                                                                    />
-                                                                </div>
-                                                            </div>
+                                            <GeneralRowForm
+                                                label="Title"
+                                                isRequired={false}>
+                                                <FormInput
+                                                    // label="Title"
+                                                    name="title"
+                                                    placeholder="e.g Primary"
+                                                />
+                                            </GeneralRowForm>
+                                            <GeneralRowForm
+                                                label="Channel"
+                                                isRequired={false}>
+                                                <FormInput
+                                                    name="channel"
+                                                    placeholder="e.g Primary"
+                                                />
+                                            </GeneralRowForm>
+                                            <GeneralRowForm
+                                                label="The Space"
+                                                isRequired={false}>
+                                                <FormInput
+                                                    name="theSpace"
+                                                    placeholder="e.g Primary"
+                                                />
+                                            </GeneralRowForm>
 
-                                                            <WrapFormContext
-                                                                formRequest={vm}
-                                                                actions={{
-                                                                    change: (
-                                                                        name,
-                                                                        value,
-                                                                    ) =>
-                                                                        __handleArrChange(
-                                                                            index,
-                                                                            name,
-                                                                            value,
-                                                                            'descriptions',
-                                                                        ),
-                                                                }}>
-                                                                <GeneralRowForm
-                                                                    label="Language"
-                                                                    isRequired>
-                                                                    <SelectBaseOptionLanguage
-                                                                        name="language"
-                                                                        isRequired
-                                                                    />
-                                                                </GeneralRowForm>
+                                            {/*<GeneralRowForm*/}
+                                            {/*    label="Channel"*/}
+                                            {/*    isRequired={*/}
+                                            {/*        false*/}
+                                            {/*    }>*/}
+                                            {/*    <FormInput*/}
+                                            {/*        // label="Channel"*/}
+                                            {/*        name="channel"*/}
+                                            {/*        placeholder="e.g Primary"*/}
+                                            {/*    />*/}
+                                            {/*</GeneralRowForm>*/}
 
-                                                                <GeneralRowForm
-                                                                    label="Title"
-                                                                    isRequired={
-                                                                        false
-                                                                    }>
-                                                                    <FormInput
-                                                                        // label="Title"
-                                                                        name="title"
-                                                                        placeholder="e.g Primary"
-                                                                    />
-                                                                </GeneralRowForm>
-                                                                <GeneralRowForm
-                                                                    label="Channel"
-                                                                    isRequired={
-                                                                        false
-                                                                    }>
-                                                                    <FormInput
-                                                                        name="channel"
-                                                                        placeholder="e.g Primary"
-                                                                    />
-                                                                </GeneralRowForm>
-                                                                <GeneralRowForm
-                                                                    label="The Space"
-                                                                    isRequired={
-                                                                        false
-                                                                    }>
-                                                                    <FormInput
-                                                                        name="theSpace"
-                                                                        placeholder="e.g Primary"
-                                                                    />
-                                                                </GeneralRowForm>
+                                            <GeneralRowForm
+                                                label="Getting Around"
+                                                isRequired={false}>
+                                                <FormInput
+                                                    // label="Getting Around"
+                                                    name="gettingAround"
+                                                    placeholder="e.g Car"
+                                                />
+                                            </GeneralRowForm>
 
-                                                                {/*<GeneralRowForm*/}
-                                                                {/*    label="Channel"*/}
-                                                                {/*    isRequired={*/}
-                                                                {/*        false*/}
-                                                                {/*    }>*/}
-                                                                {/*    <FormInput*/}
-                                                                {/*        // label="Channel"*/}
-                                                                {/*        name="channel"*/}
-                                                                {/*        placeholder="e.g Primary"*/}
-                                                                {/*    />*/}
-                                                                {/*</GeneralRowForm>*/}
+                                            <GeneralRowForm
+                                                label="The Neighborhood"
+                                                isRequired={false}>
+                                                <FormInput
+                                                    // label="Getting Around"
+                                                    name="theNeighborhood"
+                                                    placeholder="e.g Car"
+                                                />
+                                            </GeneralRowForm>
 
-                                                                <GeneralRowForm
-                                                                    label="Getting Around"
-                                                                    isRequired={
-                                                                        false
-                                                                    }>
-                                                                    <FormInput
-                                                                        // label="Getting Around"
-                                                                        name="gettingAround"
-                                                                        placeholder="e.g Car"
-                                                                    />
-                                                                </GeneralRowForm>
+                                            <GeneralRowForm
+                                                label="Other Things To Note"
+                                                isRequired={false}>
+                                                <FormTextArea
+                                                    name="otherThingsToNote"
+                                                    placeholder="e.g Car"
+                                                />
+                                            </GeneralRowForm>
 
-                                                                <GeneralRowForm
-                                                                    label="The Neighborhood"
-                                                                    isRequired={
-                                                                        false
-                                                                    }>
-                                                                    <FormInput
-                                                                        // label="Getting Around"
-                                                                        name="theNeighborhood"
-                                                                        placeholder="e.g Car"
-                                                                    />
-                                                                </GeneralRowForm>
+                                            <GeneralRowForm
+                                                label="Guest Access"
+                                                isRequired={false}>
+                                                <FormInput
+                                                    // label="Guest Access"
+                                                    name="guestAccess"
+                                                    placeholder="e.g Root"
+                                                />
+                                            </GeneralRowForm>
 
-                                                                <GeneralRowForm
-                                                                    label="Other Things To Note"
-                                                                    isRequired={
-                                                                        false
-                                                                    }>
-                                                                    <FormTextArea
-                                                                        name="otherThingsToNote"
-                                                                        placeholder="e.g Car"
-                                                                    />
-                                                                </GeneralRowForm>
+                                            <GeneralRowForm
+                                                label="Summary"
+                                                isRequired={false}>
+                                                {/*<FormTextArea*/}
+                                                {/*    name="summary"*/}
+                                                {/*    placeholder="e.g Root"*/}
+                                                {/*/>*/}
 
-                                                                <GeneralRowForm
-                                                                    label="Guest Access"
-                                                                    isRequired={
-                                                                        false
-                                                                    }>
-                                                                    <FormInput
-                                                                        // label="Guest Access"
-                                                                        name="guestAccess"
-                                                                        placeholder="e.g Root"
-                                                                    />
-                                                                </GeneralRowForm>
-
-                                                                <GeneralRowForm
-                                                                    label="Summary"
-                                                                    isRequired={
-                                                                        false
-                                                                    }>
-                                                                    {/*<FormTextArea*/}
-                                                                    {/*    name="summary"*/}
-                                                                    {/*    placeholder="e.g Root"*/}
-                                                                    {/*/>*/}
-
-                                                                    <FormTinyMCE
-                                                                        name="summary"
-                                                                        isSimple
-                                                                    />
-                                                                </GeneralRowForm>
-                                                            </WrapFormContext>
-                                                        </div>
-                                                    )
-                                                },
-                                            )}
+                                                <FormTinyMCE name="summary" />
+                                            </GeneralRowForm>
                                         </WrapFormContext>
-
-                                        <div className="row justify-content-center">
-                                            <div className="col-md-12">
-                                                <BtnPrimary
-                                                    type="button"
-                                                    isOutline
-                                                    className="w-100 mt-0 mb-3"
-                                                    handle={() =>
-                                                        __handleArrToggle(
-                                                            -1,
-                                                            'descriptions',
-                                                            propertyMapFormDesc(),
-                                                        )
-                                                    }>
-                                                    Add New Description
-                                                </BtnPrimary>
-                                            </div>
-                                        </div>
                                     </div>
                                 </div>
                             </CardDropdown>

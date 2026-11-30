@@ -105,7 +105,13 @@ const IslandGuideAreaMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                             <FormTinyMCE
                                                 name="description"
                                                 placeholder="e.g Nestled along a pristine stretch of coastline in Nusa Lembongan."
-                                                isSimple
+                                            />
+                                        </GeneralRowForm>
+
+                                        <GeneralRowForm label="Additional Content">
+                                            <FormTinyMCE
+                                                name="additionalContent"
+                                                placeholder="e.g Nestled along a pristine stretch of coastline in Nusa Lembongan."
                                             />
                                         </GeneralRowForm>
 
