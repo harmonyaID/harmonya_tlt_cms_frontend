@@ -1,9 +1,8 @@
-import { FC } from 'react'
 import Select from 'react-select'
 import CreatableSelect from 'react-select/creatable'
 import { SelectOptionProps } from '@/type/form.type'
 
-const SelectOption: FC<SelectOptionProps> = (props) => {
+const SelectOption = (props: SelectOptionProps) => {
     const {
         id = '',
         name = '',
@@ -47,11 +46,13 @@ const SelectOption: FC<SelectOptionProps> = (props) => {
                 backgroundColor: isFocused
                     ? 'var(--bs-tint-300)'
                     : 'var(--bs-white-mood-theme)',
-                color: isFocused ? 'var(--bs-black)' : 'var(--bs-neutral-100)',
+                color: isFocused
+                    ? 'var(--bs-neutral-500)'
+                    : 'var(--bs-neutral-100)',
 
                 ':hover': {
                     backgroundColor: 'var(--bs-tint-300)',
-                    color: 'var(--bs-black)',
+                    color: 'var(--bs-neutral-500)',
                 },
             }
         },

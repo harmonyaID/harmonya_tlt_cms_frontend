@@ -23,14 +23,17 @@ import ImgGeneralDefault from '@/asset/image/default/general-default.svg'
 import IconWORD from '@/asset/image/icon/flat-doc-icon.png'
 import IconPDF from '@/asset/image/icon/flat-pdf-icon.svg'
 import IconEXCEL from '@/asset/image/icon/flat-xls-icon.png'
+import { RenderPreviewVideo } from '@/component/general/PreviewVideo.tsx'
 import {
     checkFileTypeFromUrl,
+    IS_FILE_WORD_OR_EXCEL,
     IS_TYPE_FILE_EXCEL,
     IS_TYPE_FILE_PDF,
     IS_TYPE_FILE_WORD,
 } from '@/config/objectList.config'
 import { useHookContextForm } from '@/context/Form.context'
 import { eventUploadFile } from '@/helper/actionEvent.helper'
+import joinClassNameHelper from '@/helper/base/joinClassName.helper.ts'
 import { notifyError } from '@/helper/base/notifyGeneral.helper'
 import useComponentInputConfigHook from '@/hook/base/useComponentInputConfig.hook'
 import { BtnCircleRemove, BtnPrimary } from '../general/Button'
@@ -55,6 +58,7 @@ const FormUploadFile: FC<FormUploadFileProps> = (props) => {
     const {
         label = '',
         subTitle = 'Webp, JPG, PNG, & JPEG',
+        recommendedSize = '',
         id = '',
         required = false,
         isMulti = false,
@@ -81,6 +85,9 @@ const FormUploadFile: FC<FormUploadFileProps> = (props) => {
 
         dataPreviewBy = 'url',
         classNameLayoutImage = '',
+
+        isPreviewVideo = false,
+        classNameLayoutVideo,
     } = props
 
     const idInput = id || uniqueId
@@ -139,18 +146,18 @@ const FormUploadFile: FC<FormUploadFileProps> = (props) => {
         return isImage
             ? fileUrl
             : isBase64 && fileUrl.includes('application/pdf')
-            ? IconPDF
-            : isBase64 && fileUrl.includes('application/msword')
-            ? IconWORD
-            : isBase64 && fileUrl.includes('application/vnd.ms-excel')
-            ? IconEXCEL
-            : checkFileTypeFromUrl(fileUrl, IS_TYPE_FILE_PDF)
-            ? IconPDF
-            : checkFileTypeFromUrl(fileUrl, IS_TYPE_FILE_WORD)
-            ? IconWORD
-            : checkFileTypeFromUrl(fileUrl, IS_TYPE_FILE_EXCEL)
-            ? IconEXCEL
-            : null
+              ? IconPDF
+              : isBase64 && fileUrl.includes('application/msword')
+                ? IconWORD
+                : isBase64 && fileUrl.includes('application/vnd.ms-excel')
+                  ? IconEXCEL
+                  : checkFileTypeFromUrl(fileUrl, IS_TYPE_FILE_PDF)
+                    ? IconPDF
+                    : checkFileTypeFromUrl(fileUrl, IS_TYPE_FILE_WORD)
+                      ? IconWORD
+                      : checkFileTypeFromUrl(fileUrl, IS_TYPE_FILE_EXCEL)
+                        ? IconEXCEL
+                        : null
     }
     // Handle Preview in Modal End
 
@@ -336,17 +343,19 @@ const FormUploadFile: FC<FormUploadFileProps> = (props) => {
                       return { [dataPreviewBy]: vm, name: '' }
                   })
                 : isObject(dataValue)
-                ? [{ ...dataValue }]
-                : [
-                      {
-                          [dataPreviewBy]: dataValue,
-                          name: nameFileDefault || '',
-                          size: '',
-                          type: '',
-                      },
-                  ]
+                  ? [{ ...dataValue }]
+                  : [
+                        {
+                            [dataPreviewBy]: dataValue,
+                            name: nameFileDefault || '',
+                            size: '',
+                            type: '',
+                        },
+                    ]
 
             setPreviewFiles(dataFiles)
+        } else {
+            setPreviewFiles([])
         }
 
         _handleDragDrop()
@@ -360,26 +369,26 @@ const FormUploadFile: FC<FormUploadFileProps> = (props) => {
     }) => {
         return (
             <div
-                className={
-                    'position-relative overflow-hidden border border-neutral-400 b-rad-8 mt-2' +
-                    (classNameLayoutImage ? ` ${classNameLayoutImage}` : '')
-                }>
+                className={joinClassNameHelper(
+                    'position-relative overflow-hidden border border-neutral-400 b-rad-8 mt-2',
+                    classNameLayoutImage,
+                )}>
                 <div
                     className="wp-img-preview"
                     onClick={() => _handlePreviewDetailImage(true, passIndex)}>
                     <HoverZoom />
 
-                    {/*<Image*/}
-                    {/*    src={_handleRenderIcon(dataImage)}*/}
-                    {/*    alt={dataImage?.name || ''}*/}
-                    {/*    fallback={ImgGeneralDefault}*/}
-                    {/*    className="data-img data-img-contain"*/}
-                    {/*/>*/}
+                    <Image
+                        src={_handleRenderIcon(dataImage)}
+                        alt={dataImage?.name || ''}
+                        fallback={ImgGeneralDefault}
+                        className="data-img data-img-contain object-fit-contain"
+                    />
                 </div>
 
                 <BtnCircleRemove
-                    className="btn-icon-remove-top-right z-index-999"
-                    action={{
+                    className="btn-icon-remove-top-right z-2"
+                    actions={{
                         remove: () => _handleRemove(passIndex),
                     }}
                 />
@@ -394,12 +403,12 @@ const FormUploadFile: FC<FormUploadFileProps> = (props) => {
         return (
             <div className="box-preview-file mt-2">
                 <div className="data-icon cursor-pointer">
-                    {/*<Image*/}
-                    {/*    src={_handleRenderIcon(dataDocument)}*/}
-                    {/*    alt={dataDocument?.name || ''}*/}
-                    {/*    fallback={ImgGeneralDefault}*/}
-                    {/*    className="object-fit-contain"*/}
-                    {/*/>*/}
+                    <Image
+                        src={_handleRenderIcon(dataDocument)}
+                        alt={dataDocument?.name || ''}
+                        fallback={ImgGeneralDefault}
+                        className="object-fit-contain"
+                    />
                 </div>
 
                 <div className="wp-content-file overflow-hidden">
@@ -420,17 +429,44 @@ const FormUploadFile: FC<FormUploadFileProps> = (props) => {
                             className="btn btn-sm text-blue-300 p-0 mt-0 me-3"
                             onClick={() =>
                                 _handlePreviewDetailImage(true, passIndex)
-                            }>
+                            }
+                            type="button">
                             <Eye variant="Bold" size="18" />
                         </button>
 
                         <button
-                            className="btn btn-sm text-danger-200 p-0 mt-0"
-                            onClick={() => _handleRemove(passIndex)}>
+                            className="btn btn-sm text-danger-200 p-0 mt-0 z-2"
+                            onClick={() => _handleRemove(passIndex)}
+                            type="button">
                             <Trash variant="Bold" size="16" />
                         </button>
                     </div>
                 </div>
+            </div>
+        )
+    }
+
+    const LayoutVideo = ({
+        dataFile,
+        passIndex,
+    }: LayoutImageAndDocumentProps) => {
+        return (
+            <div
+                className={joinClassNameHelper(
+                    'position-relative overflow-hidden border border-neutral-400 b-rad-8 mt-2',
+                    classNameLayoutImage || classNameLayoutVideo,
+                )}>
+                {dataFile && dataFile[dataPreviewBy] ? (
+                    <RenderPreviewVideo src={dataFile[dataPreviewBy]} />
+                ) : (
+                    <h5 className="">No File Available</h5>
+                )}
+                <BtnCircleRemove
+                    className="btn-icon-remove-top-right z-2"
+                    actions={{
+                        remove: () => _handleRemove(passIndex),
+                    }}
+                />
             </div>
         )
     }
@@ -443,8 +479,8 @@ const FormUploadFile: FC<FormUploadFileProps> = (props) => {
         <>
             <div
                 className={
-                    'form-group form-upload-file-area' +
-                    (props.className ? ` ${props.className}` : '')
+                    'form-group form-upload-file-area ' +
+                    (props?.className || '')
                 }>
                 {label ? (
                     <label htmlFor={idInput} className="form-label">
@@ -480,8 +516,20 @@ const FormUploadFile: FC<FormUploadFileProps> = (props) => {
                         </p>
 
                         {subTitle ? (
-                            <p className="fs-12 text-neutral-400">{subTitle}</p>
+                            <p className="fs-12 m-0 text-neutral-400">
+                                {subTitle}
+                            </p>
                         ) : null}
+
+                        {recommendedSize && (
+                            <p className="fs-12 m-0 text-neutral-400">
+                                Recommended Size :{' '}
+                                <span className="text-primary">
+                                    {' '}
+                                    {recommendedSize}
+                                </span>
+                            </p>
+                        )}
                     </div>
 
                     <div className="d-flex w-100 justify-content-center">
@@ -548,6 +596,11 @@ const FormUploadFile: FC<FormUploadFileProps> = (props) => {
                                 isGeneralFile ? (
                                     <LayoutDocument
                                         dataDocument={previewFiles[0]}
+                                        passIndex={0}
+                                    />
+                                ) : isPreviewVideo ? (
+                                    <LayoutVideo
+                                        dataFile={previewFiles[0]}
                                         passIndex={0}
                                     />
                                 ) : (
