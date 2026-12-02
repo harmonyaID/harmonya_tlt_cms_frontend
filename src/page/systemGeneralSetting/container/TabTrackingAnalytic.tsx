@@ -28,13 +28,15 @@ import TextMoreLess from '@/component/general/TextMoreLess.tsx'
 const initForm = {
     name: '',
     key: '',
-    value: '',
+    head: '',
+    body: '',
 }
 
 const initMapForm = (passData) => ({
     name: passData.name || '',
     key: passData.key || '',
-    value: passData.value || '',
+    head: passData.head || '',
+    body: passData.body || '',
 })
 
 const TabTrackingAnalytic = () => {
@@ -111,7 +113,7 @@ const TabTrackingAnalytic = () => {
                     <TableThemeLogic
                         isLoading={__isLoading}
                         isNoWrap
-                        ths={['Name', 'Key', 'Value', '']}
+                        ths={['Name', 'Key', 'Head', 'Body', '']}
                         tds={__list}>
                         {__list.map((type) => (
                             <tr key={type.id}>
@@ -119,7 +121,12 @@ const TabTrackingAnalytic = () => {
                                 <td>{type.key || '-'}</td>
                                 <td className="max-w-300px">
                                     <TextMoreLess>
-                                        {type.value || '-'}
+                                        {type.head || '-'}
+                                    </TextMoreLess>
+                                </td>
+                                <td className="max-w-300px">
+                                    <TextMoreLess>
+                                        {type.body || '-'}
                                     </TextMoreLess>
                                 </td>
                                 <td>
@@ -201,8 +208,15 @@ const TabTrackingAnalytic = () => {
                                 placeholder="e.g Career"
                             />
                             <FormTextArea
-                                label="Value"
-                                name="value"
+                                label="Head"
+                                name="head"
+                                required
+                                placeholder="Some value"
+                                rows={15}
+                            />
+                            <FormTextArea
+                                label="Body"
+                                name="body"
                                 required
                                 placeholder="Some value"
                                 rows={15}

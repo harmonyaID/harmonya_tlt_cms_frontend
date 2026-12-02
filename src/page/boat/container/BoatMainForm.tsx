@@ -281,6 +281,7 @@ const BoatMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                             isRequired>
                                             <FormUploadFileWithActionPreviewLogic
                                                 isUseInputDesc={false}
+                                                recommendedSize="1200 x 675px"
                                                 formName="photos"
                                                 dataFiles={__dataFiles}
                                                 formRequest={__formRequest}
@@ -329,6 +330,7 @@ const BoatMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                             <FormUploadFileWithActionPreviewLogic
                                                 isUseInputDesc={false}
                                                 formName="promoPhotos"
+                                                recommendedSize="1345 x 228px"
                                                 dataFiles={__dataFilesPromo}
                                                 formRequest={__formRequest}
                                             />
@@ -377,6 +379,7 @@ const BoatMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                 <FormUploadFile
                                                     name="mapImage"
                                                     isUseHook={false}
+                                                    recommendedSize="1345 x 750px"
                                                     classNameLayoutImage="col-md-5"
                                                     value={
                                                         __formRequest.mapImage
@@ -416,6 +419,7 @@ const BoatMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                             ) : (
                                                 <FormUploadFile
                                                     name="featuredImage"
+                                                    recommendedSize="1200 x 675px"
                                                     isUseHook={false}
                                                     classNameLayoutImage="col-md-5"
                                                     value={

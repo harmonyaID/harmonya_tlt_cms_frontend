@@ -429,6 +429,7 @@ const TabTLTTeam = () => {
                                 <FormUploadFile
                                     name="photo"
                                     isUseHook={false}
+                                    recommendedSize="1200 x 675px"
                                     label="Photo"
                                     classNameLayoutImage="col-md-5"
                                     value={__formRequest.photo}

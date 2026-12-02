@@ -229,6 +229,7 @@ const ContentOfferMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                     label="Thumbnail"
                                                     name="thumbnail"
                                                     required
+                                                    recommendedSize="1600 x 900px or 1200 x 675px"
                                                     isUseHook={false}
                                                     isPreview={false}
                                                     accept="image/*"
