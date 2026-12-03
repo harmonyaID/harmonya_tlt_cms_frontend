@@ -137,6 +137,7 @@ const FormUploadFileWithActionPreviewLogic = (
                     subTitle={props.subTitle}
                     classNameLabel="fs-16"
                     required={required}
+                    recommendedSize={props.recommendedSize}
                     dataPreviewBy={dataBy}
                     isMulti={isMulti}
                     isPreview={false}

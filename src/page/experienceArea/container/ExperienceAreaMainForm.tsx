@@ -345,6 +345,7 @@ const ExperienceAreaMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                     required
                                                     isUseHook={false}
                                                     isPreview={false}
+                                                    recommendedSize="1200 x 675px"
                                                     accept="image/*"
                                                     actions={{
                                                         onChange: (
@@ -412,6 +413,7 @@ const ExperienceAreaMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                     isUseHook={false}
                                                     isPreview={false}
                                                     accept="image/*"
+                                                    recommendedSize="1620 x 275px"
                                                     actions={{
                                                         onChange: (
                                                             _,
@@ -469,6 +471,7 @@ const ExperienceAreaMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                 <FormUploadFile
                                                     name="mapImage"
                                                     isUseHook={false}
+                                                    recommendedSize="1975 x 623px"
                                                     classNameLayoutImage="col-md-5"
                                                     value={
                                                         __formRequest.mapImage
