@@ -279,6 +279,7 @@ const TabBlogAffiliate = () => {
                                     label="Banner Image"
                                     name="bannerImage"
                                     isUseHook={false}
+                                    recommendedSize="1620 x 275px"
                                     isPreview={false}
                                     accept="image/*"
                                     actions={{

@@ -568,6 +568,7 @@ const TabTLTMediaPartner = () => {
                                         name={PARAM_FEATURE_IMAGE}
                                         isUseHook={false}
                                         isPreview={false}
+                                        recommendedSize="1200 x 675px"
                                         accept="image/*"
                                         actions={{
                                             onChange: (name, newFiles) => {

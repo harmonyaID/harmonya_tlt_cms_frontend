@@ -160,6 +160,7 @@ const ContentExMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                 <FormUploadFileWithActionPreviewLogic
                                                     isUseInputDesc={false}
                                                     formName="photos"
+                                                    recommendedSize="1200 x 675px"
                                                     dataFiles={__dataFiles}
                                                     formRequest={__formRequest}
                                                 />
@@ -279,6 +280,7 @@ const ContentExMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                     label="Thumbnail"
                                                     name="thumbnail"
                                                     required
+                                                    recommendedSize="1200 x 675px"
                                                     isUseHook={false}
                                                     isPreview={false}
                                                     accept="image/*"
@@ -343,6 +345,7 @@ const ContentExMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                     isUseHook={false}
                                                     isPreview={false}
                                                     accept="image/*"
+                                                    recommendedSize="1921 x 969px"
                                                     actions={{
                                                         onChange: (
                                                             _,
