@@ -1,3 +1,4 @@
+import SelectOptionExperienceTag from '@/common/dataForm/SelectOptionExperienceTag.tsx'
 import SectionFormSEOInfo from '@/common/dataForm/SectionFormSEOInfo.tsx'
 import FormUploadFileWithActionPreviewLogic from '@/common/misc/FormUploadFileWithActionPreview.logic.tsx'
 import PreviewFileModalLogic from '@/common/misc/PreviewFileModal.logic.tsx'
@@ -38,6 +39,11 @@ const ContentExMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
         __handleChangeWithParent,
         __handleArrAddMulti,
         __handleArrChange,
+
+        // Tags
+        __listTags,
+        __handleTagChoose,
+        __handleTagRemove,
 
         // Thumbnail
         __previewThumbnail,
@@ -360,6 +366,8 @@ const ContentExMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                     formRequest={__formRequest}
                                     actions={{
                                         change: __handleChange,
+                                        changeTagsOld: (data) =>
+                                            __handleTagChoose(data),
                                     }}>
                                     <Card title="Other Information">
                                         <div>
@@ -520,6 +528,21 @@ const ContentExMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                         label: 'Yes',
                                                     },
                                                 ]}
+                                            />
+
+                                            <SelectOptionExperienceTag
+                                                label="Tags"
+                                                name="tagIds"
+                                                nameOfChange="changeTagsOld"
+                                                isUseHook
+                                                isOnlyChoose
+                                                isMulti
+                                                isClearable
+                                                ids={__formRequest?.tagIds || []}
+                                                dataList={__listTags}
+                                                dataActions={{
+                                                    remove: __handleTagRemove,
+                                                }}
                                             />
 
                                             <FormInput
