@@ -70,6 +70,14 @@ export const SrvExperienceAreaTrashWithId = (
 export const SrvExperienceAreaRestore = (id: string | number = ''): string =>
     baseAPIExperienceArea + '/trash/' + id + '/restore'
 
+const baseAPIExperienceTag = baseAPI + '/experiences/tags'
+export const SrvExperienceTagCRUD = objectPathEndPointAPI(baseAPIExperienceTag)
+export const SrvExperienceTagTrash = baseAPIExperienceTag + '/trash'
+export const SrvExperienceTagTrashWithId = (id: string | number = ''): string =>
+    baseAPIExperienceTag + '/trash/' + id
+export const SrvExperienceTagRestore = (id: string | number = ''): string =>
+    baseAPIExperienceTag + '/trash/' + id + '/restore'
+
 export const SrvExperienceInquiryFormsCRUD = objectPathEndPointAPI(
     baseAPI + '/experiences/inquiry-forms',
 )

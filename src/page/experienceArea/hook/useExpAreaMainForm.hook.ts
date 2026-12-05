@@ -51,7 +51,9 @@ const initMapForm = (passData) => ({
     customInformations: passData?.customInformations?.length
         ? passData.customInformations
         : [],
-    propertyIds: passData?.propertyIds || [],
+    propertyIds: passData?.properties?.length
+        ? passData.properties.map((vm) => vm.id)
+        : passData?.propertyIds || [],
     blogIds: passData?.blogIds || [],
     experienceSection1Ids: passData?.experienceSection1Ids || [],
     experienceSection2Ids: passData?.experienceSection2Ids || [],
