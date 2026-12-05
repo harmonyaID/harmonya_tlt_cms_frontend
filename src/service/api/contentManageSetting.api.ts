@@ -25,6 +25,10 @@ import {
     SrvExperienceAreaTrashWithId,
     SrvExperienceCategoryCRUD,
     SrvExperienceInquiryFormsCRUD,
+    SrvExperienceTagCRUD,
+    SrvExperienceTagRestore,
+    SrvExperienceTagTrash,
+    SrvExperienceTagTrashWithId,
     SrvExperienceTypeCRUD,
     SrvExperienceTypeRestore,
     SrvExperienceTypeTrash,
@@ -148,6 +152,16 @@ export const permanentDeleteExperienceArea = (id: string | number) =>
     _shapeMethodDel(SrvExperienceAreaTrashWithId(id))
 export const restoreExperienceArea = (id: string | number) =>
     _shapeMethodPost(SrvExperienceAreaRestore(id))
+
+export const apiExperienceTag = {
+    ..._shapeObjectMethodCRUD(SrvExperienceTagCRUD),
+}
+export const getExperienceTagTrash = (search: any) =>
+    _shapeMethodGetSearch(SrvExperienceTagTrash, search)
+export const permanentDeleteExperienceTag = (id: string | number) =>
+    _shapeMethodDel(SrvExperienceTagTrashWithId(id))
+export const restoreExperienceTag = (id: string | number) =>
+    _shapeMethodPost(SrvExperienceTagRestore(id))
 
 export const apiExperienceInquiryForm = {
     ..._shapeObjectMethodCRUD(SrvExperienceInquiryFormsCRUD),

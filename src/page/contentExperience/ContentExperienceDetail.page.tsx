@@ -167,6 +167,34 @@ const ContentExperienceDetailPage = () => {
                                                             '-',
                                                     ),
                                                     objectListDetail(
+                                                        'Tags',
+                                                        __detail?.tags &&
+                                                            __detail?.tags
+                                                                .length ? (
+                                                            <div className="d-inline-flex gap-2">
+                                                                {__detail?.tags?.map(
+                                                                    (
+                                                                        tag,
+                                                                        index,
+                                                                    ) => (
+                                                                        <BadgeStatusGeneral
+                                                                            value={
+                                                                                tag?.name ||
+                                                                                '-'
+                                                                            }
+                                                                            className="text-bg-neutral-300 fw-normal"
+                                                                            key={
+                                                                                index
+                                                                            }
+                                                                        />
+                                                                    ),
+                                                                ) || '-'}
+                                                            </div>
+                                                        ) : (
+                                                            '-'
+                                                        ),
+                                                    ),
+                                                    objectListDetail(
                                                         'Open Hours',
                                                         __detail?.openHours ||
                                                             '-',
