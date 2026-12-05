@@ -217,7 +217,6 @@ const TabTrackingAnalytic = () => {
                             <FormTextArea
                                 label="Body"
                                 name="body"
-                                required
                                 placeholder="Some value"
                                 rows={15}
                             />
