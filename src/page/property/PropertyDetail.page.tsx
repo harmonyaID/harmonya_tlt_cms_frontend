@@ -186,11 +186,8 @@ const PropertyDetailPage = () => {
                                                                 'Status Active',
                                                                 <TextTrueOrFalse
                                                                     value={
-                                                                        __detail
-                                                                            ?.status
-                                                                            ?.id
-                                                                            ? true
-                                                                            : false
+                                                                        Number(__detail?.status?.id) === 1 ||
+                                                                        __detail?.status?.name === 'Active'
                                                                     }
                                                                 />,
                                                             ),

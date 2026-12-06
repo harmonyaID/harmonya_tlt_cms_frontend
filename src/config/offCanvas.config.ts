@@ -21,3 +21,6 @@ export const OCPropertyInquiryDetail = 'offCanvasPropertyInquiryDetail'
 
 // Contact Form
 export const OCContactFormCRUD = 'offCanvasContactFormCRUD'
+
+// Property Variant
+export const OCPropertyVariantSyncGuesty = 'offCanvasPropertyVariantSyncGuesty'
