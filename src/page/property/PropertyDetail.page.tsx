@@ -400,6 +400,10 @@ const PropertyDetailPage = () => {
                                                                                         '',
                                                                                 ),
                                                                                 objectTabContent(
+                                                                                    'Area',
+                                                                                    vm?.area?.name || '-',
+                                                                                ),
+                                                                                objectTabContent(
                                                                                     'Longitude & Latitude',
                                                                                     <>
                                                                                         {vm.longitude ||
