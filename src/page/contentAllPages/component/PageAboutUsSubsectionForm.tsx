@@ -186,8 +186,7 @@ const PageAboutUsSubsectionForm = ({
                             accept="image/*"
                             actions={{
                                 onChange: (_, newFiles) => {
-                                    // @ts-ignore
-                                    const img = new Image()
+                                    const img = document.createElement('img')
                                     const objectUrl =
                                         URL.createObjectURL(newFiles)
 
