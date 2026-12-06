@@ -95,7 +95,8 @@ const PageAboutUsPostForm = ({
                                     accept="image/*"
                                     actions={{
                                         onChange: (_, newFiles) => {
-                                            const img = new Image()
+                                            const img =
+                                                document.createElement('img')
                                             const objectUrl =
                                                 URL.createObjectURL(newFiles)
 
