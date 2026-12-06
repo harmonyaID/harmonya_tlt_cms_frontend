@@ -31,6 +31,9 @@ export const SrvPropertyVariantPhotosCreate = (propertyId) =>
 export const SrvPropertyVariantPhotosRemove = (propertyId, photoId) =>
     SrvPropertyVariantPhotosCreate(propertyId) + '/' + photoId
 
+export const SrvPropertyVariantSyncGuestyStatus =
+    baseAPIPropertyVariant + '/sync-guesty/status'
+
 export const SrvPropertyVariantTrash = baseAPIPropertyVariant + '/trash'
 
 export const SrvPropertyVariantTrashWithId = (
@@ -105,6 +108,15 @@ export const SrvPropertyTagTrashWithId = (id: string | number = ''): string =>
     baseAPITag + '/trash/' + id
 export const SrvPropertyTagRestore = (id: string | number = ''): string =>
     baseAPITag + '/trash/' + id + '/restore'
+
+const baseAPIArea = baseAPIProperty + '/areas'
+export const SrvPropertyAreaCRUD: SrvWithFeature =
+    objectPathEndPointAPI(baseAPIArea)
+export const SrvPropertyAreaTrash = baseAPIArea + '/trash'
+export const SrvPropertyAreaTrashWithId = (id: string | number = ''): string =>
+    baseAPIArea + '/trash/' + id
+export const SrvPropertyAreaRestore = (id: string | number = ''): string =>
+    baseAPIArea + '/trash/' + id + '/restore'
 
 // Setting Static
 const baseAPIDataStatic =

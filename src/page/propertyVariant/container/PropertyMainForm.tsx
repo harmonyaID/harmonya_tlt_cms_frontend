@@ -15,6 +15,7 @@ import SelectOptionPropertyBedType from '@/common/dataForm/SelectOptionPropertyB
 import SelectOptionPropertyRoomType from '@/common/dataForm/SelectOptionPropertyRoomType.tsx'
 import SelectOptionPropertySourceType from '@/common/dataForm/SelectOptionPropertySourceType.tsx'
 import SelectOptionPropertyTag from '@/common/dataForm/SelectOptionPropertyTag.tsx'
+import SelectOptionPropertyStatus from '@/common/dataForm/SelectOptionPropertyStatus.tsx'
 import SelectOptionPropertyType from '@/common/dataForm/SelectOptionPropertyType.tsx'
 import PreviewFileModalLogic from '@/common/misc/PreviewFileModal.logic.tsx'
 import Card from '@/component/card/Card.tsx'
@@ -211,6 +212,13 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                 <SelectBaseOptionStaticUnitType
                                                     name="unitTypeId"
                                                     isRequired
+                                                />
+                                            </GeneralRowForm>
+                                            <GeneralRowForm label="Status" isRequired>
+                                                <SelectOptionPropertyStatus
+                                                    name="statusId"
+                                                    isUseHook
+                                                    required
                                                 />
                                             </GeneralRowForm>
                                             <GeneralRowForm
