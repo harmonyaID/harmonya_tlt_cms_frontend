@@ -10,6 +10,7 @@ import RenderHtml from '@/component/general/RenderHtml.tsx'
 import TinyMCERenderer from '@/component/general/TinyMCERenderer.tsx'
 import LoadingStatePreviewData from '@/component/loading/LoadingStatePreviewData.tsx'
 import { objectListDetail } from '@/config/objectList.config.ts'
+import PageContentPreview from '@/page/contentAllPages/component/PageContentPreview.tsx'
 import PageMainForm from '@/page/contentAllPages/container/PageMainForm.tsx'
 import usePageDetailHook from '@/page/contentAllPages/hook/usePageDetail.hook.ts'
 import contentAllPages from '@/path/contentAllPages.path.ts'
@@ -118,19 +119,20 @@ const ContentPageDetailPage = () => {
                                             </PreElement>,
                                         ),
 
-                                        objectListDetail(
-                                            'Content',
-                                            __detail.content ? (
-                                                <TinyMCERenderer
-                                                    content={__detail.content}
-                                                />
-                                            ) : (
-                                                '-'
-                                            ),
-                                        ),
                                     ]}
                                 />
                             </CardDropdown>
+
+                            {!isEmpty(__detail?.content) ? (
+                                <CardDropdown
+                                    title="Content Information"
+                                    id="section-content-information"
+                                    isShow>
+                                    <PageContentPreview
+                                        content={__detail.content}
+                                    />
+                                </CardDropdown>
+                            ) : null}
 
                             {/*<CardDropdown*/}
                             {/*    title="Content Information"*/}
