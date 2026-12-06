@@ -72,6 +72,7 @@ import contentSettingPath from '@/path/contentSetting.path.ts'
 import dashboardPath from '@/path/dashboard.path'
 import experienceAreaPath from '@/path/experienceArea.path.ts'
 import { experienceSetting } from '@/path/experienceManage.path.ts'
+import experienceTagPath from '@/path/experienceTag.path.ts'
 import experienceTypePath from '@/path/experienceType.path.ts'
 import islandGuideAreaPath from '@/path/islandGuideArea.path.ts'
 import { islandGuideSetting } from '@/path/islandGuideManage.path.ts'
@@ -352,6 +353,7 @@ const MainMenu = ({ idDataBsParent = '#sidebarMenu' }: MainMenuProps) => {
                     subMenus={[
                         _configParamSubMenu('Type', experienceTypePath.main),
                         _configParamSubMenu('Area', experienceAreaPath.main),
+                        _configParamSubMenu('Tag', experienceTagPath.main),
                         // _configParamSubMenu(
                         //     'Experience',
                         //     contentSettingPath.experience,

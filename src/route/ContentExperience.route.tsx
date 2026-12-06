@@ -5,6 +5,7 @@ import SuspenseLayout from '@/component/layout/Suspense.layout.tsx'
 import contentExperiencePath from '@/path/contentExperience.path.ts'
 import experienceAreaPath from '@/path/experienceArea.path.ts'
 import experienceInquiryFormPath from '@/path/experienceInquiryForm.path.ts'
+import experienceTagPath from '@/path/experienceTag.path.ts'
 import experienceTypePath from '@/path/experienceType.path.ts'
 
 const mainPath = contentExperiencePath.main
@@ -23,6 +24,11 @@ const ContentExperienceEditPage = lazy(
 )
 const ContentExperienceDetailPage = lazy(
     () => import('@/page/contentExperience/ContentExperienceDetail.page.tsx'),
+)
+
+const ExperienceTagSettingPage = lazy(
+    () =>
+        import('@/page/contentSetting/experienceTagSetting/ExperienceTagSetting.page.tsx'),
 )
 
 // Inquiry Form
@@ -153,6 +159,24 @@ const ContentExperienceRoute = () => (
                         <ExpInquiryFormTrashPage />
                     </SuspenseLayout>
                 }
+            />
+        </Route>
+
+        <Route path={experienceTagPath.main}>
+            <Route
+                index
+                path={experienceTagPath.main}
+                element={
+                    <SuspenseLayout
+                        titleNavbar="Experience Tag"
+                        isCheckPermission={false}>
+                        <ExperienceTagSettingPage />
+                    </SuspenseLayout>
+                }
+            />
+            <Route
+                path="*"
+                element={<Page404Layout to={experienceTagPath.main} />}
             />
         </Route>
 

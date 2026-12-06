@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useParams } from 'react-router'
-import { isEmpty, isNumber } from 'lodash'
+import { isArray, isEmpty, isNumber, isObject } from 'lodash'
 import { initSEOFormConfig, mapSEOFormConfig } from '@/config/SEOForm.config.ts'
 import { useGlobalPrivateContext } from '@/context/GlobalPrivate.context.tsx'
 import useNestedFormHook from '@/hook/base/useNestedForm.hook.ts'
@@ -35,6 +35,7 @@ const initMapForm = (passData) => {
         deletePhotoIds: [],
         catalogs: !isEmpty(passData.catalogs) ? passData.catalogs : [],
         deleteCatalogIds: [],
+        tagIds: [],
         seo: { ...mapSEOFormConfig(passData?.seo || {}) },
     }
 }
@@ -58,6 +59,7 @@ const initForm = {
     catalogs: [],
     deletePhotoIds: [],
     deleteCatalogIds: [],
+    tagIds: [],
     seo: {
         ...initSEOFormConfig,
     },
@@ -89,7 +91,34 @@ const useContentExMainFormHook = ({ isEdit = false }: { isEdit?: boolean }) => {
 
     const [isLoading, setIsLoading] = useState(false)
 
+    const [listTags, setListTags] = useState<any[]>([])
+
     const nestedForm = useNestedFormHook(formRequest, setFormRequest)
+
+    const _handleTagChoose = (newTag) => {
+        if (!isEmpty(newTag)) {
+            const checkData = isArray(newTag)
+                ? newTag[0]
+                : isObject(newTag)
+                  ? newTag
+                  : {}
+
+            // @ts-ignore
+            nestedForm._handleArrAddMulti('tagIds', [checkData.id])
+
+            // @ts-ignore
+            setListTags((prev) => [...prev, ...[].concat(newTag)])
+        }
+    }
+
+    const _handleTagRemove = (dataTag) => {
+        setFormRequest((prev) => ({
+            ...prev,
+            tagIds: prev.tagIds.filter((tagId) => tagId !== dataTag.id),
+        }))
+
+        setListTags((prev) => prev.filter((tag) => tag.id !== dataTag.id))
+    }
 
     const _handleThumbnailRemove = () => {
         setPreviewThumbnail('')
@@ -116,11 +145,12 @@ const useContentExMainFormHook = ({ isEdit = false }: { isEdit?: boolean }) => {
                 //@ts-ignore
                 setFormRequest({
                     ...initMapForm(res),
+                    tagIds: (res?.tags || []).map((vm) => vm.id),
                 })
 
-                // if (res?.tags && res?.tags.length) {
-                //     setListTags(res?.tags)
-                // }
+                if (res?.tags && res?.tags.length) {
+                    setListTags(res.tags)
+                }
 
                 if (res?.thumbnail) {
                     setPreviewThumbnail(res.thumbnail)
@@ -177,6 +207,11 @@ const useContentExMainFormHook = ({ isEdit = false }: { isEdit?: boolean }) => {
         __handleArrAddMulti: nestedForm._handleArrAddMulti,
         __handleChangeWithParent: nestedForm._handleChangeWithParent,
         __handleArrChange: nestedForm._handleArrChange,
+
+        // Tags
+        __listTags: listTags,
+        __handleTagChoose: _handleTagChoose,
+        __handleTagRemove: _handleTagRemove,
 
         // Thumbnail
         __previewThumbnail: previewThumbnail,
