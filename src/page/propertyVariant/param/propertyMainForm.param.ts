@@ -4,6 +4,7 @@ import { initSEOFormConfig, mapSEOFormConfig } from '@/config/SEOForm.config.ts'
 export const propertyMapFormAddress = (passData: Record<string, any> = {}) => ({
     buildingName: passData.buildingName || '',
     typeId: passData?.type?.id || '',
+    areaId: passData?.area?.id || '',
     address: passData.address || '',
     latitude: passData.latitude || '',
     longitude: passData.longitude || '',
