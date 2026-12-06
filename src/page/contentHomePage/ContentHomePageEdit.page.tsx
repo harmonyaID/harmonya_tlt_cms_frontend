@@ -1,5 +1,6 @@
 import { ReactNode, memo } from 'react'
 import { isEmpty } from 'lodash'
+import SelectOptionPropertyType from '@/common/dataForm/SelectOptionPropertyType.tsx'
 import SectionFormSEOInfo from '@/common/dataForm/SectionFormSEOInfo.tsx'
 import CardDropdown from '@/component/card/CardDropdown.tsx'
 import FormInput from '@/component/form/FormInput.tsx'
@@ -21,7 +22,9 @@ import joinClassNameHelper from '@/helper/base/joinClassName.helper.ts'
 import setNestedValue from '@/helper/setNestedValue.helper.ts'
 import useHomePageMainForm from '@/page/contentHomePage/hook/useHomePageMainForm.ts'
 import {
+    initSECTION3AccommodationItemParam,
     initSECTION3TabsItemParam,
+    isSECTION3AccommodationTab,
     initSECTION4ItemParam,
     initSECTION5SlideParam,
 } from '@/page/contentHomePage/param/homePageMainForm.param.ts'
@@ -578,6 +581,11 @@ const ContentHomePageEditPage = () => {
                                                     const isRemoveItem =
                                                         itemsLength > 1
 
+                                                    const isAccommodation =
+                                                        isSECTION3AccommodationTab(
+                                                            tab?.tabName,
+                                                        )
+
                                                     const isLast =
                                                         SECTION3.tabs.length ===
                                                         index + 1
@@ -706,6 +714,65 @@ const ContentHomePageEditPage = () => {
                                                                                             placeholder="e.g Placeholder text, edit with the ideal"
                                                                                         />
 
+                                                                                        {isAccommodation ? (
+                                                                                            <WrapFormContext
+                                                                                                formRequest={
+                                                                                                    item
+                                                                                                }
+                                                                                                actions={{
+                                                                                                    change: (
+                                                                                                        name,
+                                                                                                        value,
+                                                                                                    ) =>
+                                                                                                        __handleSectionInput(
+                                                                                                            'SECTION3.tabs[' +
+                                                                                                                index +
+                                                                                                                '].items[' +
+                                                                                                                idx +
+                                                                                                                '].' +
+                                                                                                                name,
+                                                                                                            value,
+                                                                                                        ),
+                                                                                                    // Save the id & the name of property type
+                                                                                                    changePropertyType:
+                                                                                                        (
+                                                                                                            name,
+                                                                                                            value,
+                                                                                                            data,
+                                                                                                        ) => {
+                                                                                                            const base =
+                                                                                                                'SECTION3.tabs[' +
+                                                                                                                index +
+                                                                                                                '].items[' +
+                                                                                                                idx +
+                                                                                                                '].'
+                                                                                                            __handleSectionInput(
+                                                                                                                base +
+                                                                                                                    'propertyTypeId',
+                                                                                                                value ||
+                                                                                                                    '',
+                                                                                                            )
+                                                                                                            __handleSectionInput(
+                                                                                                                base +
+                                                                                                                    'propertyTypeName',
+                                                                                                                data?.name ||
+                                                                                                                    '',
+                                                                                                            )
+                                                                                                        },
+                                                                                                }}>
+                                                                                                <SelectOptionPropertyType
+                                                                                                    label="Property Type"
+                                                                                                    name="propertyTypeId"
+                                                                                                    nameOfChange="changePropertyType"
+                                                                                                    isUseHook
+                                                                                                    value={
+                                                                                                        item?.propertyTypeId ||
+                                                                                                        ''
+                                                                                                    }
+                                                                                                />
+                                                                                            </WrapFormContext>
+                                                                                        ) : null}
+
                                                                                         <div className="row">
                                                                                             <div className="col-md-6">
                                                                                                 <FormInput
@@ -761,9 +828,13 @@ const ContentHomePageEditPage = () => {
                                                                                     '].items[' +
                                                                                     items.length +
                                                                                     ']',
-                                                                                {
-                                                                                    ...initSECTION3TabsItemParam,
-                                                                                },
+                                                                                isAccommodation
+                                                                                    ? {
+                                                                                          ...initSECTION3AccommodationItemParam,
+                                                                                      }
+                                                                                    : {
+                                                                                          ...initSECTION3TabsItemParam,
+                                                                                      },
                                                                             )
                                                                         }>
                                                                         Add New
