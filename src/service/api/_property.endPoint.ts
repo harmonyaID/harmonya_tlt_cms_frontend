@@ -31,8 +31,14 @@ export const SrvPropertyVariantPhotosCreate = (propertyId) =>
 export const SrvPropertyVariantPhotosRemove = (propertyId, photoId) =>
     SrvPropertyVariantPhotosCreate(propertyId) + '/' + photoId
 
+export const SrvPropertyVariantSyncGuestyAll =
+    baseAPIPropertyVariant + '/sync-guesty'
+
 export const SrvPropertyVariantSyncGuestyStatus =
     baseAPIPropertyVariant + '/sync-guesty/status'
+
+export const SrvPropertyVariantSyncGuesty = (variantId: string | number = ''): string =>
+    baseAPIPropertyVariant + '/' + variantId + '/sync-guesty'
 
 export const SrvPropertyVariantTrash = baseAPIPropertyVariant + '/trash'
 

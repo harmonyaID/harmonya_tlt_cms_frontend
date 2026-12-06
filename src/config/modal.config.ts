@@ -143,3 +143,8 @@ export const MDPSTabNotificationRemove = 'modalNotificationemove'
 export const MDAuthSessions = 'modalAuthSessions'
 export const MDAuthSessionsRemove = 'modalAuthSessionsRemove'
 export const MDAuthSessionsRemoveAll = 'modalAuthSessionsRemoveAll'
+
+// Property Variant
+export const MDPropertyVariantSyncGuesty = 'modalPropertyVariantSyncGuesty'
+export const MDPropertyVariantSyncGuestyAll =
+    'modalPropertyVariantSyncGuestyAll'
