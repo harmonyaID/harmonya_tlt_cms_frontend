@@ -44,6 +44,7 @@ const ExpTypeTable = ({
                             //     content: 'Area',
                             //     className: 'max-w-200px',
                             // },
+                            'Order',
                             'Name',
                             'Featured Image',
                             'Banner',
@@ -62,6 +63,7 @@ const ExpTypeTable = ({
                                     // title="Preview Detail"
                                     // className="cursor-pointer"
                                 >
+                                    <td>{vm?.order ?? 0}</td>
                                     <td>
                                         <TblLineFirstPrimary
                                             value={vm?.name || ''}
