@@ -12,6 +12,18 @@ export const initSECTION3TabsItemParam = {
     buttonLink: '',
 }
 
+// Property type option is only for the ACCOMMODATION tab
+export const initSECTION3AccommodationItemParam = {
+    ...initSECTION3TabsItemParam,
+    propertyTypeId: '',
+    propertyTypeName: '',
+}
+
+export const isSECTION3AccommodationTab = (tabName: any = '') =>
+    String(tabName || '')
+        .trim()
+        .toUpperCase() === 'ACCOMMODATION'
+
 // SECTION 4 FORM
 export const initSECTION4ItemParam = {
     image: '',
