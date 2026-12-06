@@ -152,12 +152,6 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                     ]}
                                                 />
                                             </GeneralRowForm>
-                                            <GeneralRowForm label="Area">
-                                                <SelectOptionPropertyArea
-                                                    name="areaId"
-                                                    isUseHook
-                                                />
-                                            </GeneralRowForm>
                                             <GeneralRowForm
                                                 label="Source Type"
                                                 isRequired>
@@ -276,6 +270,12 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                                         label="Building Name"
                                                                         name="buildingName"
                                                                         placeholder="e.g Ruko"
+                                                                    />
+
+                                                                    <SelectOptionPropertyArea
+                                                                        label="Area"
+                                                                        name="areaId"
+                                                                        isUseHook
                                                                     />
 
                                                                     <div className="row">

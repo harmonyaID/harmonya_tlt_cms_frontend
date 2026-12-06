@@ -16,6 +16,7 @@ import SelectOptionPropertyRoomType from '@/common/dataForm/SelectOptionProperty
 import SelectOptionPropertySourceType from '@/common/dataForm/SelectOptionPropertySourceType.tsx'
 import SelectOptionPropertyTag from '@/common/dataForm/SelectOptionPropertyTag.tsx'
 import SelectOptionPropertyStatus from '@/common/dataForm/SelectOptionPropertyStatus.tsx'
+import SelectOptionPropertyArea from '@/common/dataForm/SelectOptionPropertyArea.tsx'
 import SelectOptionPropertyType from '@/common/dataForm/SelectOptionPropertyType.tsx'
 import PreviewFileModalLogic from '@/common/misc/PreviewFileModal.logic.tsx'
 import Card from '@/component/card/Card.tsx'
@@ -304,6 +305,12 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                                         label="Building Name"
                                                                         name="buildingName"
                                                                         placeholder="e.g Ruko"
+                                                                    />
+
+                                                                    <SelectOptionPropertyArea
+                                                                        label="Area"
+                                                                        name="areaId"
+                                                                        isUseHook
                                                                     />
 
                                                                     <div className="row">
