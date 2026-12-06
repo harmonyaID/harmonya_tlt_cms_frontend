@@ -124,6 +124,7 @@ const ExperienceAreaPage = () => {
                         <div className="vstack gap-4">
                             <HorizontalLoopDataLogic
                                 list={[
+                                    objectListDetail('Order', __detail?.order ?? 0),
                                     objectListDetail('Name', __detail.name),
                                     objectTabContent(
                                         'Featured Image',
