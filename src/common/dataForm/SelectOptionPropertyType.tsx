@@ -102,7 +102,7 @@ const SelectOptionPropertyType = (props: SelectOptionGeneralProps) => {
         if (!isOnlyChoose) {
             const findData = _configList().filter((vm) => {
                 if (!isMulti && !isArray(dataValue)) {
-                    return vm[valueKey] === dataValue
+                    return String(vm[valueKey]) === String(dataValue)
                 } else {
                     return dataValue.includes(vm[valueKey])
                 }
@@ -125,7 +125,7 @@ const SelectOptionPropertyType = (props: SelectOptionGeneralProps) => {
     useEffect(() => {
         const findData = _configList().filter((vm) => {
             if (!isMulti && !isArray(dataValue)) {
-                return vm.value === dataValue
+                return String(vm.value) === String(dataValue)
             } else {
                 return isCreatable
                     ? dataValue.some((item) => item.value === vm.value)
