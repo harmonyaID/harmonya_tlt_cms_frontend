@@ -50,6 +50,7 @@ export const propertyMpaFormWhyYouLoveThis = (
 export const propertyInitForm = {
     nickname: '',
     propertyTypeId: '',
+    areaId: '',
     unitTypeId: '',
     listingTypeId: '',
     occupancy: '',
@@ -103,6 +104,7 @@ export const propertyInitForm = {
 export const propertyMapInitForm = (passData) => ({
     nickname: passData.nickname || '',
     propertyTypeId: passData?.type?.id || '',
+    areaId: passData?.area?.id || '',
     unitTypeId: passData?.unitType?.id || '',
     listingTypeId: passData?.listingType?.id || '',
     occupancy: passData?.occupancy || '',

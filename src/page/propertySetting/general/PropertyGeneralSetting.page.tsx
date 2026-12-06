@@ -6,6 +6,7 @@ import TabAmenitiesCategory from '@/page/propertySetting/general/container/TabAm
 import TabPropertyBedType from '@/page/propertySetting/general/container/TabPropertyBedType.tsx'
 import TabPropertyRoomRoomType from '@/page/propertySetting/general/container/TabPropertyRoomType.tsx'
 import TabPropertyFeature from '@/page/propertySetting/general/container/TabPropertyFeature.tsx'
+import TabPropertyArea from '@/page/propertySetting/general/container/TabPropertyArea.tsx'
 import TabPropertyTag from '@/page/propertySetting/general/container/TabPropertyTag.tsx'
 import TabPropertyType from '@/page/propertySetting/general/container/TabPropertyType.tsx'
 
@@ -19,6 +20,7 @@ const PropertyGeneralSettingPage = () => {
                     objectTab('Type', 'tabTypes'),
                     objectTab('Bed Type', 'tabBedTypes'),
                     objectTab('Room Type', 'tabRoomTypes'),
+                    objectTab('Area', 'tabArea'),
                     objectTab('Tag', 'tabTag'),
                     objectTab('Amenities Category', 'tagAmenitiesCategory'),
                     objectTab('Amenities', 'tagAmenities'),
@@ -28,6 +30,7 @@ const PropertyGeneralSettingPage = () => {
                     objectTabContent('', <TabPropertyType />),
                     objectTabContent('', <TabPropertyBedType />),
                     objectTabContent('', <TabPropertyRoomRoomType />),
+                    objectTabContent('', <TabPropertyArea />),
                     objectTabContent('', <TabPropertyTag />),
                     objectTabContent('', <TabAmenitiesCategory />),
                     objectTabContent('', <TabAmenities />),

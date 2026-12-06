@@ -1,17 +1,28 @@
+import { useState } from 'react'
 import ConfirmRemoveListLogic from '@/common/misc/ConfirmRemoveList.logic.tsx'
 import FilterBarBasic from '@/common/misc/FilterBarBasic.tsx'
 import CardListData from '@/component/card/CardListData.tsx'
 import { BtnDanger, BtnPrimary } from '@/component/general/Button.tsx'
 import CreatePortalLayout from '@/component/layout/CreatePortal.layout.tsx'
 import { MDGeneralRemove } from '@/config/modal.config.ts'
+import { OCPropertyVariantSyncGuesty } from '@/config/offCanvas.config.ts'
+import actionOffCanvas from '@/helper/actionOffCanvas.helper.ts'
 import actionModal from '@/helper/base/actionModal.helper.ts'
 import useChooseData from '@/hook/useChooseData.hook.ts'
+import SyncGuestyOffCanvas from '@/page/propertyVariant/component/SyncGuestyOffCanvas.tsx'
 import PropertyFilter from '@/page/propertyVariant/component/PropertyFilter.tsx'
 import PropertyTable from '@/page/propertyVariant/component/PropertyTable.tsx'
 import usePropertyMainHook from '@/page/propertyVariant/hook/usePropertyMain.hook.ts'
 import { apiPropertyVariant } from '@/service/api/propertyVariant.api.ts'
 
 const PropertyVariantPage = () => {
+    const [syncGuestyKey, setSyncGuestyKey] = useState(0)
+
+    const _handleOpenSyncGuesty = () => {
+        setSyncGuestyKey((prev) => prev + 1)
+        actionOffCanvas(OCPropertyVariantSyncGuesty)
+    }
+
     const {
         // ---- List Data ----
         __list,
@@ -48,6 +59,11 @@ const PropertyVariantPage = () => {
                 title="Property Variant"
                 componentAction={
                     <div className="hstack gap-2">
+                        <BtnPrimary
+                            isOutline
+                            onClick={() => _handleOpenSyncGuesty()}>
+                            Sync Guesty
+                        </BtnPrimary>
                         <BtnDanger
                             isOutline
                             handle={() => {
@@ -86,6 +102,8 @@ const PropertyVariantPage = () => {
             </CardListData>
 
             <CreatePortalLayout>
+                <SyncGuestyOffCanvas openKey={syncGuestyKey} />
+
                 <ConfirmRemoveListLogic
                     id={MDGeneralRemove}
                     configHandle={{

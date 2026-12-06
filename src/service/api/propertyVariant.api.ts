@@ -1,5 +1,6 @@
 import {
     _shapeMethodDel,
+    _shapeMethodGet,
     _shapeMethodGetSearch,
     _shapeMethodPost,
     _shapeObjectMethodCRUD,
@@ -15,6 +16,7 @@ import {
     SrvPropertyVariantPhotosCreate,
     SrvPropertyVariantPhotosRemove,
     SrvPropertyVariantRestore,
+    SrvPropertyVariantSyncGuestyStatus,
     SrvPropertyVariantTrash,
     SrvPropertyVariantTrashWithId,
 } from '@/service/api/_property.endPoint.ts'
@@ -46,3 +48,9 @@ export const permanentDeleteProperty = (id: string | number) =>
 
 export const restoreProperty = (id: string | number) =>
     _shapeMethodPost(SrvPropertyVariantRestore(id))
+
+export const getPropertyVariantSyncGuestyStatus = () =>
+    _shapeMethodGet(
+        SrvPropertyVariantSyncGuestyStatus,
+        'tcSrvPropertyVariantSyncGuestyStatus',
+    )

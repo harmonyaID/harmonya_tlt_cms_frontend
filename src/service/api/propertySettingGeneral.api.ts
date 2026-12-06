@@ -10,6 +10,7 @@ import {
     SrvPropertyBedTypeCRUD,
     SrvPropertyRoomTypeCRUD,
     SrvPropertyTagCRUD,
+    SrvPropertyAreaCRUD,
 
     // Static
     SrvPropertyStaticUnitType,
@@ -39,6 +40,9 @@ import {
     SrvPropertyTagTrash,
     SrvPropertyTagTrashWithId,
     SrvPropertyTagRestore,
+    SrvPropertyAreaTrash,
+    SrvPropertyAreaTrashWithId,
+    SrvPropertyAreaRestore,
     SrvPropertySourceTypeCRUD,
 } from '@/service/api/_property.endPoint.ts'
 
@@ -88,6 +92,14 @@ export const permanentDeletePropertyTag = (id: string | number) =>
     _shapeMethodDel(SrvPropertyTagTrashWithId(id))
 export const restorePropertyTag = (id: string | number) =>
     _shapeMethodPost(SrvPropertyTagRestore(id))
+
+export const apiPropertyArea = { ..._shapeObjectMethodCRUD(SrvPropertyAreaCRUD) }
+export const getPropertyAreaTrash = (search: any) =>
+    _shapeMethodGetSearch(SrvPropertyAreaTrash, search, 'tcSrvPropertyAreaTrash')
+export const permanentDeletePropertyArea = (id: string | number) =>
+    _shapeMethodDel(SrvPropertyAreaTrashWithId(id))
+export const restorePropertyArea = (id: string | number) =>
+    _shapeMethodPost(SrvPropertyAreaRestore(id))
 
 // Static Setting
 export const getStaticUnitType = () =>
