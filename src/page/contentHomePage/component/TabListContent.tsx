@@ -1,7 +1,15 @@
+import { isSECTION3AccommodationTab } from '@/page/contentHomePage/param/homePageMainForm.param.ts'
+import InfoTooltip from '@/component/general/InfoTooltip.tsx'
 import { objectListDetail } from '@/config/objectList.config.ts'
 import ContentMedia from '@/component/general/ContentMedia.tsx'
 import RenderHtml from '@/component/general/RenderHtml.tsx'
 import HorizontalLoopDataLogic from '@/common/list/HorizontalLoopData.logic.tsx'
+
+// Hidden for now, set to true to show the info icon again
+const IS_SHOW_PROPERTY_TYPE_INFO = false
+
+const PROPERTY_TYPE_INFO =
+    'When an admin selects a property type, for example Resort, the system will automatically set that property type filter on the Stay page when visitors access it through this option.'
 
 const TabListContent = ({
     tabId = 'section-tabs',
@@ -55,6 +63,9 @@ const TabListContent = ({
                             tabIndex={index}>
                             <div className="vstack gap-4">
                                 {tab.items.map((item, idx) => {
+                                    const isAccommodation =
+                                        isSECTION3AccommodationTab(tab.tabName)
+
                                     return (
                                         <div
                                             key={idx}
@@ -85,6 +96,25 @@ const TabListContent = ({
                                                             }
                                                         />,
                                                     ),
+                                                    ...(isAccommodation
+                                                        ? [
+                                                              objectListDetail(
+                                                                  <>
+                                                                      Property
+                                                                      Type
+                                                                      {IS_SHOW_PROPERTY_TYPE_INFO ? (
+                                                                          <InfoTooltip
+                                                                              text={
+                                                                                  PROPERTY_TYPE_INFO
+                                                                              }
+                                                                          />
+                                                                      ) : null}
+                                                                  </>,
+                                                                  item.propertyTypeName ||
+                                                                      '-',
+                                                              ),
+                                                          ]
+                                                        : []),
                                                     objectListDetail(
                                                         'Button Text',
                                                         <RenderHtml
