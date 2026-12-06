@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Map, Location } from 'iconsax-react'
 import { isEmpty } from 'lodash'
 import Image from 'rc-image'
@@ -17,9 +18,13 @@ import PreElement from '@/component/general/PreElement.tsx'
 import { NotAvailable } from '@/component/general/TextDefault.tsx'
 import TextTrueOrFalse from '@/component/general/TextTrueOrFalse.tsx'
 import LoadingStatePreviewData from '@/component/loading/LoadingStatePreviewData.tsx'
+import CreatePortalLayout from '@/component/layout/CreatePortal.layout.tsx'
+import { MDPropertyVariantSyncGuesty } from '@/config/modal.config.ts'
 import { objectListDetail } from '@/config/objectList.config.ts'
 import { objectTab, objectTabContent } from '@/config/objectNavTab.config.ts'
 import { formatDateTimeByTlt } from '@/helper/actionFormatDate.helper.ts'
+import actionModal from '@/helper/base/actionModal.helper.ts'
+import SyncGuestyVariantModal from '@/page/propertyVariant/component/SyncGuestyVariantModal.tsx'
 import PropertyBoxInfo from '@/page/propertyVariant/component/PropertyBoxInfo.tsx'
 import PropertySpaceInfo from '@/page/propertyVariant/component/PropertySpaceInfo.tsx'
 import PropertyTitleInfo from '@/page/propertyVariant/component/PropertyTitleInfo.tsx'
@@ -32,6 +37,8 @@ import propertyPath from '@/path/property.path.ts'
 import propertyVariantPath from '@/path/propertyVariant.path.ts'
 
 const PropertyVariantDetailPage = () => {
+    const [syncTarget, setSyncTarget] = useState<any>({})
+
     const {
         __id,
         __detail,
@@ -44,6 +51,9 @@ const PropertyVariantDetailPage = () => {
         __handleToEdit,
         __handleToMain,
     } = usePropertyDetail()
+
+    // Sync to Guesty is only available when the variant is linked to Guesty
+    const guestyId = __detail?.guestyId || __detail?.guesty?.id || ''
 
     const availability = __detail?.availability || {}
     const guestInfo = __detail?.guestInfo || {}
@@ -76,6 +86,27 @@ const PropertyVariantDetailPage = () => {
 
                 <div className="col-auto">
                     <div className="hstack gap-2 flex-wrap">
+                        {__detail?.id ? (
+                            <BtnPrimary
+                                isOutline
+                                isDisabled={!guestyId}
+                                title={
+                                    guestyId
+                                        ? 'Sync to Guesty'
+                                        : 'Not linked to Guesty yet'
+                                }
+                                onClick={() => {
+                                    if (!guestyId) return
+                                    setSyncTarget(__detail)
+                                    actionModal(
+                                        MDPropertyVariantSyncGuesty,
+                                        false,
+                                    )
+                                }}>
+                                Sync Guesty
+                            </BtnPrimary>
+                        ) : null}
+
                         {__detail?.id ? (
                             <BtnPrimary
                                 isOutline
@@ -227,6 +258,17 @@ const PropertyVariantDetailPage = () => {
                                                                 __detail?.type
                                                                     ?.name ||
                                                                     '-',
+                                                            ),
+                                                            objectTabContent(
+                                                                'Source Type',
+                                                                __detail
+                                                                    ?.sourceType
+                                                                    ?.name ||
+                                                                    '-',
+                                                            ),
+                                                            objectTabContent(
+                                                                'Guesty ID',
+                                                                guestyId || '-',
                                                             ),
                                                             objectTabContent(
                                                                 'Property Size',
@@ -845,6 +887,13 @@ const PropertyVariantDetailPage = () => {
                     />
                 </div>
             </LoadingStatePreviewData>
+
+            <CreatePortalLayout>
+                <SyncGuestyVariantModal
+                    variant={syncTarget}
+                    onClose={() => setSyncTarget({})}
+                />
+            </CreatePortalLayout>
         </>
     )
 }

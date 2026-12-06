@@ -16,6 +16,8 @@ import {
     SrvPropertyVariantPhotosCreate,
     SrvPropertyVariantPhotosRemove,
     SrvPropertyVariantRestore,
+    SrvPropertyVariantSyncGuesty,
+    SrvPropertyVariantSyncGuestyAll,
     SrvPropertyVariantSyncGuestyStatus,
     SrvPropertyVariantTrash,
     SrvPropertyVariantTrashWithId,
@@ -54,3 +56,12 @@ export const getPropertyVariantSyncGuestyStatus = () =>
         SrvPropertyVariantSyncGuestyStatus,
         'tcSrvPropertyVariantSyncGuestyStatus',
     )
+
+// photos: 1 = include photos, 0 = exclude photos
+export const syncPropertyVariantGuesty = (
+    variantId: string | number,
+    formRequest: { photos: 0 | 1 },
+) => _shapeMethodPost(SrvPropertyVariantSyncGuesty(variantId), formRequest)
+
+export const syncAllPropertyVariantGuesty = (formRequest: { photos: 0 | 1 }) =>
+    _shapeMethodPost(SrvPropertyVariantSyncGuestyAll, formRequest)
