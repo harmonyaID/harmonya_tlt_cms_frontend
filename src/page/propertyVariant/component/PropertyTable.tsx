@@ -1,8 +1,13 @@
+import { Refresh2 } from 'iconsax-react'
 import Image from 'rc-image'
 import ImgGeneralDefault from '@/asset/image/default/general-default.svg'
 import TrashActionButtons from '@/common/dataFeature/trash/TrashActionButtons.tsx'
 import TableThemeLogic from '@/common/table/TableTheme.logic.tsx'
-import { BtnCircleEdit, BtnCircleRemove } from '@/component/general/Button.tsx'
+import {
+    BtnCircle,
+    BtnCircleEdit,
+    BtnCircleRemove,
+} from '@/component/general/Button.tsx'
 import Pagination from '@/component/general/Pagination.tsx'
 import {
     TblLineFirst,
@@ -27,6 +32,7 @@ const PropertyTable = ({
     actions: {
         __handleToDetail?: (id) => void
         __handleChooseRemove?: (id) => void
+        __handleChooseSync?: (data: any) => void
         __handleToEdit?: (id) => void
         __actionPagination: (page, search?: any) => void
         __handleChoosePermanentRemove?: (data: any) => void
@@ -157,6 +163,23 @@ const PropertyTable = ({
                                                 />
                                             ) : (
                                                 <>
+                                                    <BtnCircle
+                                                        className="btn-gray-300 text-black btn-sm mt-0"
+                                                        icon={
+                                                            <Refresh2
+                                                                size={16}
+                                                            />
+                                                        }
+                                                        action={{
+                                                            onClick: (e) => {
+                                                                e.stopPropagation()
+                                                                actions?.__handleChooseSync?.(
+                                                                    vm,
+                                                                )
+                                                            },
+                                                        }}
+                                                    />
+
                                                     <BtnCircleRemove
                                                         actions={{
                                                             remove: (e) => {
