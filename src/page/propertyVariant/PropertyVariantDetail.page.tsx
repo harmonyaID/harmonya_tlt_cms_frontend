@@ -479,6 +479,10 @@ const PropertyVariantDetailPage = () => {
                                                                                         '-',
                                                                                 ),
                                                                                 objectTabContent(
+                                                                                    'Area',
+                                                                                    vm?.area?.name || '-',
+                                                                                ),
+                                                                                objectTabContent(
                                                                                     'Longitude & Latitude',
                                                                                     <>
                                                                                         {vm.longitude ||
