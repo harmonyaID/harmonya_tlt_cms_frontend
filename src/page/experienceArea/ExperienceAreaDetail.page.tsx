@@ -19,6 +19,8 @@ import PreviewFileModalLogic from '@/common/misc/PreviewFileModal.logic.tsx'
 import { formatDateTimeByTlt } from '@/helper/actionFormatDate.helper.ts'
 import RenderHtml from '@/component/general/RenderHtml.tsx'
 import TinyMCERenderer from '@/component/general/TinyMCERenderer.tsx'
+import Image from 'rc-image'
+import ImgGeneralDefault from '@/asset/image/default/general-default.svg'
 
 const ExperienceAreaDetailPage = () => {
     const { id } = useParams()
@@ -175,6 +177,24 @@ const ExperienceAreaDetailPage = () => {
                                                                                 info.order
                                                                             }
                                                                             .
+                                                                        </div>
+                                                                        <div className="position-relative float-end">
+                                                                            <div className="overflow-hidden rounded position-relative">
+                                                                                <div
+                                                                                    className="wp-img-preview"
+                                                                                    onClick={() => {}}>
+                                                                                    <Image
+                                                                                        src={
+                                                                                            info?.icon
+                                                                                        }
+                                                                                        alt="Preview File"
+                                                                                        fallback={
+                                                                                            ImgGeneralDefault
+                                                                                        }
+                                                                                        className="data-img data-img-contain avatar-46 object-fit-cover"
+                                                                                    />
+                                                                                </div>
+                                                                            </div>
                                                                         </div>
                                                                         <div className="w-100">
                                                                             <label className="fs-12 text-neutral-300 pb-2">

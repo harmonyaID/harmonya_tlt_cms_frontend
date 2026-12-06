@@ -24,6 +24,7 @@ import SelectOptionProperty from '@/common/dataForm/SelectOptionProperty.tsx'
 import SelectOptionBlog from '@/common/dataForm/SelectOptionBlog.tsx'
 import SelectOptionExperience from '@/common/dataForm/SelectOptionExperience.tsx'
 import SelectOptionExperienceType from '@/common/dataForm/SelectOptionExperienceType.tsx'
+import ExpAreaCustomInfoForm from '@/page/experienceArea/component/ExpAreaCustomInfoForm.tsx'
 
 const ExperienceAreaMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
     const {
@@ -151,7 +152,7 @@ const ExperienceAreaMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                             <div className="vstack gap-3">
                                                 {__formRequest.customInformations?.map(
                                                     (group, index) => (
-                                                        <CustomInfoForm
+                                                        <ExpAreaCustomInfoForm
                                                             key={index}
                                                             group={group}
                                                             actions={{
