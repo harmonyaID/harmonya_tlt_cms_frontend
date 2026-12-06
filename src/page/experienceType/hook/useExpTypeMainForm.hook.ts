@@ -10,6 +10,7 @@ import { apiExperienceType } from '@/service/api/contentManageSetting.api.ts'
 import { isArray, isEmpty, isObject } from 'lodash'
 
 const initForm = {
+    order: 0,
     name: '',
     description: '',
     additionalContent: '',
@@ -24,6 +25,7 @@ const initForm = {
 }
 
 const initMapForm = (passData) => ({
+    order: passData?.order ?? 0,
     name: passData.name || '',
     description: passData?.description || '',
     additionalContent: passData?.additionalContent || '',

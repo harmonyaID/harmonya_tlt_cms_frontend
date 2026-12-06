@@ -84,6 +84,15 @@ const ExpTypeMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                             change: __handleChange,
                                             changeBlogOld: __handleChooseBlog,
                                         }}>
+                                        <GeneralRowForm label="Order">
+                                            <FormInput
+                                                name="order"
+                                                type="number"
+                                                min="0"
+                                                placeholder="e.g 0"
+                                            />
+                                        </GeneralRowForm>
+
                                         <GeneralRowForm label="Name" isRequired>
                                             <FormInput
                                                 name="name"
