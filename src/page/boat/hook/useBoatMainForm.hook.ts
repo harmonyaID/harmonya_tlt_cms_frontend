@@ -202,7 +202,7 @@ const useBoatMainFormHook = ({ isEdit = false }: { isEdit?: boolean }) => {
             return newState
         })
 
-        setLisPreviousPhotos((prevState) => {
+        setLisPreviousPhotosPromotion((prevState) => {
             const newState = [...prevState]
 
             const index = newState.findIndex((vm) => vm.id === passId)
