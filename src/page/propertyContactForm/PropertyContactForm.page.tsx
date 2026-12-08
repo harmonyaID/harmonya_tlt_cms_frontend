@@ -13,6 +13,7 @@ import HyperLink from '@/component/general/HyperLink.tsx'
 import Pagination from '@/component/general/Pagination.tsx'
 import PreElement from '@/component/general/PreElement.tsx'
 import {
+    TblLineFirst,
     TblLineFirstPrimary,
     TblLineSecond,
     TblPointData,
@@ -85,7 +86,7 @@ const PropertyContactFormPage = () => {
                                 'Phone',
                                 // 'Event Date',
                                 // 'Total Guest',
-                                'Status',
+                                // 'Status',
                                 'Created',
                                 '',
                             ]}
@@ -94,8 +95,8 @@ const PropertyContactFormPage = () => {
                                 return (
                                     <tr key={index}>
                                         <td>
-                                            <TblLineFirstPrimary
-                                                value={vm?.fullName || ''}
+                                            <TblLineFirst
+                                                value={vm?.name || ''}
                                             />
                                             <TblPointData title="Property">
                                                 {vm?.property?.nickname ? (
@@ -135,17 +136,17 @@ const PropertyContactFormPage = () => {
                                         {/*        /!*)}*!/*/}
                                         {/*    </TblLineSecond>*/}
                                         {/*</td>*/}
-                                        <td>
-                                            {vm?.status?.name ? (
-                                                <BadgeStatusGeneral
-                                                    value={vm?.status.name}
-                                                    className="bg-neutral-300"
-                                                    inTable
-                                                />
-                                            ) : (
-                                                '-'
-                                            )}
-                                        </td>
+                                        {/*<td>*/}
+                                        {/*    {vm?.status?.name ? (*/}
+                                        {/*        <BadgeStatusGeneral*/}
+                                        {/*            value={vm?.status.name}*/}
+                                        {/*            className="bg-neutral-300"*/}
+                                        {/*            inTable*/}
+                                        {/*        />*/}
+                                        {/*    ) : (*/}
+                                        {/*        '-'*/}
+                                        {/*    )}*/}
+                                        {/*</td>*/}
                                         <td>
                                             <TblLineSecond>
                                                 {formatDateTimeByTlt(
@@ -240,7 +241,22 @@ const PropertyContactFormPage = () => {
                                 list={[
                                     objectListDetail(
                                         'Full Name',
-                                        viewData(__detail?.fullName),
+                                        viewData(__detail?.name),
+                                    ),
+                                    objectListDetail(
+                                        'Property',
+                                        __detail?.property?.nickname ? (
+                                            <HyperLink
+                                                isOpenNewTab
+                                                className="fs-13"
+                                                url={propertyPath.detail(
+                                                    __detail.property.id || '#',
+                                                )}>
+                                                {__detail.property.nickname}
+                                            </HyperLink>
+                                        ) : (
+                                            '-'
+                                        ),
                                     ),
                                     objectListDetail(
                                         'Experience',
@@ -257,7 +273,7 @@ const PropertyContactFormPage = () => {
                                     objectListDetail(
                                         'Total Guests',
                                         viewData(
-                                            __detail?.totalGuests.toString(),
+                                            __detail?.totalGuests?.toString(),
                                         ),
                                     ),
                                     objectListDetail(
@@ -268,18 +284,18 @@ const PropertyContactFormPage = () => {
                                             ),
                                         ),
                                     ),
-                                    objectListDetail(
-                                        'Status',
-                                        __detail?.status?.name ? (
-                                            <BadgeStatusGeneral
-                                                value={__detail?.status.name}
-                                                className="bg-neutral-300"
-                                                inTable
-                                            />
-                                        ) : (
-                                            '-'
-                                        ),
-                                    ),
+                                    // objectListDetail(
+                                    //     'Status',
+                                    //     __detail?.status?.name ? (
+                                    //         <BadgeStatusGeneral
+                                    //             value={__detail?.status.name}
+                                    //             className="bg-neutral-300"
+                                    //             inTable
+                                    //         />
+                                    //     ) : (
+                                    //         '-'
+                                    //     ),
+                                    // ),
 
                                     objectListDetail(
                                         'Created At',
