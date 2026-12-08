@@ -30,10 +30,10 @@ import {
 } from '@/helper/actionFormatDate.helper.ts'
 import { isShowPagination } from '@/helper/base/condition.helper.ts'
 import { viewData } from '@/helper/condition.helper.ts'
+import currencyHelper from '@/helper/currency.helper.ts'
 import usePropertyInquiryMainHook from '@/page/propertyInquiry/hook/usePropertyInquiryMain.hook.ts'
 import propertyPath from '@/path/property.path.ts'
 import { apiPropertyInquiryCRUD } from '@/service/api/property.api.ts'
-import currencyHelper from '@/helper/currency.helper.ts'
 
 const PropertyInquiryPage = () => {
     const {
@@ -86,7 +86,7 @@ const PropertyInquiryPage = () => {
                                 'Phone',
                                 'Date',
                                 'Total Guest',
-                                'Status',
+                                // 'Status',
                                 'Created',
                                 '',
                             ]}
@@ -140,17 +140,17 @@ const PropertyInquiryPage = () => {
                                                 {vm?.adultCount}
                                             </TblLineSecond>
                                         </td>
-                                        <td>
-                                            {vm?.status?.name ? (
-                                                <BadgeStatusGeneral
-                                                    value={vm?.status.name}
-                                                    className="bg-neutral-300"
-                                                    inTable
-                                                />
-                                            ) : (
-                                                '-'
-                                            )}
-                                        </td>
+                                        {/*<td>*/}
+                                        {/*    {vm?.status?.name ? (*/}
+                                        {/*        <BadgeStatusGeneral*/}
+                                        {/*            value={vm?.status.name}*/}
+                                        {/*            className="bg-neutral-300"*/}
+                                        {/*            inTable*/}
+                                        {/*        />*/}
+                                        {/*    ) : (*/}
+                                        {/*        '-'*/}
+                                        {/*    )}*/}
+                                        {/*</td>*/}
                                         <td>
                                             <TblLineSecond>
                                                 {formatDateTimeByTlt(
@@ -269,18 +269,18 @@ const PropertyInquiryPage = () => {
                                         'Total',
                                         viewData(__detail?.quote?.total),
                                     ),
-                                    objectListDetail(
-                                        'Status',
-                                        __detail?.status?.name ? (
-                                            <BadgeStatusGeneral
-                                                value={__detail?.status.name}
-                                                className="bg-neutral-300"
-                                                inTable
-                                            />
-                                        ) : (
-                                            '-'
-                                        ),
-                                    ),
+                                    // objectListDetail(
+                                    //     'Status',
+                                    //     __detail?.status?.name ? (
+                                    //         <BadgeStatusGeneral
+                                    //             value={__detail?.status.name}
+                                    //             className="bg-neutral-300"
+                                    //             inTable
+                                    //         />
+                                    //     ) : (
+                                    //         '-'
+                                    //     ),
+                                    // ),
 
                                     objectListDetail(
                                         'Created At',
