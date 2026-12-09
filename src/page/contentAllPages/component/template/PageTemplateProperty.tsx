@@ -6,42 +6,44 @@ import GeneralRowForm from '@/component/form/GeneralRowForm.tsx'
 import { WrapFormContext } from '@/context/Form.context.tsx'
 import { defaultUploadFileProps } from '@/page/contentAllPages/param/configThemeProps.param.ts'
 
+const FormInputTextEditor = ({
+    sectionName = '',
+    name = '',
+    value = '',
+    onSectionChange,
+    ...other
+}: {
+    sectionName?: string
+    name: string
+    value: any | ReactNode
+    onSectionChange: (name: string, value: any) => void
+    [key: string]: any
+}) => {
+    return (
+        <div className="form-group">
+            <FormTinyMCE
+                {...other}
+                name={sectionName ? sectionName + '.' + name : name}
+                isUseHook={false}
+                value={value || ''}
+                actions={{
+                    onChange: (passName, passValue) =>
+                        onSectionChange(
+                            sectionName ? sectionName + '.' + name : name,
+                            passValue,
+                        ),
+                }}
+            />
+        </div>
+    )
+}
+
 const PageTemplateProperty = ({
     formContent,
     actions = {
         change: (name, value) => {},
     },
 }: any) => {
-    const FormInputTextEditor = ({
-        sectionName = '',
-        name = '',
-        value = '',
-        ...other
-    }: {
-        sectionName?: string
-        name: string
-        value: any | ReactNode
-        [key: string]: any
-    }) => {
-        return (
-            <div className="form-group">
-                <FormTinyMCE
-                    {...other}
-                    name={sectionName ? sectionName + '.' + name : name}
-                    isUseHook={false}
-                    value={value || ''}
-                    actions={{
-                        onChange: (passName, passValue) =>
-                            actions.change(
-                                sectionName ? sectionName + '.' + name : name,
-                                passValue,
-                            ),
-                    }}
-                />
-            </div>
-        )
-    }
-
     const { SECTION1, SECTION2, SECTION3 } = formContent
 
     return (
@@ -159,6 +161,7 @@ const PageTemplateProperty = ({
                                 </div>
 
                                 <FormInputTextEditor
+                                    onSectionChange={actions.change}
                                     sectionName="SECTION1"
                                     name="content"
                                     label="Content"
@@ -240,6 +243,7 @@ const PageTemplateProperty = ({
                                 </div>
 
                                 <FormInputTextEditor
+                                    onSectionChange={actions.change}
                                     sectionName="SECTION2"
                                     name="description"
                                     label="Description"
