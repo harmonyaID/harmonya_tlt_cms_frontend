@@ -298,7 +298,7 @@ const ContentOfferDetailPage = () => {
                                             'Properties',
                                             __detail?.properties &&
                                                 __detail?.properties.length ? (
-                                                <div className="d-inline-flex gap-2">
+                                                <div className="hstack flex-wrap gap-2">
                                                     {__detail?.properties?.map(
                                                         (property, index) => (
                                                             <BadgeStatusGeneral

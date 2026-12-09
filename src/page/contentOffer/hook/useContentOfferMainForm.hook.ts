@@ -47,8 +47,8 @@ const initMapForm = (passData) => ({
     additionalContent: passData?.additionalContent || '',
     content: passData?.content || '', // text editor
     publishedAt: passData?.publishedAt || moment().format('DD/MM/YYYY'),
-    startDate: passData?.startDate || moment().format('DD/MM/YYYY'),
-    endDate: passData?.endDate || moment().format('DD/MM/YYYY'),
+    startDate: passData?.startDate,
+    endDate: passData?.endDate,
     isActive: passData?.isActive ? defaultActive : '0',
     thumbnail: '',
     propertyIds: passData?.properties?.map((p) => p.id) || [],
@@ -195,7 +195,9 @@ const useContentOfferMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
     const _handleCategoryRemove = (dataCategory) => {
         setFormRequest((prev) => ({
             ...prev,
-            categoryIds: prev.categoryIds.filter((id) => id !== dataCategory.id),
+            categoryIds: prev.categoryIds.filter(
+                (id) => id !== dataCategory.id,
+            ),
         }))
 
         setListCategories((prev) =>
