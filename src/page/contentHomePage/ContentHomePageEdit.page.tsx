@@ -47,6 +47,44 @@ interface InputCustomProps {
     [key: string]: any
 }
 
+const FormInputTextEditor = ({
+    sectionName = '',
+    name = '',
+    value = '',
+    onSectionChange,
+    ...other
+}: InputCustomProps & {
+    onSectionChange: (name: string, value: any) => void
+}) => {
+    return (
+        // <FormTextEditor
+        //     {...other}
+        //     value={value || ''}
+        //     actions={{
+        //         onChange: (passValue) =>
+        //             __handleSectionInput(
+        //                 sectionName ? sectionName + '.' + name : name,
+        //                 passValue,
+        //             ),
+        //     }}
+        //     required
+        // />
+        <FormTinyMCE
+            {...other}
+            name={sectionName ? sectionName + '.' + name : name}
+            isUseHook={false}
+            value={value || ''}
+            actions={{
+                onChange: (passName, passValue) =>
+                    onSectionChange(
+                        sectionName ? sectionName + '.' + name : name,
+                        passValue,
+                    ),
+            }}
+        />
+    )
+}
+
 const ContentHomePageEditPage = () => {
     const {
         __formRequest,
@@ -159,41 +197,6 @@ const ContentHomePageEditPage = () => {
         )
     }
 
-    const FormInputTextEditor = ({
-        sectionName = '',
-        name = '',
-        value = '',
-        ...other
-    }: InputCustomProps) => {
-        return (
-            // <FormTextEditor
-            //     {...other}
-            //     value={value || ''}
-            //     actions={{
-            //         onChange: (passValue) =>
-            //             __handleSectionInput(
-            //                 sectionName ? sectionName + '.' + name : name,
-            //                 passValue,
-            //             ),
-            //     }}
-            //     required
-            // />
-            <FormTinyMCE
-                {...other}
-                name={sectionName ? sectionName + '.' + name : name}
-                isUseHook={false}
-                value={value || ''}
-                actions={{
-                    onChange: (passName, passValue) =>
-                        __handleSectionInput(
-                            sectionName ? sectionName + '.' + name : name,
-                            passValue,
-                        ),
-                }}
-            />
-        )
-    }
-
     return (
         <>
             <NavBreadcrumb
@@ -254,6 +257,9 @@ const ContentHomePageEditPage = () => {
                                                     {/*    isSimple*/}
                                                     {/*/>*/}
                                                     <FormInputTextEditor
+                                                        onSectionChange={
+                                                            __handleSectionInput
+                                                        }
                                                         sectionName="SECTION1"
                                                         name="content"
                                                         value={
@@ -470,6 +476,9 @@ const ContentHomePageEditPage = () => {
                                                     label="Content"
                                                     isRequired>
                                                     <FormInputTextEditor
+                                                        onSectionChange={
+                                                            __handleSectionInput
+                                                        }
                                                         sectionName="SECTION2"
                                                         name="content"
                                                         value={
@@ -508,6 +517,9 @@ const ContentHomePageEditPage = () => {
                                                     label="Side Content"
                                                     isRequired>
                                                     <FormInputTextEditor
+                                                        onSectionChange={
+                                                            __handleSectionInput
+                                                        }
                                                         sectionName="SECTION2"
                                                         name="sideContent"
                                                         value={
@@ -557,6 +569,9 @@ const ContentHomePageEditPage = () => {
                                                 label="Content"
                                                 isRequired>
                                                 <FormInputTextEditor
+                                                    onSectionChange={
+                                                        __handleSectionInput
+                                                    }
                                                     sectionName="SECTION3"
                                                     name="content"
                                                     value={
@@ -855,6 +870,9 @@ const ContentHomePageEditPage = () => {
                                                 label="Content"
                                                 isRequired>
                                                 <FormInputTextEditor
+                                                    onSectionChange={
+                                                        __handleSectionInput
+                                                    }
                                                     sectionName="SECTION4"
                                                     name="content"
                                                     value={
@@ -1045,6 +1063,9 @@ const ContentHomePageEditPage = () => {
                                                                 label="Content"
                                                                 isRequired>
                                                                 <FormInputTextEditor
+                                                                    onSectionChange={
+                                                                        __handleSectionInput
+                                                                    }
                                                                     sectionName={
                                                                         sectionName
                                                                     }
@@ -1150,6 +1171,9 @@ const ContentHomePageEditPage = () => {
                                                 label="Content"
                                                 isRequired>
                                                 <FormInputTextEditor
+                                                    onSectionChange={
+                                                        __handleSectionInput
+                                                    }
                                                     sectionName="SECTION6"
                                                     name="content"
                                                     value={
@@ -1218,6 +1242,9 @@ const ContentHomePageEditPage = () => {
                                                 label="Content"
                                                 isRequired>
                                                 <FormInputTextEditor
+                                                    onSectionChange={
+                                                        __handleSectionInput
+                                                    }
                                                     sectionName="SECTION7"
                                                     name="content"
                                                     value={
@@ -1306,6 +1333,9 @@ const ContentHomePageEditPage = () => {
                                                 label="Content"
                                                 isRequired>
                                                 <FormInputTextEditor
+                                                    onSectionChange={
+                                                        __handleSectionInput
+                                                    }
                                                     sectionName="SECTION8"
                                                     name="content"
                                                     value={
@@ -1364,6 +1394,9 @@ const ContentHomePageEditPage = () => {
                                                 label="Content"
                                                 isRequired>
                                                 <FormInputTextEditor
+                                                    onSectionChange={
+                                                        __handleSectionInput
+                                                    }
                                                     sectionName="SECTION9"
                                                     name="content"
                                                     value={
@@ -1450,6 +1483,9 @@ const ContentHomePageEditPage = () => {
                                                 label="Content"
                                                 isRequired>
                                                 <FormInputTextEditor
+                                                    onSectionChange={
+                                                        __handleSectionInput
+                                                    }
                                                     sectionName="SECTION10"
                                                     name="content"
                                                     value={
@@ -1508,6 +1544,9 @@ const ContentHomePageEditPage = () => {
                                                 label="Content"
                                                 isRequired>
                                                 <FormInputTextEditor
+                                                    onSectionChange={
+                                                        __handleSectionInput
+                                                    }
                                                     sectionName="SECTION11"
                                                     name="content"
                                                     value={
@@ -1577,6 +1616,9 @@ const ContentHomePageEditPage = () => {
                                                 label="Content"
                                                 isRequired>
                                                 <FormInputTextEditor
+                                                    onSectionChange={
+                                                        __handleSectionInput
+                                                    }
                                                     sectionName="SECTION12"
                                                     name="content"
                                                     value={
@@ -1595,6 +1637,9 @@ const ContentHomePageEditPage = () => {
                                                 label="Content"
                                                 isRequired>
                                                 <FormInputTextEditor
+                                                    onSectionChange={
+                                                        __handleSectionInput
+                                                    }
                                                     sectionName="SECTION13"
                                                     name="content"
                                                     value={
