@@ -136,9 +136,16 @@ const PropertyInquiryPage = () => {
                                             </TblLineSecond>
                                         </td>
                                         <td>
-                                            <TblLineSecond>
-                                                {vm?.adultCount}
-                                            </TblLineSecond>
+                                            <TblPointData
+                                                title="Adult"
+                                                value={vm?.adultCount}
+                                                className="mb-3"
+                                            />
+                                            <TblPointData
+                                                title="Children"
+                                                value={vm?.childCount}
+                                                className="my-3"
+                                            />
                                         </td>
                                         {/*<td>*/}
                                         {/*    {vm?.status?.name ? (*/}

@@ -1,4 +1,4 @@
-import { useEffect, useId, FC, ChangeEvent } from 'react'
+import { useEffect, useId, useRef, FC, ChangeEvent } from 'react'
 import * as Icon from 'react-feather'
 import _ from 'lodash'
 import { useHookContextForm } from '@/context/Form.context'
@@ -32,19 +32,32 @@ const FormInputDatePicker: FC<FormInputDatePickerProps> = (props) => {
     } = props
 
     const idInput = id || 'text-datepicker-' + (props.name || '') + defaultId
-    const idBtnClear = id + 'custom-clear' || 'custom-clear-btn' + defaultId
+    const datepickerRef = useRef<any>(null)
+    const changeRef = useRef<(name: string, value: any, event?: any) => void>(
+        () => {},
+    )
 
     const dataValue =
         (!_.isEmpty(ctx.__value) && ctx.__value[props.name]) ||
         props?.value ||
         ''
 
-    const _handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-        const { name, value } = eventChange(event)
-
+    const _emitChange = (name: string, value: any, event?: any) => {
         _.isFunction(ctx.__handleChange) && !_.isEmpty(ctx.__value)
             ? ctx.__handleChange(name, value)
             : actions?.onChange(name, value, event)
+    }
+    // Always point to the latest handler (avoid stale closure in listeners)
+    changeRef.current = _emitChange
+
+    const _handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+        const { name, value } = eventChange(event)
+        _emitChange(name, value, event)
+    }
+
+    const _handleClear = () => {
+        datepickerRef.current?.setDate({ clear: true })
+        changeRef.current(props.name, '')
     }
 
     const _configDatePicker = (
@@ -70,21 +83,16 @@ const FormInputDatePicker: FC<FormInputDatePickerProps> = (props) => {
 
             const modals = document.querySelectorAll('.modal')
             const elem = document.getElementById(idInput)
-            const customClearBtn = document.getElementById(idBtnClear)
             const datepicker = _configDatePicker(elem, Datepicker) || {}
+            datepickerRef.current = datepicker
 
             elem?.addEventListener(
                 'changeDate',
                 (e: ChangeEvent<HTMLInputElement> | any) => {
-                    _handleChange(e || {})
+                    const { name, value } = eventChange(e)
+                    changeRef.current(name, value, e)
                 },
             )
-
-            customClearBtn?.addEventListener('click', (e) => {
-                datepicker.setDate({
-                    clear: true,
-                })
-            })
 
             // Handle in modal
             if (modals.length && isResetValue) {
@@ -146,11 +154,11 @@ const FormInputDatePicker: FC<FormInputDatePickerProps> = (props) => {
                     />
 
                     <button
-                        id={idBtnClear}
                         className={
                             'custom-clear-btn bg-transparent border-0 text-danger-200 my-0 me-2 ' +
                             (clearButton && dataValue ? 'd-block' : 'd-none')
                         }
+                        onClick={_handleClear}
                         type="button">
                         <Icon.X size={14} strokeWidth={5} />
                     </button>

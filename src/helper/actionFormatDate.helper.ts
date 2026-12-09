@@ -6,7 +6,11 @@ export const actionFormatDateStrict = (
     format: string = 'DD MMM YYYY',
     baseFormat: string = 'DD/MM/YYYY',
 ) => {
-    return moment(value, baseFormat).format(format)
+    if (!value) return ''
+
+    const date = moment(value, baseFormat)
+
+    return date.isValid() ? date.format(format) : ''
 }
 
 export const oneTypeFormatDate = (

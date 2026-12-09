@@ -330,7 +330,7 @@ const BoatMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                             <FormUploadFileWithActionPreviewLogic
                                                 isUseInputDesc={false}
                                                 formName="promoPhotos"
-                                                recommendedSize="1345 x 228px"
+                                                recommendedSize="1345 x 201px"
                                                 dataFiles={__dataFilesPromo}
                                                 formRequest={__formRequest}
                                             />
