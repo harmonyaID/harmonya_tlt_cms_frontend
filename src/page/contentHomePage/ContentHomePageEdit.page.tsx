@@ -1,5 +1,6 @@
 import { ReactNode, memo } from 'react'
 import { isEmpty } from 'lodash'
+import SelectBaseOptionFAQType from '@/common/dataForm/SelectBaseOptionFAQType.tsx'
 import SelectOptionPropertyType from '@/common/dataForm/SelectOptionPropertyType.tsx'
 import SectionFormSEOInfo from '@/common/dataForm/SectionFormSEOInfo.tsx'
 import CardDropdown from '@/component/card/CardDropdown.tsx'
@@ -45,6 +46,44 @@ interface InputCustomProps {
     name: string
     value: any | ReactNode
     [key: string]: any
+}
+
+const FormInputTextEditor = ({
+    sectionName = '',
+    name = '',
+    value = '',
+    onSectionChange,
+    ...other
+}: InputCustomProps & {
+    onSectionChange: (name: string, value: any) => void
+}) => {
+    return (
+        // <FormTextEditor
+        //     {...other}
+        //     value={value || ''}
+        //     actions={{
+        //         onChange: (passValue) =>
+        //             __handleSectionInput(
+        //                 sectionName ? sectionName + '.' + name : name,
+        //                 passValue,
+        //             ),
+        //     }}
+        //     required
+        // />
+        <FormTinyMCE
+            {...other}
+            name={sectionName ? sectionName + '.' + name : name}
+            isUseHook={false}
+            value={value || ''}
+            actions={{
+                onChange: (passName, passValue) =>
+                    onSectionChange(
+                        sectionName ? sectionName + '.' + name : name,
+                        passValue,
+                    ),
+            }}
+        />
+    )
 }
 
 const ContentHomePageEditPage = () => {
@@ -159,41 +198,6 @@ const ContentHomePageEditPage = () => {
         )
     }
 
-    const FormInputTextEditor = ({
-        sectionName = '',
-        name = '',
-        value = '',
-        ...other
-    }: InputCustomProps) => {
-        return (
-            // <FormTextEditor
-            //     {...other}
-            //     value={value || ''}
-            //     actions={{
-            //         onChange: (passValue) =>
-            //             __handleSectionInput(
-            //                 sectionName ? sectionName + '.' + name : name,
-            //                 passValue,
-            //             ),
-            //     }}
-            //     required
-            // />
-            <FormTinyMCE
-                {...other}
-                name={sectionName ? sectionName + '.' + name : name}
-                isUseHook={false}
-                value={value || ''}
-                actions={{
-                    onChange: (passName, passValue) =>
-                        __handleSectionInput(
-                            sectionName ? sectionName + '.' + name : name,
-                            passValue,
-                        ),
-                }}
-            />
-        )
-    }
-
     return (
         <>
             <NavBreadcrumb
@@ -254,6 +258,9 @@ const ContentHomePageEditPage = () => {
                                                     {/*    isSimple*/}
                                                     {/*/>*/}
                                                     <FormInputTextEditor
+                                                        onSectionChange={
+                                                            __handleSectionInput
+                                                        }
                                                         sectionName="SECTION1"
                                                         name="content"
                                                         value={
@@ -470,6 +477,9 @@ const ContentHomePageEditPage = () => {
                                                     label="Content"
                                                     isRequired>
                                                     <FormInputTextEditor
+                                                        onSectionChange={
+                                                            __handleSectionInput
+                                                        }
                                                         sectionName="SECTION2"
                                                         name="content"
                                                         value={
@@ -508,6 +518,9 @@ const ContentHomePageEditPage = () => {
                                                     label="Side Content"
                                                     isRequired>
                                                     <FormInputTextEditor
+                                                        onSectionChange={
+                                                            __handleSectionInput
+                                                        }
                                                         sectionName="SECTION2"
                                                         name="sideContent"
                                                         value={
@@ -557,6 +570,9 @@ const ContentHomePageEditPage = () => {
                                                 label="Content"
                                                 isRequired>
                                                 <FormInputTextEditor
+                                                    onSectionChange={
+                                                        __handleSectionInput
+                                                    }
                                                     sectionName="SECTION3"
                                                     name="content"
                                                     value={
@@ -855,6 +871,9 @@ const ContentHomePageEditPage = () => {
                                                 label="Content"
                                                 isRequired>
                                                 <FormInputTextEditor
+                                                    onSectionChange={
+                                                        __handleSectionInput
+                                                    }
                                                     sectionName="SECTION4"
                                                     name="content"
                                                     value={
@@ -1045,6 +1064,9 @@ const ContentHomePageEditPage = () => {
                                                                 label="Content"
                                                                 isRequired>
                                                                 <FormInputTextEditor
+                                                                    onSectionChange={
+                                                                        __handleSectionInput
+                                                                    }
                                                                     sectionName={
                                                                         sectionName
                                                                     }
@@ -1150,6 +1172,9 @@ const ContentHomePageEditPage = () => {
                                                 label="Content"
                                                 isRequired>
                                                 <FormInputTextEditor
+                                                    onSectionChange={
+                                                        __handleSectionInput
+                                                    }
                                                     sectionName="SECTION6"
                                                     name="content"
                                                     value={
@@ -1218,6 +1243,9 @@ const ContentHomePageEditPage = () => {
                                                 label="Content"
                                                 isRequired>
                                                 <FormInputTextEditor
+                                                    onSectionChange={
+                                                        __handleSectionInput
+                                                    }
                                                     sectionName="SECTION7"
                                                     name="content"
                                                     value={
@@ -1306,6 +1334,9 @@ const ContentHomePageEditPage = () => {
                                                 label="Content"
                                                 isRequired>
                                                 <FormInputTextEditor
+                                                    onSectionChange={
+                                                        __handleSectionInput
+                                                    }
                                                     sectionName="SECTION8"
                                                     name="content"
                                                     value={
@@ -1364,6 +1395,9 @@ const ContentHomePageEditPage = () => {
                                                 label="Content"
                                                 isRequired>
                                                 <FormInputTextEditor
+                                                    onSectionChange={
+                                                        __handleSectionInput
+                                                    }
                                                     sectionName="SECTION9"
                                                     name="content"
                                                     value={
@@ -1450,6 +1484,9 @@ const ContentHomePageEditPage = () => {
                                                 label="Content"
                                                 isRequired>
                                                 <FormInputTextEditor
+                                                    onSectionChange={
+                                                        __handleSectionInput
+                                                    }
                                                     sectionName="SECTION10"
                                                     name="content"
                                                     value={
@@ -1508,6 +1545,9 @@ const ContentHomePageEditPage = () => {
                                                 label="Content"
                                                 isRequired>
                                                 <FormInputTextEditor
+                                                    onSectionChange={
+                                                        __handleSectionInput
+                                                    }
                                                     sectionName="SECTION11"
                                                     name="content"
                                                     value={
@@ -1577,6 +1617,9 @@ const ContentHomePageEditPage = () => {
                                                 label="Content"
                                                 isRequired>
                                                 <FormInputTextEditor
+                                                    onSectionChange={
+                                                        __handleSectionInput
+                                                    }
                                                     sectionName="SECTION12"
                                                     name="content"
                                                     value={
@@ -1584,6 +1627,82 @@ const ContentHomePageEditPage = () => {
                                                     }
                                                     required
                                                 />
+                                            </GeneralRowForm>
+
+                                            <GeneralRowForm label="FAQ Category">
+                                                <SelectBaseOptionFAQType
+                                                    name="FAQTypeId"
+                                                    isUseHook={false}
+                                                    value={
+                                                        SECTION12?.FAQTypeId ||
+                                                        ''
+                                                    }
+                                                    actions={{
+                                                        onChange: (
+                                                            _name,
+                                                            value,
+                                                            _event,
+                                                            data,
+                                                        ) => {
+                                                            __handleSectionInput(
+                                                                'SECTION12.FAQTypeId',
+                                                                value || '',
+                                                            )
+                                                            __handleSectionInput(
+                                                                'SECTION12.FAQTypeName',
+                                                                data?.name ||
+                                                                    '',
+                                                            )
+                                                        },
+                                                    }}
+                                                />
+                                            </GeneralRowForm>
+
+                                            <GeneralRowForm label="Button">
+                                                <div className="row">
+                                                    <div className="col-md-6">
+                                                        <FormInput
+                                                            label="Button Text"
+                                                            name="buttonText"
+                                                            value={
+                                                                SECTION12?.buttonText ||
+                                                                ''
+                                                            }
+                                                            placeholder="e.g View All FAQ"
+                                                            actions={{
+                                                                onChange: (
+                                                                    _name,
+                                                                    value,
+                                                                ) =>
+                                                                    __handleSectionInput(
+                                                                        'SECTION12.buttonText',
+                                                                        value,
+                                                                    ),
+                                                            }}
+                                                        />
+                                                    </div>
+                                                    <div className="col-md-6">
+                                                        <FormInput
+                                                            label="Button Link"
+                                                            name="buttonLink"
+                                                            value={
+                                                                SECTION12?.buttonLink ||
+                                                                ''
+                                                            }
+                                                            placeholder="e.g /faq"
+                                                            actions={{
+                                                                onChange: (
+                                                                    _name,
+                                                                    value,
+                                                                ) =>
+                                                                    __handleSectionInput(
+                                                                        'SECTION12.buttonLink',
+                                                                        value,
+                                                                    ),
+                                                            }}
+                                                        />
+                                                    </div>
+                                                </div>
                                             </GeneralRowForm>
                                         </CardDropdown>
 
@@ -1595,6 +1714,9 @@ const ContentHomePageEditPage = () => {
                                                 label="Content"
                                                 isRequired>
                                                 <FormInputTextEditor
+                                                    onSectionChange={
+                                                        __handleSectionInput
+                                                    }
                                                     sectionName="SECTION13"
                                                     name="content"
                                                     value={
