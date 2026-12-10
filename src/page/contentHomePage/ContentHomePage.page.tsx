@@ -721,6 +721,18 @@ const ContentHomePagePage = () => {
                                                 html={SECTION12.content}
                                             />,
                                         ),
+                                        objectListDetail(
+                                            'FAQ Category',
+                                            SECTION12.FAQTypeName || '-',
+                                        ),
+                                        objectListDetail(
+                                            'Button Text',
+                                            SECTION12.buttonText || '-',
+                                        ),
+                                        objectListDetail(
+                                            'Button Link',
+                                            SECTION12.buttonLink || '-',
+                                        ),
                                     ]}
                                 />
                             </CardDropdown>

@@ -1,5 +1,6 @@
 import { ReactNode, memo } from 'react'
 import { isEmpty } from 'lodash'
+import SelectBaseOptionFAQType from '@/common/dataForm/SelectBaseOptionFAQType.tsx'
 import SelectOptionPropertyType from '@/common/dataForm/SelectOptionPropertyType.tsx'
 import SectionFormSEOInfo from '@/common/dataForm/SectionFormSEOInfo.tsx'
 import CardDropdown from '@/component/card/CardDropdown.tsx'
@@ -1626,6 +1627,82 @@ const ContentHomePageEditPage = () => {
                                                     }
                                                     required
                                                 />
+                                            </GeneralRowForm>
+
+                                            <GeneralRowForm label="FAQ Category">
+                                                <SelectBaseOptionFAQType
+                                                    name="FAQTypeId"
+                                                    isUseHook={false}
+                                                    value={
+                                                        SECTION12?.FAQTypeId ||
+                                                        ''
+                                                    }
+                                                    actions={{
+                                                        onChange: (
+                                                            _name,
+                                                            value,
+                                                            _event,
+                                                            data,
+                                                        ) => {
+                                                            __handleSectionInput(
+                                                                'SECTION12.FAQTypeId',
+                                                                value || '',
+                                                            )
+                                                            __handleSectionInput(
+                                                                'SECTION12.FAQTypeName',
+                                                                data?.name ||
+                                                                    '',
+                                                            )
+                                                        },
+                                                    }}
+                                                />
+                                            </GeneralRowForm>
+
+                                            <GeneralRowForm label="Button">
+                                                <div className="row">
+                                                    <div className="col-md-6">
+                                                        <FormInput
+                                                            label="Button Text"
+                                                            name="buttonText"
+                                                            value={
+                                                                SECTION12?.buttonText ||
+                                                                ''
+                                                            }
+                                                            placeholder="e.g View All FAQ"
+                                                            actions={{
+                                                                onChange: (
+                                                                    _name,
+                                                                    value,
+                                                                ) =>
+                                                                    __handleSectionInput(
+                                                                        'SECTION12.buttonText',
+                                                                        value,
+                                                                    ),
+                                                            }}
+                                                        />
+                                                    </div>
+                                                    <div className="col-md-6">
+                                                        <FormInput
+                                                            label="Button Link"
+                                                            name="buttonLink"
+                                                            value={
+                                                                SECTION12?.buttonLink ||
+                                                                ''
+                                                            }
+                                                            placeholder="e.g /faq"
+                                                            actions={{
+                                                                onChange: (
+                                                                    _name,
+                                                                    value,
+                                                                ) =>
+                                                                    __handleSectionInput(
+                                                                        'SECTION12.buttonLink',
+                                                                        value,
+                                                                    ),
+                                                            }}
+                                                        />
+                                                    </div>
+                                                </div>
                                             </GeneralRowForm>
                                         </CardDropdown>
 
