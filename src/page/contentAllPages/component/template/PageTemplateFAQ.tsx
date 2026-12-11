@@ -37,11 +37,7 @@ const PageTemplateFAQ = ({
                             placeholder="e.g Frequently Asked Questions"
                         />
 
-                        <SelectBaseOptionFAQType
-                            label="Type"
-                            name="typeId"
-                            isRequired
-                        />
+                        <SelectBaseOptionFAQType label="Type" name="typeId" />
                     </WrapFormContext>
                 </GeneralRowForm>
             </div>
