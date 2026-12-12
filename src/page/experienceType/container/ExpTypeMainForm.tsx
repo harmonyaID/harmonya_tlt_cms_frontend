@@ -16,6 +16,7 @@ import useExpTypeMainForm from '@/page/experienceType/hook/useExpTypeMainForm.ho
 import experienceAreaPath from '@/path/experienceArea.path.ts'
 import FormTinyMCE from '@/component/form/FormTinyMCE.tsx'
 import SelectOptionBlog from '@/common/dataForm/SelectOptionBlog.tsx'
+import SelectOptionExperienceTag from '@/common/dataForm/SelectOptionExperienceTag.tsx'
 import experienceTypePath from '@/path/experienceType.path.ts'
 
 const ExpTypeMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
@@ -26,6 +27,11 @@ const ExpTypeMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
         __listBlogs,
         __handleBlogRemove,
         __handleChooseBlog,
+
+        // Tags
+        __listTags,
+        __handleTagChoose,
+        __handleTagRemove,
 
         // Detail
         __isLoadingDetail,
@@ -83,6 +89,7 @@ const ExpTypeMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                         actions={{
                                             change: __handleChange,
                                             changeBlogOld: __handleChooseBlog,
+                                            changeTagsOld: __handleTagChoose,
                                         }}>
                                         <GeneralRowForm label="Order">
                                             <FormInput
@@ -267,6 +274,22 @@ const ExpTypeMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                 dataList={__listBlogs}
                                                 dataActions={{
                                                     remove: __handleBlogRemove,
+                                                }}
+                                            />
+                                        </GeneralRowForm>
+
+                                        <GeneralRowForm label="Tags">
+                                            <SelectOptionExperienceTag
+                                                name="tagIds"
+                                                nameOfChange="changeTagsOld"
+                                                isUseHook
+                                                isOnlyChoose
+                                                isMulti
+                                                isClearable
+                                                ids={__formRequest?.tagIds || []}
+                                                dataList={__listTags}
+                                                dataActions={{
+                                                    remove: __handleTagRemove,
                                                 }}
                                             />
                                         </GeneralRowForm>

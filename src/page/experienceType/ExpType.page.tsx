@@ -23,6 +23,7 @@ import {
     apiExperienceArea,
     apiExperienceType,
 } from '@/service/api/contentManageSetting.api.ts'
+import { BadgeStatusGeneral } from '@/component/general/Badge.tsx'
 import ExpTypeTable from '@/page/experienceType/component/ExpTypeTable.tsx'
 
 const ExperienceAreaPage = () => {
@@ -126,6 +127,26 @@ const ExperienceAreaPage = () => {
                                 list={[
                                     objectListDetail('Order', __detail?.order ?? 0),
                                     objectListDetail('Name', __detail.name),
+                                    objectListDetail(
+                                        'Tags',
+                                        __detail?.tags?.length ? (
+                                            <div className="d-inline-flex gap-2 flex-wrap">
+                                                {__detail.tags.map(
+                                                    (tag, index) => (
+                                                        <BadgeStatusGeneral
+                                                            value={
+                                                                tag?.name || '-'
+                                                            }
+                                                            className="text-bg-neutral-300 fw-normal"
+                                                            key={index}
+                                                        />
+                                                    ),
+                                                )}
+                                            </div>
+                                        ) : (
+                                            '-'
+                                        ),
+                                    ),
                                     objectTabContent(
                                         'Featured Image',
                                         __detail?.featuredImage ? (
