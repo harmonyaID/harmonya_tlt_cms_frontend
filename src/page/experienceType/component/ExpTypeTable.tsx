@@ -9,7 +9,10 @@ import {
 import { isShowPagination } from '@/helper/base/condition.helper.ts'
 import Pagination from '@/component/general/Pagination.tsx'
 import { configDefaultPagination } from '@/config/pagination.config.ts'
+import { BadgeStatusGeneral } from '@/component/general/Badge.tsx'
 import TrashActionButtons from '@/common/dataFeature/trash/TrashActionButtons.tsx'
+
+const MAX_TAG_PREVIEW = 4
 
 const ExpTypeTable = ({
     isTrash = false,
@@ -46,6 +49,7 @@ const ExpTypeTable = ({
                             // },
                             'Order',
                             'Name',
+                            { content: 'Tags', className: 'max-w-300px' },
                             'Featured Image',
                             'Banner',
                             // 'Description',
@@ -68,6 +72,43 @@ const ExpTypeTable = ({
                                         <TblLineFirstPrimary
                                             value={vm?.name || ''}
                                         />
+                                    </td>
+                                    <td className="max-w-300px text-wrap">
+                                        {vm?.tags?.length ? (
+                                            <div className="d-inline-flex gap-2 flex-wrap">
+                                                {vm.tags
+                                                    .slice(0, MAX_TAG_PREVIEW)
+                                                    .map((tag, tagIndex) => (
+                                                        <BadgeStatusGeneral
+                                                            value={
+                                                                tag?.name || '-'
+                                                            }
+                                                            className="text-bg-neutral-300 fw-normal"
+                                                            key={tagIndex}
+                                                        />
+                                                    ))}
+                                                {vm.tags.length >
+                                                MAX_TAG_PREVIEW ? (
+                                                    <span
+                                                        title={vm.tags
+                                                            .slice(
+                                                                MAX_TAG_PREVIEW,
+                                                            )
+                                                            .map(
+                                                                (tag) =>
+                                                                    tag?.name,
+                                                            )
+                                                            .join(', ')}>
+                                                        <BadgeStatusGeneral
+                                                            value={`+${vm.tags.length - MAX_TAG_PREVIEW}`}
+                                                            className="text-bg-neutral-300 fw-normal"
+                                                        />
+                                                    </span>
+                                                ) : null}
+                                            </div>
+                                        ) : (
+                                            '-'
+                                        )}
                                     </td>
                                     <td>
                                         <BoxImage

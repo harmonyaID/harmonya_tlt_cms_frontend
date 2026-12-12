@@ -19,6 +19,7 @@ const initForm = {
     banner: '',
     deleteBanner: '',
     blogIds: [],
+    tagIds: [],
     seo: {
         ...initSEOFormConfig,
     },
@@ -34,6 +35,7 @@ const initMapForm = (passData) => ({
     banner: '', //passData?.banner || '',
     deleteBanner: passData?.deleteBanner || '',
     blogIds: passData?.blogs?.map((blog) => blog.id) || [],
+    tagIds: passData?.tags?.map((tag) => tag.id) || [],
     seo: { ...mapSEOFormConfig(passData?.seo || {}) },
 })
 
@@ -51,6 +53,7 @@ const useExpTypeMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
     // START MAIN FORM
     const [formRequest, setFormRequest] = useState(initForm)
     const [listBlogs, setListBlogs] = useState<any[]>([])
+    const [listTags, setListTags] = useState<any[]>([])
 
     const [isLoading, setIsLoading] = useState(false)
 
@@ -114,7 +117,8 @@ const useExpTypeMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                 //@ts-ignore
                 setFormRequest(initMapForm(res))
 
-                setListBlogs(res.blogs)
+                setListBlogs(res.blogs || [])
+                setListTags(res.tags || [])
 
                 if (res.featuredImage) {
                     setPreviewFeaturedImage(res.featuredImage)
@@ -168,6 +172,31 @@ const useExpTypeMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
         setListBlogs((prev) => prev.filter((blog) => blog.id !== dataBlog.id))
     }
 
+    const _handleTagChoose = (newTag) => {
+        if (!isEmpty(newTag)) {
+            const checkData = isArray(newTag)
+                ? newTag[0]
+                : isObject(newTag)
+                  ? newTag
+                  : {}
+
+            // @ts-ignore
+            nestedForm._handleArrAddMulti('tagIds', [checkData.id])
+
+            // @ts-ignore
+            setListTags((prev) => [...prev, ...[].concat(newTag)])
+        }
+    }
+
+    const _handleTagRemove = (dataTag) => {
+        setFormRequest((prev) => ({
+            ...prev,
+            tagIds: prev.tagIds.filter((tagId) => tagId !== dataTag.id),
+        }))
+
+        setListTags((prev) => prev.filter((tag) => tag.id !== dataTag.id))
+    }
+
     const _handleSubmit = () => {
         return __handleSubmit({
             apiCall: () =>
@@ -191,6 +220,11 @@ const useExpTypeMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
         __listBlogs: listBlogs,
         __handleBlogRemove: _handleBlogRemove,
         __handleChooseBlog: _handleBlogChoose,
+
+        // Tags
+        __listTags: listTags,
+        __handleTagChoose: _handleTagChoose,
+        __handleTagRemove: _handleTagRemove,
 
         // Chang Form
         __setFormRequest: setFormRequest,
