@@ -65,6 +65,12 @@ const MenuItemRow = ({
                     <p className="fs-12 mb-0">
                         <span className="text-primary">{item.menuUrl}</span>
                     </p>
+
+                    {isMegaMenuItem(item) && item.imageContent ? (
+                        <p className="fs-12 mb-0 mt-1 text-neutral-100">
+                            Image Content: {item.imageContent}
+                        </p>
+                    ) : null}
                 </div>
 
                 <div className="hstack gap-2">
@@ -187,7 +193,6 @@ const ContentMenuMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                         <FormInput
                                             label="Title"
                                             name="title"
-                                            required
                                             placeholder="e.g Main Menu"
                                             value={__formRequest.title}
                                             actions={{
@@ -216,7 +221,6 @@ const ContentMenuMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
 
                                         <FormSelectOption
                                             label="Locale"
-                                            required
                                             name="locale">
                                             <option value="">
                                                 - Select Language -
@@ -336,20 +340,17 @@ const ContentMenuMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                         label="Menu Label"
                                         name="menuLabel"
                                         placeholder="e.g About"
-                                        required
                                     />
                                     <FormInput
                                         label="Url"
                                         name="menuUrl"
                                         placeholder="e.g /about"
                                         // type="url"
-                                        required
                                     />
 
                                     <FormSelectOption
                                         label="Order"
-                                        name="menuOrder"
-                                        required>
+                                        name="menuOrder">
                                         {generateOptionByLength(
                                             __lengthOptionMenu,
                                         ).map((op) => (
@@ -361,8 +362,7 @@ const ContentMenuMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
 
                                     <FormSelectOption
                                         label="Menu Type"
-                                        name="typeId"
-                                        required>
+                                        name="typeId">
                                         {menuNavbarTypes.map((op) => (
                                             <option
                                                 value={op.value}
@@ -420,6 +420,12 @@ const ContentMenuMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                     }}
                                                 />
                                             )}
+
+                                            <FormInput
+                                                label="Image Content"
+                                                name="imageContent"
+                                                placeholder="e.g Discover our villas"
+                                            />
                                         </>
                                     ) : null}
                                 </WrapFormContext>
