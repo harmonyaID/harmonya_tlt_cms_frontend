@@ -42,6 +42,12 @@ const RowMenus = ({
                                 <p className="fs-12 mb-0 text-primary">
                                     {item.menuUrl}
                                 </p>
+
+                                {isMegaMenuItem(item) && item.imageContent ? (
+                                    <p className="fs-12 mb-0 mt-1 text-neutral-100">
+                                        Image Content: {item.imageContent}
+                                    </p>
+                                ) : null}
                             </div>
                         </div>
 

@@ -43,6 +43,7 @@ const initMenuParam = {
 
     typeId: MENU_ID,
     featuredImage: '',
+    imageContent: '',
 }
 
 const initMenuParamMap = (passData) => ({})
@@ -70,6 +71,7 @@ const mapMenuItemsFromDetail = (items: any[] = []): any[] =>
             typeId: getMenuItemTypeId(item),
             description: item?.description || '',
             featuredImage: item?.featuredImage || '',
+            imageContent: item?.imageContent || '',
             children:
                 !isEmpty(children) && isArray(children)
                     ? mapMenuItemsFromDetail(children)
@@ -257,11 +259,11 @@ const useContentMenuMainFormHook = ({
         const typeId = getMenuItemTypeId(formRequestMenuParent)
         const isMegaMenu = typeId === MEGA_MENU_ID
 
-        // Description & image only belong to Mega Menu
+        // Description, image & image content only belong to Mega Menu
         const menuItem = {
             ...formRequestMenuParent,
             typeId,
-            ...(isMegaMenu ? {} : { description: '', featuredImage: '' }),
+            ...(isMegaMenu ? {} : { description: '', featuredImage: '', imageContent: '' }),
         }
 
         setFormRequest((prevState) => {
