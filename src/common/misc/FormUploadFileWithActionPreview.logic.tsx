@@ -275,7 +275,7 @@ const FormUploadFileWithActionPreviewLogic = (
                                                 />
 
                                                 <BtnCircleRemove
-                                                    className="btn-icon-remove-top-right z-index-999"
+                                                    className="btn-icon-remove-top-right z-2"
                                                     actions={{
                                                         remove: (e) => {
                                                             e.stopPropagation()

@@ -22,6 +22,7 @@ import CustomInfoForm from '@/common/dataFeature/customInformation/CustomInfoFor
 import { BtnPrimary } from '@/component/general/Button.tsx'
 import SelectOptionProperty from '@/common/dataForm/SelectOptionProperty.tsx'
 import SelectOptionBlog from '@/common/dataForm/SelectOptionBlog.tsx'
+import SelectOptionExperienceTag from '@/common/dataForm/SelectOptionExperienceTag.tsx'
 import SelectOptionExperience from '@/common/dataForm/SelectOptionExperience.tsx'
 import SelectOptionExperienceType from '@/common/dataForm/SelectOptionExperienceType.tsx'
 import ExpAreaCustomInfoForm from '@/page/experienceArea/component/ExpAreaCustomInfoForm.tsx'
@@ -66,6 +67,9 @@ const ExperienceAreaMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
         __handleChooseBlog,
         __handleBlogRemove,
         __listBlogs,
+        __listTags,
+        __handleTagChoose,
+        __handleTagRemove,
 
         __listExperienceSection1,
         __handleExp1Choose,
@@ -112,6 +116,7 @@ const ExperienceAreaMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                             changePropertyOld:
                                                 __handlePropertyChoose,
                                             changeBlogOld: __handleChooseBlog,
+                                            changeTagsOld: __handleTagChoose,
                                             changeExperienceSection1Old:
                                                 __handleExp1Choose,
                                             changeExperienceSection2Old:
@@ -224,6 +229,22 @@ const ExperienceAreaMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                 dataList={__listBlogs}
                                                 dataActions={{
                                                     remove: __handleBlogRemove,
+                                                }}
+                                            />
+                                        </GeneralRowForm>
+
+                                        <GeneralRowForm label="Tags">
+                                            <SelectOptionExperienceTag
+                                                name="tagIds"
+                                                nameOfChange="changeTagsOld"
+                                                isUseHook
+                                                isOnlyChoose
+                                                isMulti
+                                                isClearable
+                                                ids={__formRequest?.tagIds || []}
+                                                dataList={__listTags}
+                                                dataActions={{
+                                                    remove: __handleTagRemove,
                                                 }}
                                             />
                                         </GeneralRowForm>
