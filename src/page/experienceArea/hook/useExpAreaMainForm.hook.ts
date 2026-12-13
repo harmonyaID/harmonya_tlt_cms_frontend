@@ -26,6 +26,7 @@ const initForm = {
     mapImage: '',
     deleteMapImage: 0,
     blogIds: [],
+    tagIds: [],
     experienceSection1Ids: [],
     experienceSection2Ids: [],
     experienceSection1TypeId: '',
@@ -55,6 +56,9 @@ const initMapForm = (passData) => ({
         ? passData.properties.map((vm) => vm.id)
         : passData?.propertyIds || [],
     blogIds: passData?.blogIds || [],
+    tagIds: passData?.tags?.length
+        ? passData.tags.map((vm) => vm.id)
+        : passData?.tagIds || [],
     experienceSection1Ids: passData?.experienceSection1Ids || [],
     experienceSection2Ids: passData?.experienceSection2Ids || [],
     experienceSection1TypeId: '',
@@ -84,6 +88,8 @@ const useExpAreaMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
     const [listProperties, setListProperties] = useState<any[]>([])
 
     const [listBlogs, setListBlogs] = useState<any[]>([])
+
+    const [listTags, setListTags] = useState<any[]>([])
 
     const [listExperienceSection1, setListExperienceSection1] = useState<any[]>(
         [],
@@ -227,6 +233,33 @@ const useExpAreaMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
         setListBlogs((prev) => prev.filter((blog) => blog.id !== dataBlog.id))
     }
     // END Blog
+
+    // START Tag
+    const _handleTagChoose = (newTag) => {
+        if (!isEmpty(newTag)) {
+            const checkData = isArray(newTag)
+                ? newTag[0]
+                : isObject(newTag)
+                  ? newTag
+                  : {}
+
+            // @ts-ignore
+            nestedForm._handleArrAddMulti('tagIds', [checkData.id])
+
+            // @ts-ignore
+            setListTags((prev) => [...prev, ...[].concat(newTag)])
+        }
+    }
+
+    const _handleTagRemove = (dataTag) => {
+        setFormRequest((prev) => ({
+            ...prev,
+            tagIds: prev.tagIds.filter((tagId) => tagId !== dataTag.id),
+        }))
+
+        setListTags((prev) => prev.filter((tag) => tag.id !== dataTag.id))
+    }
+    // END Tag
 
     // START Experience Section 1
     const _handleExp1Choose = (newExp) => {
@@ -374,6 +407,10 @@ const useExpAreaMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                     setListBlogs(res.blogs)
                 }
 
+                if (res?.tags) {
+                    setListTags(res.tags)
+                }
+
                 if (res?.experienceSection1) {
                     setListExperienceSection1(res.experienceSection1)
                     nestedForm._handleChange(
@@ -446,6 +483,9 @@ const useExpAreaMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
         __handlePropertyChoose: _handlePropertyChoose,
 
         __listBlogs: listBlogs,
+        __listTags: listTags,
+        __handleTagChoose: _handleTagChoose,
+        __handleTagRemove: _handleTagRemove,
         __handleBlogRemove: _handleBlogRemove,
         __handleChooseBlog: _handleBlogChoose,
 
