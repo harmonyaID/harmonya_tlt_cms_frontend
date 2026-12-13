@@ -17,6 +17,7 @@ import { objectListDetail } from '@/config/objectList.config.ts'
 import { objectTabContent } from '@/config/objectNavTab.config.ts'
 import PreviewFileModalLogic from '@/common/misc/PreviewFileModal.logic.tsx'
 import { formatDateTimeByTlt } from '@/helper/actionFormatDate.helper.ts'
+import { BadgeStatusGeneral } from '@/component/general/Badge.tsx'
 import RenderHtml from '@/component/general/RenderHtml.tsx'
 import TinyMCERenderer from '@/component/general/TinyMCERenderer.tsx'
 import Image from 'rc-image'
@@ -95,6 +96,24 @@ const ExperienceAreaDetailPage = () => {
                                 objectListDetail(
                                     'Type',
                                     __detail?.type?.name || '-',
+                                ),
+                                objectListDetail(
+                                    'Tags',
+                                    __detail?.tags?.length > 0 ? (
+                                        <div className="d-inline-flex gap-2 flex-wrap">
+                                            {__detail.tags.map(
+                                                (tag, tagIndex) => (
+                                                    <BadgeStatusGeneral
+                                                        value={tag?.name || '-'}
+                                                        className="text-bg-neutral-300 fw-normal"
+                                                        key={tagIndex}
+                                                    />
+                                                ),
+                                            )}
+                                        </div>
+                                    ) : (
+                                        '-'
+                                    ),
                                 ),
                                 objectListDetail(
                                     'Properties',
