@@ -12,6 +12,7 @@ import {
     MDWebConfigSettingUpdate,
 } from '@/config/modal.config.ts'
 import { objectListDetail } from '@/config/objectList.config.ts'
+import { setWebsiteUrlToLS } from '@/helper/websiteUrl.helper.ts'
 import useDataDetailHook from '@/hook/base/useDataDetail.hook.ts'
 import useNestedFormHook from '@/hook/base/useNestedForm.hook.ts'
 import useCRUDModalRequestHook from '@/hook/useCRUDModalRequest.hook.ts'
@@ -763,6 +764,7 @@ const TabWebConfig = () => {
                             callBack: (newData) => {
                                 if (__isEdit) {
                                     __actionUpdate(newData)
+                                    setWebsiteUrlToLS(newData?.websiteUrl)
                                 }
                             },
                             emptySelect: () =>
