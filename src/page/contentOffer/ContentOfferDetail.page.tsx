@@ -32,7 +32,7 @@ const ContentOfferDetailPage = () => {
         __handleToAdd,
         __handleToEdit,
         __handleToMain,
-        __handleToPreview,
+        __handlePreview,
     } = useContentOfferDetail()
 
     return (
@@ -57,9 +57,7 @@ const ContentOfferDetailPage = () => {
 
                 <div className="col-auto">
                     <div className="hstack gap-2 flex-wrap">
-                        <BtnPrimary
-                            isOutline
-                            onClick={() => __handleToPreview(__detail.id)}>
+                        <BtnPrimary isOutline onClick={() => __handlePreview()}>
                             Preview
                         </BtnPrimary>
 

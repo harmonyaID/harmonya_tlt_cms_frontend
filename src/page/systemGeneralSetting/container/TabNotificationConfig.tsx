@@ -21,6 +21,7 @@ import { apiContactFormType } from '@/service/api/contentManageSetting.api.ts'
 import {
     apiNotificationsCRUD,
     getNotificationStaticFirebase,
+    getNotificationStaticMailtrap,
     getNotificationStaticPostmark,
 } from '@/service/api/systemManagement.api.ts'
 import { isShowPagination, isSuccess } from '@/helper/base/condition.helper.ts'
@@ -34,6 +35,8 @@ import LoadingInPage from '@/component/loading/LoadingPage.tsx'
 import FormTextArea from '@/component/form/FormTextArea.tsx'
 import setNestedValue from '@/helper/setNestedValue.helper.ts'
 import { TblPointData } from '@/component/general/TablePartial.tsx'
+import FormInputPassword from '@/component/form/FormInputPassword.tsx'
+import TextMoreLess from '@/component/general/TextMoreLess.tsx'
 
 const initForm = {
     providerId: '',
@@ -51,6 +54,7 @@ const initMapForm = (passData) => ({
 
 const FIREBASE_ID = 1
 const POSTMARK_ID = 2
+const MAILTRAP_ID = 3
 
 const TabNotificationConfig = () => {
     const [isLoadingCredential, setIsLoadingCredential] = useState(false)
@@ -110,6 +114,22 @@ const TabNotificationConfig = () => {
         }))
     }
 
+    const _handleSetCredentialMailtrap = (credential: any, providerId) => {
+        __setFormRequest((prev) => ({
+            ...prev,
+            providerId: providerId,
+            credentials: {
+                host: credential.host,
+                port: credential.port,
+                username: credential.username,
+                password: credential.password,
+                fromEmail: credential.fromEmail,
+                fromName: credential.fromName,
+                toEmail: credential.toEmail,
+            },
+        }))
+    }
+
     const _handleChange = (name, value) => {
         if (name === 'providerId') {
             setIsLoadingCredential(true)
@@ -130,6 +150,12 @@ const TabNotificationConfig = () => {
                         }
                     })
                     .finally(() => setIsLoadingCredential(false))
+            } else if (Number(value) === MAILTRAP_ID) {
+                getNotificationStaticMailtrap().then((res) => {
+                    if (isSuccess(res)) {
+                        _handleSetCredentialMailtrap(res.result, value)
+                    }
+                })
             }
         } else {
             __setFormRequest((prev) => setNestedValue(prev, name, value))
@@ -188,13 +214,16 @@ const TabNotificationConfig = () => {
                                                 {type.credentials?.projectId}
                                             </TblPointData>
                                             <TblPointData title="Client Email">
-                                                {type.credentials?.clientEmail}
+                                                {type.credentials
+                                                    ?.clientEmail || '-'}
                                             </TblPointData>
                                             <TblPointData title="Private Key">
-                                                {_handleMask(
-                                                    type.credentials
-                                                        ?.privateKey,
-                                                )}
+                                                <TextMoreLess>
+                                                    {_handleMask(
+                                                        type.credentials
+                                                            ?.privateKey,
+                                                    )}{' '}
+                                                </TextMoreLess>
                                             </TblPointData>
                                         </>
                                     )}
@@ -202,10 +231,12 @@ const TabNotificationConfig = () => {
                                     {type.provider?.id == POSTMARK_ID && (
                                         <>
                                             <TblPointData title="From name">
-                                                {type.credentials?.fromName}
+                                                {type.credentials?.fromName ||
+                                                    '-'}
                                             </TblPointData>
                                             <TblPointData title="From Email">
-                                                {type.credentials?.fromEmail}
+                                                {type.credentials?.fromEmail ||
+                                                    '-'}
                                             </TblPointData>
                                             <TblPointData title="To Email">
                                                 {type.credentials?.toEmail ||
@@ -216,6 +247,38 @@ const TabNotificationConfig = () => {
                                                     type.credentials
                                                         ?.serverToken,
                                                 )}
+                                            </TblPointData>
+                                        </>
+                                    )}
+
+                                    {type.provider?.id == MAILTRAP_ID && (
+                                        <>
+                                            <TblPointData title="Host">
+                                                {type.credentials?.host || '-'}
+                                            </TblPointData>
+                                            <TblPointData title="Port">
+                                                {type.credentials?.port || '-'}
+                                            </TblPointData>
+                                            <TblPointData title="Username">
+                                                {type.credentials?.username ||
+                                                    '-'}
+                                            </TblPointData>
+                                            <TblPointData title="Password">
+                                                {_handleMask(
+                                                    type.credentials?.password,
+                                                )}
+                                            </TblPointData>
+                                            <TblPointData title="From Email">
+                                                {type.credentials?.fromEmail ||
+                                                    '-'}
+                                            </TblPointData>
+                                            <TblPointData title="From Name">
+                                                {type.credentials?.fromName ||
+                                                    '-'}
+                                            </TblPointData>
+                                            <TblPointData title="To Email">
+                                                {type.credentials?.toEmail ||
+                                                    '-'}
                                             </TblPointData>
                                         </>
                                     )}
@@ -380,6 +443,70 @@ const TabNotificationConfig = () => {
                                                 type="email"
                                                 label="To Email"
                                                 placeholder="e.g admin@example.com"
+                                            />
+                                        </>
+                                    )}
+
+                                    {__formRequest.providerId ==
+                                        MAILTRAP_ID && (
+                                        <>
+                                            <FormInput
+                                                name="credentials.host"
+                                                value={
+                                                    __formRequest.credentials
+                                                        .host
+                                                }
+                                                label="Host"
+                                            />
+                                            <FormInput
+                                                name="credentials.port"
+                                                value={
+                                                    __formRequest.credentials
+                                                        .port
+                                                }
+                                                label="Port"
+                                            />
+                                            <FormInput
+                                                name="credentials.username"
+                                                value={
+                                                    __formRequest.credentials
+                                                        .username
+                                                }
+                                                label="Username"
+                                            />
+                                            <FormInputPassword
+                                                name="credentials.password"
+                                                value={
+                                                    __formRequest.credentials
+                                                        .password
+                                                }
+                                                label="Password"
+                                            />
+                                            <FormInput
+                                                name="credentials.fromEmail"
+                                                value={
+                                                    __formRequest.credentials
+                                                        .fromEmail
+                                                }
+                                                type="email"
+                                                label="From Email"
+                                            />
+                                            <FormInput
+                                                name="credentials.fromName"
+                                                value={
+                                                    __formRequest.credentials
+                                                        .fromName
+                                                }
+                                                label="From Name"
+                                            />
+                                            <FormInput
+                                                name="credentials.toEmail"
+                                                value={
+                                                    __formRequest.credentials
+                                                        .toEmail
+                                                }
+                                                type="email"
+                                                label="To Email"
                                             />
                                         </>
                                     )}
