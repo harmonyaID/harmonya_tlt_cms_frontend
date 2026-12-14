@@ -1,18 +1,19 @@
-import { useNavigate, useParams } from 'react-router'
+import { useParams } from 'react-router'
 import useDataDetailHook from '@/hook/base/useDataDetail.hook.ts'
 import useLocationStateHook from '@/hook/useLocationState.hook.ts'
 import usePageFlowHandlerHook from '@/hook/usePageFlowHandler.hook.ts'
-import contentBlogPath from '@/path/contentBlog.path.ts'
 import {
-    apiBlogContent,
     apiOfferContent,
+    detailPageByTemplate,
 } from '@/service/api/contentManage.api.ts'
 import contentOfferPath from '@/path/contentOffer.path.ts'
-import { objDataSearchOther } from '@/config/objectPassState.config.ts'
+import { TEMPLATE_OFFER } from '@/config/pageTemplate.config.ts'
+import { isSuccess } from '@/helper/base/condition.helper.ts'
+import { useEffect, useState } from 'react'
+import { getWebsiteUrl } from '@/helper/websiteUrl.helper.ts'
 
 const useContentOfferDetail = () => {
     const { id } = useParams()
-    const navigate = useNavigate()
 
     const restored = useLocationStateHook()
 
@@ -29,14 +30,28 @@ const useContentOfferDetail = () => {
             search: restored.dataSearch,
         })
 
-    const _handleToPreview = (id: number | string) => {
-        navigate(contentOfferPath.preview(id), {
-            state: {
-                ...objDataSearchOther(restored.dataSearch),
-                from: contentOfferPath.detail(id),
-            },
+    const [path, setPath] = useState<string>()
+
+    const _handleGetTemplate = () => {
+        detailPageByTemplate(TEMPLATE_OFFER).then((res) => {
+            if (isSuccess(res)) {
+                setPath(res.result?.seo?.slug)
+            }
         })
     }
+
+    const _handlePreview = async () => {
+        const base = await getWebsiteUrl()
+
+        const url = `${base}/${path}/${__detail?.seo?.slug}`
+        window.open(url, '_blank', 'noopener,noreferrer')
+    }
+
+    useEffect(() => {
+        if (!path) {
+            _handleGetTemplate()
+        }
+    }, [])
 
     return {
         __id: id,
@@ -48,7 +63,7 @@ const useContentOfferDetail = () => {
         __handleToAdd,
         __handleToEdit,
         __handleToMain,
-        __handleToPreview: _handleToPreview,
+        __handlePreview: _handlePreview,
         __handleToDetail,
     }
 }

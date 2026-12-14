@@ -20,6 +20,7 @@ import {
     SrvSystemInfoCacheViewClear,
     SrvSystemNotifications,
     SrvSystemNotificationStaticFirebase,
+    SrvSystemNotificationStaticMailtrap,
     SrvSystemNotificationStaticPostmark,
     SrvSystemNotificationStaticProviderTypes,
     SrvSystemRedirection,
@@ -110,3 +111,5 @@ export const getNotificationStaticPostmark = () =>
     _shapeMethodGet(SrvSystemNotificationStaticPostmark, 'tcStaticPostmark')
 export const getNotificationStaticFirebase = () =>
     _shapeMethodGet(SrvSystemNotificationStaticFirebase, 'tcStaticFirebase')
+export const getNotificationStaticMailtrap = () =>
+    _shapeMethodGet(SrvSystemNotificationStaticMailtrap, 'tcStaticMailtrap')

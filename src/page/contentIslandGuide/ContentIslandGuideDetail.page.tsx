@@ -34,6 +34,7 @@ const ContentExperienceDetailPage = () => {
         __handleToAdd,
         __handleToEdit,
         __handleToMain,
+        __handlePreview,
     } = useContentIslandGuideDetail()
 
     return (
@@ -58,6 +59,10 @@ const ContentExperienceDetailPage = () => {
 
                 <div className="col-auto">
                     <div className="hstack gap-2 flex-wrap">
+                        <BtnPrimary isOutline onClick={() => __handlePreview()}>
+                            Preview
+                        </BtnPrimary>
+
                         {__detail?.id ? (
                             <BtnPrimary
                                 isOutline

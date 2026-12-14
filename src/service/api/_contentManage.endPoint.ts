@@ -20,6 +20,9 @@ export const SrvPageContentTrashWithId = (id: string | number = ''): string =>
 export const SrvPageContentRestore = (id: string | number = ''): string =>
     baseApiPageContent + '/trash/' + id + '/restore'
 
+export const SrvPageByTemplate = (template: string): string =>
+    baseApiPageContent + '/template/' + template
+
 // Blog
 const baseAPIBlog = baseAPI + '/blogs'
 export const SrvBlogContentCRUD = { ...objectPathEndPointAPI(baseAPIBlog) }

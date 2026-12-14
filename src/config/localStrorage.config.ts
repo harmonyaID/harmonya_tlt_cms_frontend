@@ -11,6 +11,7 @@ export const LS_MODE_LAYOUT_GENERAL = 'ls_mode_layout'
 export const LS_MODE_THEME: string = 'ls_storage_theme'
 export const LS_ROLES: string = 'ls_storage_roles'
 export const LS_PERMISSION: string = 'ls_storage_permissions'
+export const LS_WEBSITE_URL: string = 'ls_storage_website_url'
 
 // For Mode Layout
 export const LS_MODE_LAYOUT_DIRECTORY: string =
