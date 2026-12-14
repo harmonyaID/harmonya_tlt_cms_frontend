@@ -112,8 +112,11 @@ const ContentExMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
     }
 
     // List Option Type
+    // Always load the full list: useDataListHook passes the search restored
+    // from the experience list page (location state), which must not filter
+    // these options
     const { __list: typeList, __isLoading: isTypeLoading } = useDataListHook({
-        urlAPI: ({ search }) => apiExperienceType.list({ search, page: 0 }),
+        urlAPI: () => apiExperienceType.list({ search: '', page: 0 }),
     })
 
     // List Option Category
@@ -125,7 +128,7 @@ const ContentExMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
 
     // List Option Area
     const { __list: areaList, __isLoading: isAreaLoading } = useDataListHook({
-        urlAPI: ({ search }) => apiExperienceArea.list({ search, page: 0 }),
+        urlAPI: () => apiExperienceArea.list({ search: '', page: 0 }),
     })
 
     return (
