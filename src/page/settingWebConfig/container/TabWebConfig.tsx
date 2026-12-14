@@ -43,6 +43,7 @@ const initMapForm = (passData) => {
     return {
         name: passData.name,
         title: passData.title || '',
+        websiteUrl: passData.websiteUrl || '',
         // email: passData.email || '',
         // phone: passData.phone || '',
         emails: !isEmpty(passData.emails) ? passData.emails : [],
@@ -116,6 +117,10 @@ const TabWebConfig = () => {
                                     objectListDetail(
                                         'Title',
                                         __detail.title || '-',
+                                    ),
+                                    objectListDetail(
+                                        'Public URL',
+                                        __detail.websiteUrl || '-',
                                     ),
                                     objectListDetail(
                                         'Address',
@@ -284,6 +289,14 @@ const TabWebConfig = () => {
                                             name="title"
                                             required
                                             placeholder="e.g Uni"
+                                        />
+                                    </div>
+
+                                    <div className="col-md-6">
+                                        <FormInput
+                                            label="Public URL"
+                                            name="websiteUrl"
+                                            placeholder="e.g https://example.com"
                                         />
                                     </div>
 
