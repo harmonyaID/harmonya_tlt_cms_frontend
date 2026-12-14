@@ -65,3 +65,5 @@ export const SrvSystemNotificationStaticPostmark =
     baseAPINotificationStatic + '/postmarks'
 export const SrvSystemNotificationStaticFirebase =
     baseAPINotificationStatic + '/firebases'
+export const SrvSystemNotificationStaticMailtrap =
+    baseAPINotificationStatic + '/mailtraps'

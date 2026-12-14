@@ -29,6 +29,7 @@ const BoatDetailPage = () => {
         __handleToAdd,
         __handleToEdit,
         __handleToMain,
+        __handlePreview,
     } = useBoatDetailHook()
 
     return (
@@ -53,6 +54,10 @@ const BoatDetailPage = () => {
 
                 <div className="col-auto">
                     <div className="hstack gap-2 flex-wrap">
+                        <BtnPrimary isOutline onClick={() => __handlePreview()}>
+                            Preview
+                        </BtnPrimary>
+
                         <BtnPrimary
                             isOutline
                             onClick={() =>

@@ -24,6 +24,7 @@ import {
     SrvOfferRestore,
     SrvOfferTrash,
     SrvOfferTrashWithId,
+    SrvPageByTemplate,
     SrvPageContentCRUD,
     SrvPageContentRestore,
     SrvPageContentTrash,
@@ -58,6 +59,9 @@ export const permanentDeletePageContent = (id: string | number) =>
 
 export const restorePageContent = (id: string | number) =>
     _shapeMethodPost(SrvPageContentRestore(id))
+
+export const detailPageByTemplate = (template: string) =>
+    _shapeMethodGet(SrvPageByTemplate(template), 'tcDetailPageByTemplate')
 
 // Blog
 export const apiBlogContent = { ..._shapeObjectMethodCRUD(SrvBlogContentCRUD) }

@@ -12,6 +12,7 @@ import {
     MDWebConfigSettingUpdate,
 } from '@/config/modal.config.ts'
 import { objectListDetail } from '@/config/objectList.config.ts'
+import { setWebsiteUrlToLS } from '@/helper/websiteUrl.helper.ts'
 import useDataDetailHook from '@/hook/base/useDataDetail.hook.ts'
 import useNestedFormHook from '@/hook/base/useNestedForm.hook.ts'
 import useCRUDModalRequestHook from '@/hook/useCRUDModalRequest.hook.ts'
@@ -43,6 +44,7 @@ const initMapForm = (passData) => {
     return {
         name: passData.name,
         title: passData.title || '',
+        websiteUrl: passData.websiteUrl || '',
         // email: passData.email || '',
         // phone: passData.phone || '',
         emails: !isEmpty(passData.emails) ? passData.emails : [],
@@ -116,6 +118,10 @@ const TabWebConfig = () => {
                                     objectListDetail(
                                         'Title',
                                         __detail.title || '-',
+                                    ),
+                                    objectListDetail(
+                                        'Public URL',
+                                        __detail.websiteUrl || '-',
                                     ),
                                     objectListDetail(
                                         'Address',
@@ -284,6 +290,14 @@ const TabWebConfig = () => {
                                             name="title"
                                             required
                                             placeholder="e.g Uni"
+                                        />
+                                    </div>
+
+                                    <div className="col-md-6">
+                                        <FormInput
+                                            label="Public URL"
+                                            name="websiteUrl"
+                                            placeholder="e.g https://example.com"
                                         />
                                     </div>
 
@@ -750,6 +764,7 @@ const TabWebConfig = () => {
                             callBack: (newData) => {
                                 if (__isEdit) {
                                     __actionUpdate(newData)
+                                    setWebsiteUrlToLS(newData?.websiteUrl)
                                 }
                             },
                             emptySelect: () =>
