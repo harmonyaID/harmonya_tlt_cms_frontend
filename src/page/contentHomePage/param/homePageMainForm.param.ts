@@ -41,3 +41,12 @@ export const initSECTION5SlideParam = {
     content: '',
     label: '',
 }
+
+// SECTION 7 FORM
+export const MAX_SECTION7_ITEMS = 4
+
+export const initSECTION7ItemParam = {
+    title: '',
+    description: '',
+    icon: '',
+}
