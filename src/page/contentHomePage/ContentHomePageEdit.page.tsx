@@ -33,6 +33,8 @@ import {
     isSECTION3AccommodationTab,
     initSECTION4ItemParam,
     initSECTION5SlideParam,
+    initSECTION7ItemParam,
+    MAX_SECTION7_ITEMS,
 } from '@/page/contentHomePage/param/homePageMainForm.param.ts'
 import contentHomePagePath from '@/path/contentHomePage.path.ts'
 import contentMenuPath from '@/path/contentMenu.path.ts'
@@ -443,7 +445,6 @@ const ContentHomePageEditPage = () => {
                                                                 value={
                                                                     SECTION1.buttonText
                                                                 }
-                                                                required
                                                                 placeholder="e.g Search"
                                                             />
                                                         </div>
@@ -454,7 +455,6 @@ const ContentHomePageEditPage = () => {
                                                                 value={
                                                                     SECTION1.buttonLink
                                                                 }
-                                                                required
                                                                 placeholder="e.g #"
                                                             />
                                                         </div>
@@ -539,9 +539,7 @@ const ContentHomePageEditPage = () => {
                                                     />
                                                 </GeneralRowForm>
 
-                                                <GeneralRowForm
-                                                    label="Action"
-                                                    isRequired>
+                                                <GeneralRowForm label="Action">
                                                     <div className="row">
                                                         <div className="col-md-6">
                                                             <FormInput
@@ -550,7 +548,6 @@ const ContentHomePageEditPage = () => {
                                                                 value={
                                                                     SECTION2.buttonText
                                                                 }
-                                                                required
                                                                 placeholder="e.g Search"
                                                             />
                                                         </div>
@@ -561,7 +558,6 @@ const ContentHomePageEditPage = () => {
                                                                 value={
                                                                     SECTION2.buttonLink
                                                                 }
-                                                                required
                                                                 placeholder="e.g #"
                                                             />
                                                         </div>
@@ -833,7 +829,6 @@ const ContentHomePageEditPage = () => {
                                                                                                     value={
                                                                                                         item.buttonText
                                                                                                     }
-                                                                                                    required
                                                                                                     placeholder="e.g Search"
                                                                                                 />
                                                                                             </div>
@@ -844,7 +839,6 @@ const ContentHomePageEditPage = () => {
                                                                                                     value={
                                                                                                         item.buttonLink
                                                                                                     }
-                                                                                                    required
                                                                                                     placeholder="e.g #"
                                                                                                 />
                                                                                             </div>
@@ -1017,7 +1011,6 @@ const ContentHomePageEditPage = () => {
                                                                                     value={
                                                                                         item.buttonText
                                                                                     }
-                                                                                    required
                                                                                     placeholder="e.g Search"
                                                                                 />
                                                                             </div>
@@ -1028,7 +1021,6 @@ const ContentHomePageEditPage = () => {
                                                                                     value={
                                                                                         item.buttonLink
                                                                                     }
-                                                                                    required
                                                                                     placeholder="e.g #"
                                                                                 />
                                                                             </div>
@@ -1171,9 +1163,7 @@ const ContentHomePageEditPage = () => {
                                                                 />
                                                             </GeneralRowForm>
 
-                                                            <GeneralRowForm
-                                                                label="Action"
-                                                                isRequired>
+                                                            <GeneralRowForm label="Action">
                                                                 <div className="row">
                                                                     <div className="col-md-6">
                                                                         <FormInput
@@ -1182,7 +1172,6 @@ const ContentHomePageEditPage = () => {
                                                                             value={
                                                                                 vm.buttonText
                                                                             }
-                                                                            required
                                                                             placeholder="e.g Search"
                                                                         />
                                                                     </div>
@@ -1193,7 +1182,6 @@ const ContentHomePageEditPage = () => {
                                                                             value={
                                                                                 vm.buttonLink
                                                                             }
-                                                                            required
                                                                             placeholder="e.g #"
                                                                         />
                                                                     </div>
@@ -1281,9 +1269,7 @@ const ContentHomePageEditPage = () => {
                                                     />
                                                 </GeneralRowForm>
 
-                                                <GeneralRowForm
-                                                    label="Action"
-                                                    isRequired>
+                                                <GeneralRowForm label="Action">
                                                     <div className="row">
                                                         <div className="col-md-6">
                                                             <FormInput
@@ -1292,7 +1278,6 @@ const ContentHomePageEditPage = () => {
                                                                 value={
                                                                     SECTION6.buttonText
                                                                 }
-                                                                required
                                                                 placeholder="e.g Search"
                                                             />
                                                         </div>
@@ -1303,7 +1288,6 @@ const ContentHomePageEditPage = () => {
                                                                 value={
                                                                     SECTION6.buttonLink
                                                                 }
-                                                                required
                                                                 placeholder="e.g #"
                                                             />
                                                         </div>
@@ -1397,6 +1381,58 @@ const ContentHomePageEditPage = () => {
                                                                 <div
                                                                     className="card card-body"
                                                                     key={idx}>
+                                                                    <div className="row align-items-top pb-2">
+                                                                        <div className="col-md">
+                                                                            <h6 className="mb-0">
+                                                                                Item{' '}
+                                                                                {idx +
+                                                                                    1}
+                                                                            </h6>
+                                                                        </div>
+                                                                        <div className="col-auto pb-2 hstack gap-1">
+                                                                            {SECTION7
+                                                                                .items
+                                                                                .length >
+                                                                            1 ? (
+                                                                                <>
+                                                                                    <BtnMoveOrder
+                                                                                        index={
+                                                                                            idx
+                                                                                        }
+                                                                                        total={
+                                                                                            SECTION7
+                                                                                                .items
+                                                                                                .length
+                                                                                        }
+                                                                                        onMove={(
+                                                                                            from,
+                                                                                            to,
+                                                                                        ) =>
+                                                                                            __handleSectionInput(
+                                                                                                'SECTION7.items',
+                                                                                                moveArrayItem(
+                                                                                                    SECTION7.items,
+                                                                                                    from,
+                                                                                                    to,
+                                                                                                ),
+                                                                                            )
+                                                                                        }
+                                                                                    />
+
+                                                                                    <BtnCircleRemove
+                                                                                        actions={{
+                                                                                            remove: () =>
+                                                                                                __handleSectionRemoveNested(
+                                                                                                    'SECTION7.items',
+                                                                                                    idx,
+                                                                                                ),
+                                                                                        }}
+                                                                                    />
+                                                                                </>
+                                                                            ) : null}
+                                                                        </div>
+                                                                    </div>
+
                                                                     <WrapFormContext
                                                                         formRequest={
                                                                             SECTION7
@@ -1453,6 +1489,31 @@ const ContentHomePageEditPage = () => {
                                                             )
                                                         },
                                                     )}
+
+                                                    {/* Maximum 4 items */}
+                                                    {(SECTION7?.items || [])
+                                                        .length <
+                                                    MAX_SECTION7_ITEMS ? (
+                                                        <BtnPrimary
+                                                            className="w-100"
+                                                            type="button"
+                                                            onClick={() =>
+                                                                __handleSectionInput(
+                                                                    'SECTION7.items[' +
+                                                                        (
+                                                                            SECTION7?.items ||
+                                                                            []
+                                                                        )
+                                                                            .length +
+                                                                        ']',
+                                                                    {
+                                                                        ...initSECTION7ItemParam,
+                                                                    },
+                                                                )
+                                                            }>
+                                                            Add New
+                                                        </BtnPrimary>
+                                                    ) : null}
                                                 </div>
                                             </GeneralRowForm>
                                         </CardDropdown>
@@ -1477,9 +1538,7 @@ const ContentHomePageEditPage = () => {
                                                 />
                                             </GeneralRowForm>
 
-                                            <GeneralRowForm
-                                                label="Action"
-                                                isRequired>
+                                            <GeneralRowForm label="Action">
                                                 <WrapFormContext
                                                     formRequest={SECTION8}
                                                     actions={{
@@ -1498,7 +1557,6 @@ const ContentHomePageEditPage = () => {
                                                                 value={
                                                                     SECTION8.buttonText
                                                                 }
-                                                                required
                                                                 placeholder="e.g Search"
                                                             />
                                                         </div>
@@ -1509,7 +1567,6 @@ const ContentHomePageEditPage = () => {
                                                                 value={
                                                                     SECTION8.buttonLink
                                                                 }
-                                                                required
                                                                 placeholder="e.g #"
                                                             />
                                                         </div>
@@ -1539,9 +1596,7 @@ const ContentHomePageEditPage = () => {
                                                 />
                                             </GeneralRowForm>
 
-                                            <GeneralRowForm
-                                                label="Action"
-                                                isRequired>
+                                            <GeneralRowForm label="Action">
                                                 <WrapFormContext
                                                     formRequest={SECTION9}
                                                     actions={{
@@ -1560,7 +1615,6 @@ const ContentHomePageEditPage = () => {
                                                                 value={
                                                                     SECTION9.buttonText
                                                                 }
-                                                                required
                                                                 placeholder="e.g Search"
                                                             />
                                                         </div>
@@ -1571,7 +1625,6 @@ const ContentHomePageEditPage = () => {
                                                                 value={
                                                                     SECTION9.buttonLink
                                                                 }
-                                                                required
                                                                 placeholder="e.g #"
                                                             />
                                                         </div>
@@ -1627,9 +1680,7 @@ const ContentHomePageEditPage = () => {
                                                 />
                                             </GeneralRowForm>
 
-                                            <GeneralRowForm
-                                                label="Action"
-                                                isRequired>
+                                            <GeneralRowForm label="Action">
                                                 <WrapFormContext
                                                     formRequest={SECTION10}
                                                     actions={{
@@ -1648,7 +1699,6 @@ const ContentHomePageEditPage = () => {
                                                                 value={
                                                                     SECTION10.buttonText
                                                                 }
-                                                                required
                                                                 placeholder="e.g Search"
                                                             />
                                                         </div>
@@ -1659,7 +1709,6 @@ const ContentHomePageEditPage = () => {
                                                                 value={
                                                                     SECTION10.buttonLink
                                                                 }
-                                                                required
                                                                 placeholder="e.g #"
                                                             />
                                                         </div>
@@ -1915,9 +1964,7 @@ const ContentHomePageEditPage = () => {
                                                 />
                                             </GeneralRowForm>
 
-                                            <GeneralRowForm
-                                                label="Form"
-                                                isRequired>
+                                            <GeneralRowForm label="Form">
                                                 <WrapFormContext
                                                     formRequest={SECTION13}
                                                     actions={{
@@ -1940,7 +1987,6 @@ const ContentHomePageEditPage = () => {
                                                         value={
                                                             SECTION13.inputPlaceholder
                                                         }
-                                                        required
                                                         placeholder="e.g Email"
                                                     />
                                                     <FormInput
@@ -1949,7 +1995,6 @@ const ContentHomePageEditPage = () => {
                                                         value={
                                                             SECTION13.buttonText
                                                         }
-                                                        required
                                                         placeholder="e.g Subscribe"
                                                     />
                                                 </WrapFormContext>
