@@ -333,6 +333,56 @@ const FormUploadFile: FC<FormUploadFileProps> = (props) => {
     }, [dataValue])
 
     useEffect(() => {
+        // A File / Blob value (new upload that is not saved yet) has no own
+        // keys, so it would be treated as empty and its preview removed every
+        // time this effect runs again. Preview it from an object URL instead.
+        if (!isMulti && dataValue instanceof Blob) {
+            const isImageFile = String(dataValue.type || '').startsWith(
+                'image/',
+            )
+
+            if (isImageFile) {
+                const objectUrl = URL.createObjectURL(dataValue)
+
+                setPreviewFiles([
+                    {
+                        [dataPreviewBy]: objectUrl,
+                        name: (dataValue as File).name || '',
+                        size: dataValue.size || '',
+                        type: dataValue.type || '',
+                    },
+                ])
+
+                _handleDragDrop()
+
+                return () => URL.revokeObjectURL(objectUrl)
+            }
+
+            // other file types keep the base64 preview (icon by type)
+            let isActive = true
+            const reader = new FileReader()
+
+            reader.onload = (e) => {
+                if (!isActive) return
+
+                setPreviewFiles([
+                    {
+                        [dataPreviewBy]: e.target?.result,
+                        name: (dataValue as File).name || '',
+                        size: dataValue.size || '',
+                        type: dataValue.type || '',
+                    },
+                ])
+            }
+            reader.readAsDataURL(dataValue)
+
+            _handleDragDrop()
+
+            return () => {
+                isActive = false
+            }
+        }
+
         if (!isEmpty(dataValue)) {
             const dataFiles = isArray(dataValue)
                 ? dataValue.map((vm) => {
