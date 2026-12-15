@@ -1,5 +1,7 @@
 import { ReactNode, memo } from 'react'
 import { isEmpty } from 'lodash'
+import SelectOptionBlogPaged from '@/common/dataForm/SelectOptionBlogPaged.tsx'
+import SelectOptionPropertyPaged from '@/common/dataForm/SelectOptionPropertyPaged.tsx'
 import SelectBaseOptionFAQType from '@/common/dataForm/SelectBaseOptionFAQType.tsx'
 import SelectOptionPropertyType from '@/common/dataForm/SelectOptionPropertyType.tsx'
 import SectionFormSEOInfo from '@/common/dataForm/SectionFormSEOInfo.tsx'
@@ -11,6 +13,9 @@ import FormTinyMCE from '@/component/form/FormTinyMCE.tsx'
 import FormUploadFile from '@/component/form/FormUploadFile.tsx'
 import GeneralRowForm from '@/component/form/GeneralRowForm.tsx'
 import { BtnCircleRemove, BtnPrimary } from '@/component/general/Button.tsx'
+import BtnMoveOrder, {
+    moveArrayItem,
+} from '@/component/general/BtnMoveOrder.tsx'
 import FooterSubmit from '@/component/general/FooterSubmit.tsx'
 import NavBreadcrumb from '@/component/general/NavBreadcrumb.tsx'
 import PreviewEmbedMap from '@/component/general/PreviewEmbedMap.tsx'
@@ -32,6 +37,9 @@ import {
 import contentHomePagePath from '@/path/contentHomePage.path.ts'
 import contentMenuPath from '@/path/contentMenu.path.ts'
 import FormInputPhone from '@/component/form/FormInputPhone.tsx'
+
+// SECTION 10: maximum blogs that can be selected
+const MAX_SECTION10_BLOGS = 3
 
 const defaultPropsFile = {
     isUseHook: false,
@@ -672,7 +680,35 @@ const ContentHomePageEditPage = () => {
                                                                                                     1}
                                                                                             </h6>
                                                                                         </div>
-                                                                                        <div className="col-auto pb-2">
+                                                                                        <div className="col-auto pb-2 hstack gap-1">
+                                                                                            {/* Change the option order */}
+                                                                                            {itemsLength >
+                                                                                            1 ? (
+                                                                                                <BtnMoveOrder
+                                                                                                    index={
+                                                                                                        idx
+                                                                                                    }
+                                                                                                    total={
+                                                                                                        itemsLength
+                                                                                                    }
+                                                                                                    onMove={(
+                                                                                                        from,
+                                                                                                        to,
+                                                                                                    ) =>
+                                                                                                        __handleSectionInput(
+                                                                                                            'SECTION3.tabs[' +
+                                                                                                                index +
+                                                                                                                '].items',
+                                                                                                            moveArrayItem(
+                                                                                                                items,
+                                                                                                                from,
+                                                                                                                to,
+                                                                                                            ),
+                                                                                                        )
+                                                                                                    }
+                                                                                                />
+                                                                                            ) : null}
+
                                                                                             {isRemoveItem ? (
                                                                                                 <BtnCircleRemove
                                                                                                     actions={{
@@ -893,6 +929,47 @@ const ContentHomePageEditPage = () => {
                                                                 <div
                                                                     className="card card-body"
                                                                     key={idx}>
+                                                                    {/* Order only, items cannot be removed */}
+                                                                    <div className="row align-items-top pb-2">
+                                                                        <div className="col-md">
+                                                                            <h6 className="mb-0">
+                                                                                Item{' '}
+                                                                                {idx +
+                                                                                    1}
+                                                                            </h6>
+                                                                        </div>
+                                                                        <div className="col-auto pb-2">
+                                                                            {SECTION4
+                                                                                .items
+                                                                                .length >
+                                                                            1 ? (
+                                                                                <BtnMoveOrder
+                                                                                    index={
+                                                                                        idx
+                                                                                    }
+                                                                                    total={
+                                                                                        SECTION4
+                                                                                            .items
+                                                                                            .length
+                                                                                    }
+                                                                                    onMove={(
+                                                                                        from,
+                                                                                        to,
+                                                                                    ) =>
+                                                                                        __handleSectionInput(
+                                                                                            'SECTION4.items',
+                                                                                            moveArrayItem(
+                                                                                                SECTION4.items,
+                                                                                                from,
+                                                                                                to,
+                                                                                            ),
+                                                                                        )
+                                                                                    }
+                                                                                />
+                                                                            ) : null}
+                                                                        </div>
+                                                                    </div>
+
                                                                     <WrapFormContext
                                                                         formRequest={
                                                                             SECTION4
@@ -1233,6 +1310,60 @@ const ContentHomePageEditPage = () => {
                                                     </div>
                                                 </GeneralRowForm>
                                             </WrapFormContext>
+
+                                            <GeneralRowForm label="Properties">
+                                                <SelectOptionPropertyPaged
+                                                    id="select-property-section-6"
+                                                    dataList={
+                                                        SECTION6?.properties ||
+                                                        []
+                                                    }
+                                                    actions={{
+                                                        // store the property data itself
+                                                        choose: (property) => {
+                                                            const properties =
+                                                                SECTION6?.properties ||
+                                                                []
+
+                                                            if (
+                                                                !property?.id ||
+                                                                properties.some(
+                                                                    (vm) =>
+                                                                        vm.id ===
+                                                                        property.id,
+                                                                )
+                                                            ) {
+                                                                return
+                                                            }
+
+                                                            __handleSectionInput(
+                                                                'SECTION6.properties',
+                                                                [
+                                                                    ...properties,
+                                                                    property,
+                                                                ],
+                                                            )
+                                                        },
+                                                        reorder: (properties) =>
+                                                            __handleSectionInput(
+                                                                'SECTION6.properties',
+                                                                properties,
+                                                            ),
+                                                        remove: (property) =>
+                                                            __handleSectionInput(
+                                                                'SECTION6.properties',
+                                                                (
+                                                                    SECTION6?.properties ||
+                                                                    []
+                                                                ).filter(
+                                                                    (vm) =>
+                                                                        vm.id !==
+                                                                        property.id,
+                                                                ),
+                                                            ),
+                                                    }}
+                                                />
+                                            </GeneralRowForm>
                                         </CardDropdown>
 
                                         {/*SECTION 7*/}
@@ -1534,6 +1665,63 @@ const ContentHomePageEditPage = () => {
                                                         </div>
                                                     </div>
                                                 </WrapFormContext>
+                                            </GeneralRowForm>
+
+                                            <GeneralRowForm label="Blogs">
+                                                <SelectOptionBlogPaged
+                                                    id="select-blog-section-10"
+                                                    placeholder={`Type to search blog (max ${MAX_SECTION10_BLOGS})`}
+                                                    max={MAX_SECTION10_BLOGS}
+                                                    dataList={
+                                                        SECTION10?.blogs || []
+                                                    }
+                                                    actions={{
+                                                        // store the blog data itself
+                                                        choose: (blog) => {
+                                                            const blogs =
+                                                                SECTION10?.blogs ||
+                                                                []
+
+                                                            if (
+                                                                !blog?.id ||
+                                                                blogs.length >=
+                                                                    MAX_SECTION10_BLOGS ||
+                                                                blogs.some(
+                                                                    (vm) =>
+                                                                        vm.id ===
+                                                                        blog.id,
+                                                                )
+                                                            ) {
+                                                                return
+                                                            }
+
+                                                            __handleSectionInput(
+                                                                'SECTION10.blogs',
+                                                                [
+                                                                    ...blogs,
+                                                                    blog,
+                                                                ],
+                                                            )
+                                                        },
+                                                        reorder: (blogs) =>
+                                                            __handleSectionInput(
+                                                                'SECTION10.blogs',
+                                                                blogs,
+                                                            ),
+                                                        remove: (blog) =>
+                                                            __handleSectionInput(
+                                                                'SECTION10.blogs',
+                                                                (
+                                                                    SECTION10?.blogs ||
+                                                                    []
+                                                                ).filter(
+                                                                    (vm) =>
+                                                                        vm.id !==
+                                                                        blog.id,
+                                                                ),
+                                                            ),
+                                                    }}
+                                                />
                                             </GeneralRowForm>
                                         </CardDropdown>
 
