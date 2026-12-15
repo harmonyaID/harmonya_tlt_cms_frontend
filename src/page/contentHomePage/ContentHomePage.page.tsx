@@ -1,5 +1,7 @@
 import '@/asset/theme/content-public.scss'
 import { isEmpty } from 'lodash'
+import BlogCardPreview from '@/common/misc/BlogCardPreview.tsx'
+import PropertyCardPreview from '@/common/misc/PropertyCardPreview.tsx'
 import HorizontalLoopDataLogic from '@/common/list/HorizontalLoopData.logic.tsx'
 import VerticalLoopDataLogic from '@/common/list/VerticalLoopData.logic.tsx'
 import PreviewFileModalLogic from '@/common/misc/PreviewFileModal.logic.tsx'
@@ -468,6 +470,31 @@ const ContentHomePagePage = () => {
                                                 html={SECTION6.buttonLink}
                                             />,
                                         ),
+                                        objectListDetail(
+                                            'Properties',
+                                            !isEmpty(SECTION6.properties) ? (
+                                                <div className="row g-3">
+                                                    {SECTION6.properties.map(
+                                                        (property, index) => (
+                                                            <div
+                                                                className="col-12"
+                                                                key={
+                                                                    property?.id ||
+                                                                    index
+                                                                }>
+                                                                <PropertyCardPreview
+                                                                    property={
+                                                                        property
+                                                                    }
+                                                                />
+                                                            </div>
+                                                        ),
+                                                    )}
+                                                </div>
+                                            ) : (
+                                                '-'
+                                            ),
+                                        ),
                                     ]}
                                 />
                             </CardDropdown>
@@ -652,6 +679,29 @@ const ContentHomePagePage = () => {
                                             <RenderHtml
                                                 html={SECTION10.buttonLink}
                                             />,
+                                        ),
+                                        objectListDetail(
+                                            'Blogs',
+                                            !isEmpty(SECTION10.blogs) ? (
+                                                <div className="row g-3">
+                                                    {SECTION10.blogs.map(
+                                                        (blog, index) => (
+                                                            <div
+                                                                className="col-12"
+                                                                key={
+                                                                    blog?.id ||
+                                                                    index
+                                                                }>
+                                                                <BlogCardPreview
+                                                                    blog={blog}
+                                                                />
+                                                            </div>
+                                                        ),
+                                                    )}
+                                                </div>
+                                            ) : (
+                                                '-'
+                                            ),
                                         ),
                                     ]}
                                 />

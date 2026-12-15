@@ -170,7 +170,7 @@ const SelectOptionBlog = (props: SelectOptionGeneralProps & ListDataProps) => {
             {dataList?.length ? (
                 <>
                     <p className="fs-12 mb-2 fw-600">
-                        Total Properties : {dataList.length}
+                        Total Blogs : {dataList.length}
                     </p>
                     <div className="mb-4 max-h-240px bg-neutral-600 px-3 pb-3 rounded-2 overflow-auto">
                         {dataList.map((blog, index) => {
