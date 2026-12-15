@@ -17,9 +17,10 @@ const useComponentInputConfigHook = (
     const _handleChange: any = (event: ChangeEvent<HTMLInputElement>) => {
         const { name, value } = eventChange(event)
 
-        _.isFunction(ctx.__handleChange) &&
-        !_.isEmpty(ctx.__value) &&
-        _.isNull(onChange)
+        // The form context is used even while its data is still empty
+        // (e.g. a section / item with no value yet), otherwise the input
+        // cannot be typed in until another field fills that data first
+        _.isFunction(ctx.__handleChange) && _.isNull(onChange)
             ? ctx.__handleChange(name, value, event)
             : !_.isNull(onChange)
               ? onChange(name, value, event)
