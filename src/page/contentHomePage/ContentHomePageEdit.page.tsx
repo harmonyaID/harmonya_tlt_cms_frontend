@@ -1,21 +1,22 @@
 import { ReactNode, memo } from 'react'
 import { isEmpty } from 'lodash'
+import SectionFormSEOInfo from '@/common/dataForm/SectionFormSEOInfo.tsx'
+import SelectBaseOptionFAQType from '@/common/dataForm/SelectBaseOptionFAQType.tsx'
 import SelectOptionBlogPaged from '@/common/dataForm/SelectOptionBlogPaged.tsx'
 import SelectOptionPropertyPaged from '@/common/dataForm/SelectOptionPropertyPaged.tsx'
-import SelectBaseOptionFAQType from '@/common/dataForm/SelectBaseOptionFAQType.tsx'
 import SelectOptionPropertyType from '@/common/dataForm/SelectOptionPropertyType.tsx'
-import SectionFormSEOInfo from '@/common/dataForm/SectionFormSEOInfo.tsx'
 import CardDropdown from '@/component/card/CardDropdown.tsx'
 import FormInput from '@/component/form/FormInput.tsx'
+import FormInputPhone from '@/component/form/FormInputPhone.tsx'
 import FormRadioButtonMulti from '@/component/form/FormRadioButtonMulti.tsx'
 import FormTextArea from '@/component/form/FormTextArea.tsx'
 import FormTinyMCE from '@/component/form/FormTinyMCE.tsx'
 import FormUploadFile from '@/component/form/FormUploadFile.tsx'
 import GeneralRowForm from '@/component/form/GeneralRowForm.tsx'
-import { BtnCircleRemove, BtnPrimary } from '@/component/general/Button.tsx'
 import BtnMoveOrder, {
     moveArrayItem,
 } from '@/component/general/BtnMoveOrder.tsx'
+import { BtnCircleRemove, BtnPrimary } from '@/component/general/Button.tsx'
 import FooterSubmit from '@/component/general/FooterSubmit.tsx'
 import NavBreadcrumb from '@/component/general/NavBreadcrumb.tsx'
 import PreviewEmbedMap from '@/component/general/PreviewEmbedMap.tsx'
@@ -38,7 +39,6 @@ import {
 } from '@/page/contentHomePage/param/homePageMainForm.param.ts'
 import contentHomePagePath from '@/path/contentHomePage.path.ts'
 import contentMenuPath from '@/path/contentMenu.path.ts'
-import FormInputPhone from '@/component/form/FormInputPhone.tsx'
 
 // SECTION 10: maximum blogs that can be selected
 const MAX_SECTION10_BLOGS = 3
@@ -762,64 +762,64 @@ const ContentHomePageEditPage = () => {
                                                                                             placeholder="e.g Placeholder text, edit with the ideal"
                                                                                         />
 
-                                                                                        {isAccommodation ? (
-                                                                                            <WrapFormContext
-                                                                                                formRequest={
-                                                                                                    item
-                                                                                                }
-                                                                                                actions={{
-                                                                                                    change: (
-                                                                                                        name,
-                                                                                                        value,
-                                                                                                    ) =>
-                                                                                                        __handleSectionInput(
-                                                                                                            'SECTION3.tabs[' +
-                                                                                                                index +
-                                                                                                                '].items[' +
-                                                                                                                idx +
-                                                                                                                '].' +
-                                                                                                                name,
-                                                                                                            value,
-                                                                                                        ),
-                                                                                                    // Save the id & the name of property type
-                                                                                                    changePropertyType:
-                                                                                                        (
-                                                                                                            name,
-                                                                                                            value,
-                                                                                                            data,
-                                                                                                        ) => {
-                                                                                                            const base =
-                                                                                                                'SECTION3.tabs[' +
-                                                                                                                index +
-                                                                                                                '].items[' +
-                                                                                                                idx +
-                                                                                                                '].'
-                                                                                                            __handleSectionInput(
-                                                                                                                base +
-                                                                                                                    'propertyTypeId',
-                                                                                                                value ||
-                                                                                                                    '',
-                                                                                                            )
-                                                                                                            __handleSectionInput(
-                                                                                                                base +
-                                                                                                                    'propertyTypeName',
-                                                                                                                data?.name ||
-                                                                                                                    '',
-                                                                                                            )
-                                                                                                        },
-                                                                                                }}>
-                                                                                                <SelectOptionPropertyType
-                                                                                                    label="Property Type"
-                                                                                                    name="propertyTypeId"
-                                                                                                    nameOfChange="changePropertyType"
-                                                                                                    isUseHook
-                                                                                                    value={
-                                                                                                        item?.propertyTypeId ||
-                                                                                                        ''
-                                                                                                    }
-                                                                                                />
-                                                                                            </WrapFormContext>
-                                                                                        ) : null}
+                                                                                        {/*{isAccommodation ? (*/}
+                                                                                        {/*    <WrapFormContext*/}
+                                                                                        {/*        formRequest={*/}
+                                                                                        {/*            item*/}
+                                                                                        {/*        }*/}
+                                                                                        {/*        actions={{*/}
+                                                                                        {/*            change: (*/}
+                                                                                        {/*                name,*/}
+                                                                                        {/*                value,*/}
+                                                                                        {/*            ) =>*/}
+                                                                                        {/*                __handleSectionInput(*/}
+                                                                                        {/*                    'SECTION3.tabs[' +*/}
+                                                                                        {/*                        index +*/}
+                                                                                        {/*                        '].items[' +*/}
+                                                                                        {/*                        idx +*/}
+                                                                                        {/*                        '].' +*/}
+                                                                                        {/*                        name,*/}
+                                                                                        {/*                    value,*/}
+                                                                                        {/*                ),*/}
+                                                                                        {/*            // Save the id & the name of property type*/}
+                                                                                        {/*            changePropertyType:*/}
+                                                                                        {/*                (*/}
+                                                                                        {/*                    name,*/}
+                                                                                        {/*                    value,*/}
+                                                                                        {/*                    data,*/}
+                                                                                        {/*                ) => {*/}
+                                                                                        {/*                    const base =*/}
+                                                                                        {/*                        'SECTION3.tabs[' +*/}
+                                                                                        {/*                        index +*/}
+                                                                                        {/*                        '].items[' +*/}
+                                                                                        {/*                        idx +*/}
+                                                                                        {/*                        '].'*/}
+                                                                                        {/*                    __handleSectionInput(*/}
+                                                                                        {/*                        base +*/}
+                                                                                        {/*                            'propertyTypeId',*/}
+                                                                                        {/*                        value ||*/}
+                                                                                        {/*                            '',*/}
+                                                                                        {/*                    )*/}
+                                                                                        {/*                    __handleSectionInput(*/}
+                                                                                        {/*                        base +*/}
+                                                                                        {/*                            'propertyTypeName',*/}
+                                                                                        {/*                        data?.name ||*/}
+                                                                                        {/*                            '',*/}
+                                                                                        {/*                    )*/}
+                                                                                        {/*                },*/}
+                                                                                        {/*        }}>*/}
+                                                                                        {/*        <SelectOptionPropertyType*/}
+                                                                                        {/*            label="Property Type"*/}
+                                                                                        {/*            name="propertyTypeId"*/}
+                                                                                        {/*            nameOfChange="changePropertyType"*/}
+                                                                                        {/*            isUseHook*/}
+                                                                                        {/*            value={*/}
+                                                                                        {/*                item?.propertyTypeId ||*/}
+                                                                                        {/*                ''*/}
+                                                                                        {/*            }*/}
+                                                                                        {/*        />*/}
+                                                                                        {/*    </WrapFormContext>*/}
+                                                                                        {/*) : null}*/}
 
                                                                                         <div className="row">
                                                                                             <div className="col-md-6">
@@ -1129,28 +1129,26 @@ const ContentHomePageEditPage = () => {
                                                                         value,
                                                                     ),
                                                             }}>
-                                                            <GeneralRowForm
-                                                                label="Content"
-                                                                isRequired>
-                                                                <FormInputTextEditor
-                                                                    onSectionChange={
-                                                                        __handleSectionInput
-                                                                    }
-                                                                    sectionName={
-                                                                        sectionName
-                                                                    }
-                                                                    name="content"
-                                                                    value={
-                                                                        vm?.content ||
-                                                                        ''
-                                                                    }
-                                                                    required
-                                                                />
-                                                            </GeneralRowForm>
+                                                            {/*<GeneralRowForm*/}
+                                                            {/*    label="Content"*/}
+                                                            {/*    isRequired>*/}
+                                                            {/*    <FormInputTextEditor*/}
+                                                            {/*        onSectionChange={*/}
+                                                            {/*            __handleSectionInput*/}
+                                                            {/*        }*/}
+                                                            {/*        sectionName={*/}
+                                                            {/*            sectionName*/}
+                                                            {/*        }*/}
+                                                            {/*        name="content"*/}
+                                                            {/*        value={*/}
+                                                            {/*            vm?.content ||*/}
+                                                            {/*            ''*/}
+                                                            {/*        }*/}
+                                                            {/*        required*/}
+                                                            {/*    />*/}
+                                                            {/*</GeneralRowForm>*/}
 
-                                                            <GeneralRowForm
-                                                                label="Label"
-                                                                isRequired>
+                                                            <GeneralRowForm label="Label">
                                                                 <FormInput
                                                                     // label="label"
                                                                     name="label"
@@ -1158,57 +1156,56 @@ const ContentHomePageEditPage = () => {
                                                                         vm.label ||
                                                                         ''
                                                                     }
-                                                                    required
                                                                     placeholder="e.g Limited Offer"
                                                                 />
                                                             </GeneralRowForm>
 
-                                                            <GeneralRowForm label="Action">
-                                                                <div className="row">
-                                                                    <div className="col-md-6">
-                                                                        <FormInput
-                                                                            label="Button Text"
-                                                                            name="buttonText"
-                                                                            value={
-                                                                                vm.buttonText
-                                                                            }
-                                                                            placeholder="e.g Search"
-                                                                        />
-                                                                    </div>
-                                                                    <div className="col-md-6">
-                                                                        <FormInput
-                                                                            label="Button Link"
-                                                                            name="buttonLink"
-                                                                            value={
-                                                                                vm.buttonLink
-                                                                            }
-                                                                            placeholder="e.g #"
-                                                                        />
-                                                                    </div>
-                                                                </div>
-                                                            </GeneralRowForm>
+                                                            {/*<GeneralRowForm label="Action">*/}
+                                                            {/*    <div className="row">*/}
+                                                            {/*        <div className="col-md-6">*/}
+                                                            {/*            <FormInput*/}
+                                                            {/*                label="Button Text"*/}
+                                                            {/*                name="buttonText"*/}
+                                                            {/*                value={*/}
+                                                            {/*                    vm.buttonText*/}
+                                                            {/*                }*/}
+                                                            {/*                placeholder="e.g Search"*/}
+                                                            {/*            />*/}
+                                                            {/*        </div>*/}
+                                                            {/*        <div className="col-md-6">*/}
+                                                            {/*            <FormInput*/}
+                                                            {/*                label="Button Link"*/}
+                                                            {/*                name="buttonLink"*/}
+                                                            {/*                value={*/}
+                                                            {/*                    vm.buttonLink*/}
+                                                            {/*                }*/}
+                                                            {/*                placeholder="e.g #"*/}
+                                                            {/*            />*/}
+                                                            {/*        </div>*/}
+                                                            {/*    </div>*/}
+                                                            {/*</GeneralRowForm>*/}
                                                         </WrapFormContext>
 
-                                                        <GeneralRowForm
-                                                            label="Background"
-                                                            isRequired>
-                                                            <FormInputDataFileImage
-                                                                sectionName={
-                                                                    sectionName
-                                                                }
-                                                                name="background"
-                                                                value={
-                                                                    vm.background ||
-                                                                    ''
-                                                                }
-                                                            />
-                                                        </GeneralRowForm>
+                                                        {/*<GeneralRowForm*/}
+                                                        {/*    label="Background"*/}
+                                                        {/*    isRequired>*/}
+                                                        {/*    <FormInputDataFileImage*/}
+                                                        {/*        sectionName={*/}
+                                                        {/*            sectionName*/}
+                                                        {/*        }*/}
+                                                        {/*        name="background"*/}
+                                                        {/*        value={*/}
+                                                        {/*            vm.background ||*/}
+                                                        {/*            ''*/}
+                                                        {/*        }*/}
+                                                        {/*    />*/}
+                                                        {/*</GeneralRowForm>*/}
                                                     </div>
                                                 )
                                             })}
 
-                                            <div className="row justify-content-center">
-                                                <div className="col-md-4">
+                                            <div className="row justify-content-end">
+                                                <div className="col-md-9">
                                                     <BtnPrimary
                                                         className="mt-2 w-100"
                                                         type="button"
@@ -1223,7 +1220,7 @@ const ContentHomePageEditPage = () => {
                                                                 },
                                                             )
                                                         }>
-                                                        Add New Slide
+                                                        Add New
                                                     </BtnPrimary>
                                                 </div>
                                             </div>
