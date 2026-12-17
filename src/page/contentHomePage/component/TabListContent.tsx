@@ -131,6 +131,36 @@ const TabListContent = ({
                                                             }
                                                         />,
                                                     ),
+                                                    ...(isAccommodation
+                                                        ? [
+                                                              objectListDetail(
+                                                                  'Property Tags',
+                                                                  item.tags
+                                                                      ?.length ? (
+                                                                      <div className="hstack flex-wrap gap-2">
+                                                                          {item.tags.map(
+                                                                              (
+                                                                                  tag,
+                                                                                  tagIdx,
+                                                                              ) => (
+                                                                                  <span
+                                                                                      key={
+                                                                                          tagIdx
+                                                                                      }
+                                                                                      className="bg-tint-600 border border-tint-500 text-neutral-100 rounded-2 fw-500 fs-12 px-2 py-1">
+                                                                                      {
+                                                                                          tag.name
+                                                                                      }
+                                                                                  </span>
+                                                                              ),
+                                                                          )}
+                                                                      </div>
+                                                                  ) : (
+                                                                      '-'
+                                                                  ),
+                                                              ),
+                                                          ]
+                                                        : []),
                                                 ]}
                                             />
                                         </div>
