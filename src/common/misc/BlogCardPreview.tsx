@@ -55,7 +55,7 @@ const BlogCardBadges = ({
 
 /**
  * Card preview of one blog (data shaped like the blog list API): thumbnail,
- * title, excerpt, categories, tags, author, publish date and status.
+ * title, categories, tags, author, publish date and status.
  */
 const BlogCardPreview = ({
     blog = {},
@@ -106,12 +106,6 @@ const BlogCardPreview = ({
                 paddingRight: extraAction ? 96 : actions.remove ? 40 : 0,
             }}>
             <p className="fs-14 fw-500 mb-0 text-break">{blog?.title || '-'}</p>
-
-            {blog?.excerpt ? (
-                <p className="fs-12 text-neutral-200 mb-0 text-break">
-                    {blog.excerpt}
-                </p>
-            ) : null}
 
             <BlogCardBadges
                 title="Category"
