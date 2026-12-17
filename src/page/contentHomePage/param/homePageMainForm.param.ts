@@ -17,6 +17,7 @@ export const initSECTION3AccommodationItemParam = {
     ...initSECTION3TabsItemParam,
     propertyTypeId: '',
     propertyTypeName: '',
+    tags: [],
 }
 
 export const isSECTION3AccommodationTab = (tabName: any = '') =>
