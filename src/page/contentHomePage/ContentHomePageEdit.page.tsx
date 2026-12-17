@@ -4,6 +4,7 @@ import SectionFormSEOInfo from '@/common/dataForm/SectionFormSEOInfo.tsx'
 import SelectBaseOptionFAQType from '@/common/dataForm/SelectBaseOptionFAQType.tsx'
 import SelectOptionBlogPaged from '@/common/dataForm/SelectOptionBlogPaged.tsx'
 import SelectOptionPropertyPaged from '@/common/dataForm/SelectOptionPropertyPaged.tsx'
+import SelectOptionPropertyTag from '@/common/dataForm/SelectOptionPropertyTag.tsx'
 import SelectOptionPropertyType from '@/common/dataForm/SelectOptionPropertyType.tsx'
 import CardDropdown from '@/component/card/CardDropdown.tsx'
 import FormInput from '@/component/form/FormInput.tsx'
@@ -843,6 +844,92 @@ const ContentHomePageEditPage = () => {
                                                                                                 />
                                                                                             </div>
                                                                                         </div>
+                                                                                        {/* Property tags, only for the ACCOMMODATION tab */}
+                                                                                        {isAccommodation ? (
+                                                                                            <SelectOptionPropertyTag
+                                                                                                id={
+                                                                                                    'select-property-tag-section-3-' +
+                                                                                                    index +
+                                                                                                    '-' +
+                                                                                                    idx
+                                                                                                }
+                                                                                                label="Property Tags"
+                                                                                                name="tags"
+                                                                                                nameOfChange="changeTags"
+                                                                                                isOnlyChoose
+                                                                                                isMulti
+                                                                                                isMarginBottom={
+                                                                                                    false
+                                                                                                }
+                                                                                                ids={(
+                                                                                                    item?.tags ||
+                                                                                                    []
+                                                                                                ).map(
+                                                                                                    (
+                                                                                                        tag,
+                                                                                                    ) =>
+                                                                                                        tag.id,
+                                                                                                )}
+                                                                                                actions={{
+                                                                                                    changeTags:
+                                                                                                        (
+                                                                                                            newTag,
+                                                                                                        ) => {
+                                                                                                            const tag =
+                                                                                                                Array.isArray(
+                                                                                                                    newTag,
+                                                                                                                )
+                                                                                                                    ? newTag[0]
+                                                                                                                    : newTag
+                                                                                                            if (
+                                                                                                                !tag?.id
+                                                                                                            )
+                                                                                                                return
+                                                                                                            __handleSectionInput(
+                                                                                                                'SECTION3.tabs[' +
+                                                                                                                    index +
+                                                                                                                    '].items[' +
+                                                                                                                    idx +
+                                                                                                                    '].tags',
+                                                                                                                [
+                                                                                                                    ...(item?.tags ||
+                                                                                                                        []),
+                                                                                                                    {
+                                                                                                                        id: tag.id,
+                                                                                                                        name: tag.name,
+                                                                                                                    },
+                                                                                                                ],
+                                                                                                            )
+                                                                                                        },
+                                                                                                }}
+                                                                                                dataList={
+                                                                                                    item?.tags ||
+                                                                                                    []
+                                                                                                }
+                                                                                                dataActions={{
+                                                                                                    remove: (
+                                                                                                        tag,
+                                                                                                    ) =>
+                                                                                                        __handleSectionInput(
+                                                                                                            'SECTION3.tabs[' +
+                                                                                                                index +
+                                                                                                                '].items[' +
+                                                                                                                idx +
+                                                                                                                '].tags',
+                                                                                                            (
+                                                                                                                item?.tags ||
+                                                                                                                []
+                                                                                                            ).filter(
+                                                                                                                (
+                                                                                                                    vm,
+                                                                                                                ) =>
+                                                                                                                    vm.id !==
+                                                                                                                    tag.id,
+                                                                                                            ),
+                                                                                                        ),
+                                                                                                }}
+                                                                                            />
+                                                                                        ) : null}
                                                                                     </WrapFormContext>
 
                                                                                     <FormInputDataFileImage
