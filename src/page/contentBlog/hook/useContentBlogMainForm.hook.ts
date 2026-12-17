@@ -316,11 +316,28 @@ const useContentBlogMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
         ? dataDetail.__isLoadingDetailFormRequest
         : false
 
+    const _withClearedLists = (data) => {
+        const payload = { ...data }
+
+        ;['propertyIds', 'tagIds', 'categoryIds', 'affiliateIds'].forEach(
+            (key) => {
+                if (isArray(payload[key]) && payload[key].length === 0) {
+                    payload[key] = ''
+                }
+            },
+        )
+
+        return payload
+    }
+
     const _handleSubmit = () => {
         return __handleSubmit({
             apiCall: () =>
                 isEdit
-                    ? apiBlogContent.updateWithData(id, formRequest)
+                    ? apiBlogContent.updateWithData(
+                          id,
+                          _withClearedLists(formRequest),
+                      )
                     : apiBlogContent.addWithData(formRequest),
             setIsLoading,
             isDirectToDetail: true,
