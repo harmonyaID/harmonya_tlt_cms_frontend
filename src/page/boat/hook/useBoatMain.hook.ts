@@ -7,7 +7,7 @@ import { defaultDateRangeSearch } from '@/config/advanceSearch.config.ts'
 
 const boatFilterParam = () => ({
     ...defaultDateRangeSearch,
-    typeIds: [],
+    boatComponentTypeIds: [],
     limit: 50,
 })
 
