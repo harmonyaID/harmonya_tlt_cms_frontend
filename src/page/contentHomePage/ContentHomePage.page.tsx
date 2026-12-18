@@ -1,10 +1,10 @@
 import '@/asset/theme/content-public.scss'
 import { isEmpty } from 'lodash'
-import BlogCardPreview from '@/common/misc/BlogCardPreview.tsx'
-import PropertyCardPreview from '@/common/misc/PropertyCardPreview.tsx'
 import HorizontalLoopDataLogic from '@/common/list/HorizontalLoopData.logic.tsx'
 import VerticalLoopDataLogic from '@/common/list/VerticalLoopData.logic.tsx'
+import BlogCardPreview from '@/common/misc/BlogCardPreview.tsx'
 import PreviewFileModalLogic from '@/common/misc/PreviewFileModal.logic.tsx'
+import PropertyCardPreview from '@/common/misc/PropertyCardPreview.tsx'
 import SectionPreviewSEOInformation from '@/common/misc/SectionPreviewSEOInformation.tsx'
 import Card from '@/component/card/Card.tsx'
 import CardDropdown from '@/component/card/CardDropdown.tsx'
@@ -392,7 +392,7 @@ const ContentHomePagePage = () => {
                             <CardDropdown title="SECTION 5" id="section-05">
                                 {SECTION5.map((vm, index) => {
                                     return (
-                                        <div key={index}>
+                                        <div key={index} className="pb-4">
                                             <p className="fs-18 fw-medium">
                                                 SLIDE {index + 1}
                                             </p>
@@ -408,31 +408,31 @@ const ContentHomePagePage = () => {
                                                             html={vm.label}
                                                         />,
                                                     ),
-                                                    objectListDetail(
-                                                        'Content',
-                                                        <RenderHtml
-                                                            html={vm.content}
-                                                        />,
-                                                    ),
-                                                    objectListDetail(
-                                                        'Background Image',
-                                                        <ContentMedia
-                                                            src={vm.background}
-                                                            type="image"
-                                                        />,
-                                                    ),
-                                                    objectListDetail(
-                                                        'Button Text',
-                                                        <RenderHtml
-                                                            html={vm.buttonText}
-                                                        />,
-                                                    ),
-                                                    objectListDetail(
-                                                        'Button Link',
-                                                        <RenderHtml
-                                                            html={vm.buttonLink}
-                                                        />,
-                                                    ),
+                                                    // objectListDetail(
+                                                    //     'Content',
+                                                    //     <RenderHtml
+                                                    //         html={vm.content}
+                                                    //     />,
+                                                    // ),
+                                                    // objectListDetail(
+                                                    //     'Background Image',
+                                                    //     <ContentMedia
+                                                    //         src={vm.background}
+                                                    //         type="image"
+                                                    //     />,
+                                                    // ),
+                                                    // objectListDetail(
+                                                    //     'Button Text',
+                                                    //     <RenderHtml
+                                                    //         html={vm.buttonText}
+                                                    //     />,
+                                                    // ),
+                                                    // objectListDetail(
+                                                    //     'Button Link',
+                                                    //     <RenderHtml
+                                                    //         html={vm.buttonLink}
+                                                    //     />,
+                                                    // ),
                                                 ]}
                                             />
                                         </div>
