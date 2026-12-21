@@ -31,6 +31,7 @@ const initMapForm = (passData) => {
         showInquiry: passData?.showInquiry ? 1 : 0,
         thumbnail: '',
         mapImage: '',
+        deleteMapImage: 0,
         photos: !isEmpty(passData.photos) ? passData.photos : [],
         deletePhotoIds: [],
         catalogs: !isEmpty(passData.catalogs) ? passData.catalogs : [],
@@ -55,6 +56,7 @@ const initForm = {
     showInquiry: defaultIsActive,
     thumbnail: '',
     mapImage: '',
+    deleteMapImage: 0,
     photos: [],
     catalogs: [],
     deletePhotoIds: [],
@@ -127,7 +129,11 @@ const useContentExMainFormHook = ({ isEdit = false }: { isEdit?: boolean }) => {
 
     const _handleMapImageRemove = () => {
         setPreviewMapImage('')
-        nestedForm.__handleChange('mapImage', '')
+        setFormRequest((prev) => ({
+            ...prev,
+            mapImage: '',
+            deleteMapImage: 1,
+        }))
     }
 
     const _handleSEOThumbnailRemove = () => {
