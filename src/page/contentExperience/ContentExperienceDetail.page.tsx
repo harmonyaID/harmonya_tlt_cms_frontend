@@ -142,7 +142,7 @@ const ContentExperienceDetailPage = () => {
                             ),
                             objectTab('General', 'tabGeneral'),
                             objectTab('Photos', 'tabPhotos'),
-                            objectTab('Catalogs', 'tabCatalogs'),
+                            objectTab('Menu File', 'tabCatalogs'),
                             // objectTab('Inquiry Form', 'tabInquiryForm'),
                             objectTab('SEO Information', 'tabSEOInformation'),
                         ]}
@@ -353,7 +353,7 @@ const ContentExperienceDetailPage = () => {
                                 </>,
                             ),
                             objectTabContent(
-                                'Catalogs',
+                                'Menu File',
                                 <>
                                     {!isEmpty(__detail.catalogs) ? (
                                         <>
