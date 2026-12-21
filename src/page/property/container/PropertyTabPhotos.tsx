@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { isEmpty } from 'lodash'
+import ConfirmRemoveListLogic from '@/common/misc/ConfirmRemoveList.logic.tsx'
 import ModalWithActionFormCRUDLogic from '@/common/misc/ModalWithActionFormCRUD.logic.tsx'
 import PreviewFileModalLogic from '@/common/misc/PreviewFileModal.logic.tsx'
 import PreviewFileModalMultiLogic from '@/common/misc/PreviewFileModalMulti.logic.tsx'
@@ -8,11 +9,18 @@ import FormUploadFile from '@/component/form/FormUploadFile.tsx'
 import { BtnPrimary } from '@/component/general/Button.tsx'
 import { NotAvailable } from '@/component/general/TextDefault.tsx'
 import CreatePortalLayout from '@/component/layout/CreatePortal.layout.tsx'
-import { MDPropertyPhotoForm } from '@/config/modal.config.ts'
+import {
+    MDPropertyPhotoForm,
+    MDPropertyPhotoRemove,
+} from '@/config/modal.config.ts'
+import actionModal from '@/helper/base/actionModal.helper.ts'
 import { objectToFormData } from '@/helper/convertFormData.helper.ts'
 import useNestedFormHook from '@/hook/base/useNestedForm.hook.ts'
 import useCRUDModalRequestHook from '@/hook/useCRUDModalRequest.hook.ts'
-import { uploadPhotosProperty } from '@/service/api/property.api.ts'
+import {
+    removePhotosProperty,
+    uploadPhotosProperty,
+} from '@/service/api/property.api.ts'
 import { APIResponse } from '@/type/resultAPI.ts'
 
 const initForm = {
@@ -26,11 +34,13 @@ const PropertyTabPhotos = ({
     photos = [],
     onSuccess,
     apiUpload = uploadPhotosProperty,
+    apiRemove = removePhotosProperty,
 }: {
     propertyId?: string | number
     photos?: any[]
     onSuccess?: () => Promise<any> | void
     apiUpload?: (id: any, form: any) => Promise<any>
+    apiRemove?: (id: any, photoId: any) => Promise<any>
 }) => {
     const {
         __formRequest,
@@ -46,6 +56,14 @@ const PropertyTabPhotos = ({
     const { _handleChange } = useNestedFormHook(__formRequest, __setFormRequest)
 
     const [previewPhoto, setPreviewPhoto] = useState<any>()
+
+    // Photo waiting for the remove confirmation
+    const [photoRemove, setPhotoRemove] = useState<any>(null)
+
+    const _handleConfirmRemove = (photo: any) => {
+        setPhotoRemove(photo)
+        actionModal(MDPropertyPhotoRemove)
+    }
 
     const _handleAdd = () => {
         setPreviewPhoto(undefined)
@@ -82,12 +100,23 @@ const PropertyTabPhotos = ({
                     keyDescription="caption"
                     classNameWrapImg="max-h-120-px"
                     classNameColumnPreview="col-md-3"
+                    actions={{ remove: _handleConfirmRemove }}
                 />
             ) : (
                 <NotAvailable />
             )}
 
             <CreatePortalLayout>
+                <ConfirmRemoveListLogic
+                    id={MDPropertyPhotoRemove}
+                    message="The photo will be removed from this property forever and you will not be able to retrieve it later."
+                    configHandle={{
+                        urlAPI: () => apiRemove(propertyId, photoRemove?.id),
+                        callBack: () => onSuccess?.(),
+                        emptySelect: () => setPhotoRemove(null),
+                    }}
+                />
+
                 <ModalWithActionFormCRUDLogic
                     id={MDPropertyPhotoForm}
                     detail={{}}
