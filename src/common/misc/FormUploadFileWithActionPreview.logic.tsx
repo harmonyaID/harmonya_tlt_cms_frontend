@@ -27,6 +27,7 @@ import {
     sortFileFromImageToPDF,
 } from '@/config/objectList.config'
 import { useHookContextForm, WrapFormContext } from '@/context/Form.context'
+import PdfFrame from './PdfFrame'
 import { FormUploadFileWithActionPreviewLogicProps } from './type/misc.type'
 
 const FormUploadFileWithActionPreviewLogic = (
@@ -66,6 +67,14 @@ const FormUploadFileWithActionPreviewLogic = (
 
     const [visible, setVisible] = useState(false)
     const [current, setCurrent] = useState(0)
+
+    const sortedFiles = sortFileFromImageToPDF({ data: [...(dataFiles || [])] })
+    const previewItems = sortedFiles.map((vm) => ({
+        src:
+            typeof vm?.[dataBy] === 'string' && vm[dataBy]
+                ? vm[dataBy]
+                : ImgGeneralDefault,
+    }))
 
     const _handlePreviewDetailImage = (
         isOpen: boolean = true,
@@ -110,16 +119,6 @@ const FormUploadFileWithActionPreviewLogic = (
                         : null
     }
 
-    const IframeLayout = ({ detail }) => (
-        <object data={detail[dataBy]} style={{ height: '80vh', width: '50vw' }}>
-            <iframe
-                id="iframe-preview-efaktur"
-                src={detail[dataBy]}
-                style={{ height: '80vh', width: '50vw' }}
-            />
-        </object>
-    )
-
     return (
         <>
             {!isUseDefaultLabel ? (
@@ -155,6 +154,7 @@ const FormUploadFileWithActionPreviewLogic = (
 
             {!isEmpty(dataFiles) ? (
                 <Image.PreviewGroup
+                    items={previewItems}
                     preview={{
                         icons: {
                             close: <X size={18} />,
@@ -163,13 +163,12 @@ const FormUploadFileWithActionPreviewLogic = (
                         },
                         visible,
                         current,
-                        onVisibleChange: (value) =>
-                            _handlePreviewDetailImage(value),
+                        onVisibleChange: (value) => setVisible(value),
                         onChange: (index) => _handleOnChange(index),
                         toolbarRender: !IS_FILE_WORD_OR_EXCEL_OR_PDF(
-                            !dataFiles[current]?.[dataBy]?.startsWith('data:')
-                                ? dataFiles[current]?.[dataTypeBy]
-                                : dataFiles[current]?.type,
+                            !sortedFiles[current]?.[dataBy]?.startsWith('data:')
+                                ? sortedFiles[current]?.[dataTypeBy]
+                                : sortedFiles[current]?.type,
                         )
                             ? (_, { actions: { onZoomIn, onZoomOut } }) => {
                                   return (
@@ -190,24 +189,26 @@ const FormUploadFileWithActionPreviewLogic = (
                               }
                             : () => null,
                         imageRender: IS_TYPE_FILE_PDF(
-                            !dataFiles[current]?.[dataBy]?.startsWith('data:')
-                                ? dataFiles[current]?.[dataTypeBy] ||
-                                      dataFiles[current]?.[dataBy]
-                                : dataFiles[current]?.type,
+                            !sortedFiles[current]?.[dataBy]?.startsWith('data:')
+                                ? sortedFiles[current]?.[dataTypeBy] ||
+                                      sortedFiles[current]?.[dataBy]
+                                : sortedFiles[current]?.type,
                         )
                             ? () => {
                                   return (
-                                      <IframeLayout
-                                          detail={dataFiles[current] || {}}
+                                      <PdfFrame
+                                          key={current}
+                                          src={sortedFiles[current]?.[dataBy]}
+                                          title={sortedFiles[current]?.name}
                                       />
                                   )
                               }
                             : IS_FILE_WORD_OR_EXCEL(
-                                    !dataFiles[current]?.[dataBy]?.startsWith(
+                                    !sortedFiles[current]?.[dataBy]?.startsWith(
                                         'data:',
                                     )
-                                        ? dataFiles[current]?.[dataTypeBy]
-                                        : dataFiles[current]?.type,
+                                        ? sortedFiles[current]?.[dataTypeBy]
+                                        : sortedFiles[current]?.type,
                                 )
                               ? () => {
                                     return (
@@ -216,14 +217,15 @@ const FormUploadFileWithActionPreviewLogic = (
                                                 className="rc-image-preview-img"
                                                 src={
                                                     IS_TYPE_FILE_WORD(
-                                                        !dataFiles[current]?.[
+                                                        !sortedFiles[current]?.[
                                                             dataBy
                                                         ]?.startsWith('data:')
                                                             ? dataFiles[
                                                                   current
                                                               ]?.[dataTypeBy]
-                                                            : dataFiles[current]
-                                                                  ?.type,
+                                                            : sortedFiles[
+                                                                  current
+                                                              ]?.type,
                                                     )
                                                         ? IconWORD
                                                         : IconEXCEL
@@ -236,7 +238,9 @@ const FormUploadFileWithActionPreviewLogic = (
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 href={
-                                                    dataFiles[current]?.[dataBy]
+                                                    sortedFiles[current]?.[
+                                                        dataBy
+                                                    ]
                                                 }>
                                                 Download File
                                             </a>
@@ -273,6 +277,7 @@ const FormUploadFileWithActionPreviewLogic = (
                                                     src={_handleRenderIcon(vm)}
                                                     alt={vm?.name || ''}
                                                     fallback={ImgGeneralDefault}
+                                                    preview={false}
                                                     className="data-img data-img-contain"
                                                 />
 
@@ -282,7 +287,9 @@ const FormUploadFileWithActionPreviewLogic = (
                                                         remove: (e) => {
                                                             e.stopPropagation()
                                                             __actions.handleRemoveDataFile(
-                                                                index,
+                                                                dataFiles.indexOf(
+                                                                    vm,
+                                                                ),
                                                                 vm?.id || '',
                                                             )
                                                         },

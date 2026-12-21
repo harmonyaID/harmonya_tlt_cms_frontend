@@ -21,6 +21,7 @@ import {
     IS_TYPE_FILE_PDF,
     objectListDetail,
 } from '@/config/objectList.config'
+import PdfFrame from './PdfFrame'
 import {
     IframeLayoutProps,
     PreviewFileModalMultiLogicProps,
@@ -78,8 +79,7 @@ const PreviewFileModalMultiLogic = ({
                         },
                         visible,
                         current,
-                        onVisibleChange: (value) =>
-                            _handlePreviewDetailImage(value),
+                        onVisibleChange: (value) => setVisible(value),
                         onChange: (index) => _handleOnChange(index),
                         toolbarRender: !checkFileTypeFromUrl(
                             dataFiles[current][dataBy],
@@ -109,8 +109,10 @@ const PreviewFileModalMultiLogic = ({
                         )
                             ? () => {
                                   return (
-                                      <IframeLayout
-                                          detail={dataFiles[current] || {}}
+                                      <PdfFrame
+                                          key={current}
+                                          src={dataFiles[current]?.[dataBy]}
+                                          title={dataFiles[current]?.name}
                                       />
                                   )
                               }
