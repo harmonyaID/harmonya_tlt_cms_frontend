@@ -378,8 +378,22 @@ const useUploadFileFormRequestHook = ({
 
     useEffect(() => {
         // console.log('isLoadData: ', isLoadData)
+        const list = isArray(formRequest[keyFormRequest])
+            ? formRequest[keyFormRequest]
+            : []
+
+        // Files picked by the user (not saved yet). Their preview is added by
+        // _handleSetDataFiles, so they must not be loaded as initial data too:
+        // that showed the first upload twice and put a File object where the
+        // preview expects a url.
+        const isOnlyNewUpload =
+            list.length > 0 &&
+            list.every((vm) => vm instanceof Blob || vm?.file instanceof Blob)
+
+        if (isOnlyNewUpload) return
+
         if (isLoadData) {
-            _handleInitialData(formRequest[keyFormRequest])
+            _handleInitialData(list)
         } else {
             _handleSetDataFiles([], false)
         }
