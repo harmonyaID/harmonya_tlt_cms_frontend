@@ -186,6 +186,10 @@ export interface PreviewFileModalMultiLogicProps {
     isDescription?: boolean
     labelDescription?: string
     keyDescription?: string
+    // Shows a remove icon button on each file when given
+    actions?: {
+        remove?: (dataFile: any, index: number) => void
+    }
 }
 
 export interface IframeLayoutProps {

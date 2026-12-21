@@ -11,6 +11,7 @@ import Image from 'rc-image'
 import ImgGeneralDefaultBig from '@/asset/image/default/general-default-big.svg'
 import ImgGeneralDefault from '@/asset/image/default/general-default.svg'
 import IconPDF from '@/asset/image/icon/flat-pdf-icon.svg'
+import { BtnCircleRemove } from '@/component/general/Button'
 import HoverZoom from '@/component/general/HoverZoom'
 import { NotAvailable } from '@/component/general/TextDefault'
 import TextMoreLess from '@/component/general/TextMoreLess'
@@ -36,6 +37,7 @@ const PreviewFileModalMultiLogic = ({
     isDescription = true,
     labelDescription = 'Description',
     keyDescription = 'description',
+    actions = {},
 }: PreviewFileModalMultiLogicProps) => {
     const [visible, setVisible] = useState<boolean>(false)
     const [current, setCurrent] = useState<number>(0)
@@ -172,6 +174,22 @@ const PreviewFileModalMultiLogic = ({
                                                       }
                                                       className="data-img data-img-min-h-200P"
                                                   />
+
+                                                  {actions.remove ? (
+                                                      <BtnCircleRemove
+                                                          className="btn-icon-remove-top-right z-2"
+                                                          actions={{
+                                                              remove: (e) => {
+                                                                  // do not open the preview
+                                                                  e?.stopPropagation?.()
+                                                                  actions.remove(
+                                                                      vm,
+                                                                      index,
+                                                                  )
+                                                              },
+                                                          }}
+                                                      />
+                                                  ) : null}
                                               </div>
 
                                               {isDescription ? (
