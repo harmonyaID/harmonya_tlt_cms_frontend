@@ -80,7 +80,9 @@ const FormUploadFileWithActionPreviewLogic = (
     }
 
     const _handleRenderIcon = (dataPreview: object | any = {}) => {
-        const fileUrl = dataPreview[dataBy] || ''
+        // Only a url / base64 string can be previewed
+        const fileUrl =
+            typeof dataPreview[dataBy] === 'string' ? dataPreview[dataBy] : ''
 
         const isBase64 = fileUrl.startsWith('data:')
         const isImage = isBase64
