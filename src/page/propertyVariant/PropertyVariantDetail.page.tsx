@@ -29,7 +29,10 @@ import PropertyBoxInfo from '@/page/propertyVariant/component/PropertyBoxInfo.ts
 import PropertySpaceInfo from '@/page/propertyVariant/component/PropertySpaceInfo.tsx'
 import PropertyTitleInfo from '@/page/propertyVariant/component/PropertyTitleInfo.tsx'
 import PropertyTabPhotos from '@/page/property/container/PropertyTabPhotos.tsx'
-import { uploadPhotosProperty as uploadPhotosPropertyVariant } from '@/service/api/propertyVariant.api.ts'
+import {
+    removePhotosProperty as removePhotosPropertyVariant,
+    uploadPhotosProperty as uploadPhotosPropertyVariant,
+} from '@/service/api/propertyVariant.api.ts'
 import PropertyTabReview from '@/page/propertyVariant/container/PropertyTabReview.tsx'
 import usePropertyDetail from '@/page/propertyVariant/hook/usePropertyDetail.hook.ts'
 import contentExperiencePath from '@/path/contentExperience.path.ts'
@@ -241,8 +244,16 @@ const PropertyVariantDetailPage = () => {
                                                                 'Status Active',
                                                                 <TextTrueOrFalse
                                                                     value={
-                                                                        Number(__detail?.status?.id) === 1 ||
-                                                                        __detail?.status?.name === 'Active'
+                                                                        Number(
+                                                                            __detail
+                                                                                ?.status
+                                                                                ?.id,
+                                                                        ) ===
+                                                                            1 ||
+                                                                        __detail
+                                                                            ?.status
+                                                                            ?.name ===
+                                                                            'Active'
                                                                     }
                                                                 />,
                                                             ),
@@ -480,7 +491,10 @@ const PropertyVariantDetailPage = () => {
                                                                                 ),
                                                                                 objectTabContent(
                                                                                     'Area',
-                                                                                    vm?.area?.name || '-',
+                                                                                    vm
+                                                                                        ?.area
+                                                                                        ?.name ||
+                                                                                        '-',
                                                                                 ),
                                                                                 objectTabContent(
                                                                                     'Longitude & Latitude',
@@ -874,6 +888,7 @@ const PropertyVariantDetailPage = () => {
                                     photos={__detail.photos}
                                     onSuccess={__reloadPhotos}
                                     apiUpload={uploadPhotosPropertyVariant}
+                                    apiRemove={removePhotosPropertyVariant}
                                 />,
                             ),
                             objectTabContent(

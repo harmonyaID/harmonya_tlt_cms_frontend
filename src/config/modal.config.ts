@@ -123,6 +123,7 @@ export const MDPropertySettingFeatureRemove =
     'modalPropertySettingFeatureRemove'
 
 export const MDPropertyPhotoForm = 'modalPropertyPhotoForm'
+export const MDPropertyPhotoRemove = 'modalPropertyPhotoRemove'
 
 // Property Form Request
 export const MDPropertyFormRequestRemove = 'modalPropertyInquiryRemove'
