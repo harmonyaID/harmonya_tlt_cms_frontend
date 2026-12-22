@@ -9,6 +9,10 @@ export const SrvPropertyCRUD: SrvWithFeature =
     objectPathEndPointAPI(baseAPIProperty)
 export const SrvPropertyPhotosCreate = (propertyId) =>
     baseAPIProperty + '/' + propertyId + '/photos'
+export const SrvPropertyPhotosBulk = (propertyId) =>
+    SrvPropertyPhotosCreate(propertyId) + '/bulk'
+export const SrvPropertyPhotosOrder = (propertyId) =>
+    SrvPropertyPhotosCreate(propertyId) + '/order'
 export const SrvPropertyPhotosRemove = (propertyId, photoId) =>
     SrvPropertyPhotosCreate(propertyId) + '/' + photoId
 export const SrvPropertyTrash = baseAPIProperty + '/trash'
@@ -28,6 +32,12 @@ export const SrvPropertyVariantCRUD: SrvWithFeature = objectPathEndPointAPI(
 export const SrvPropertyVariantPhotosCreate = (propertyId) =>
     baseAPIPropertyVariant + '/' + propertyId + '/photos'
 
+export const SrvPropertyVariantPhotosBulk = (propertyId) =>
+    SrvPropertyVariantPhotosCreate(propertyId) + '/bulk'
+
+export const SrvPropertyVariantPhotosOrder = (propertyId) =>
+    SrvPropertyVariantPhotosCreate(propertyId) + '/order'
+
 export const SrvPropertyVariantPhotosRemove = (propertyId, photoId) =>
     SrvPropertyVariantPhotosCreate(propertyId) + '/' + photoId
 
@@ -37,8 +47,9 @@ export const SrvPropertyVariantSyncGuestyAll =
 export const SrvPropertyVariantSyncGuestyStatus =
     baseAPIPropertyVariant + '/sync-guesty/status'
 
-export const SrvPropertyVariantSyncGuesty = (variantId: string | number = ''): string =>
-    baseAPIPropertyVariant + '/' + variantId + '/sync-guesty'
+export const SrvPropertyVariantSyncGuesty = (
+    variantId: string | number = '',
+): string => baseAPIPropertyVariant + '/' + variantId + '/sync-guesty'
 
 export const SrvPropertyVariantTrash = baseAPIPropertyVariant + '/trash'
 

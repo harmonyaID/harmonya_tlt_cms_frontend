@@ -2,13 +2,16 @@ import {
     _shapeMethodDel,
     _shapeMethodGetSearch,
     _shapeMethodPost,
+    _shapeMethodPut,
     _shapeObjectMethodCRUD,
 } from '@/service/api/_coreAPI/_config.api.ts'
 import {
     SrvPropertyContactFormCRUD,
     SrvPropertyCRUD,
     SrvPropertyInquiryCRUD,
+    SrvPropertyPhotosBulk,
     SrvPropertyPhotosCreate,
+    SrvPropertyPhotosOrder,
     SrvPropertyPhotosRemove,
     SrvPropertyRestore,
     SrvPropertyReviewCRUD,
@@ -33,6 +36,20 @@ export const uploadPhotosProperty = (propertyId, formRequest) =>
         '',
         true,
     )
+
+// Upload many photos in one request (multipart)
+export const uploadPhotosBulkProperty = (propertyId, formRequest) =>
+    _shapeMethodPost(
+        SrvPropertyPhotosBulk(propertyId),
+        formRequest,
+        true,
+        '',
+        true,
+    )
+
+// Save the photo order, formRequest: { photos: [{ id, order }] }
+export const orderPhotosProperty = (propertyId, formRequest) =>
+    _shapeMethodPut(SrvPropertyPhotosOrder(propertyId), formRequest)
 
 export const removePhotosProperty = (propertyId, photoId) =>
     _shapeMethodDel(SrvPropertyPhotosRemove(propertyId, photoId))
