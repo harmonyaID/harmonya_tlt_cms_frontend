@@ -36,6 +36,7 @@ export interface StoreStateType {
     __isReload: boolean
     __pagination: any
     __search: any
+    __lastFetchAt?: number
 
     __handleGet: () => void
     __handleReload: (search?: any) => void

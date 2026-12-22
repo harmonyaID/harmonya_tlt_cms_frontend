@@ -7,6 +7,7 @@ import {
     FC,
     ChangeEvent,
     ClipboardEvent,
+    DragEvent as ReactDragEvent,
 } from 'react'
 import {
     X,
@@ -239,38 +240,75 @@ const FormUploadFile: FC<FormUploadFileProps> = (props) => {
         }
     }
 
-    const _handleDragDrop = () => {
-        const dragArea = refDragArea.current
+    // START DRAG & DROP
+    const [isDragActive, setIsDragActive] = useState(false)
 
-        dragArea.addEventListener('dragover', (e) => {
-            console.log('dragover')
-            dragArea.classList.add('drop-active')
-        })
+    // Same rule as the "accept" attribute: "image/*", "application/pdf", ".pdf"
+    const _isFileAccepted = (file: File) => {
+        const rules = String(accept || '')
+            .split(',')
+            .map((vm) => vm.trim().toLowerCase())
+            .filter(Boolean)
 
-        refDragArea.current.addEventListener('dragleave', () => {
-            dragArea.classList.remove('drop-active')
-        })
+        if (!rules.length) return true
 
-        refDragArea.current.addEventListener('drop', (event) => {
-            event.stopPropagation()
-            event.preventDefault()
+        const type = String(file.type || '').toLowerCase()
+        const name = String(file.name || '').toLowerCase()
 
-            const dataFilesDrop = event.dataTransfer.files[0]
-            const typeFile = dataFilesDrop.type
+        return rules.some((rule) =>
+            rule === '*/*'
+                ? true
+                : rule.endsWith('/*')
+                  ? type.startsWith(rule.slice(0, -1))
+                  : rule.startsWith('.')
+                    ? name.endsWith(rule)
+                    : type === rule,
+        )
+    }
 
-            console.log('typeFile: ', typeFile)
+    const _handleDragOver = (event: ReactDragEvent<HTMLDivElement>) => {
+        // Required, otherwise the browser never fires "drop" on this area
+        event.preventDefault()
+        event.stopPropagation()
 
-            const fileReader = new FileReader()
+        if (!isDragActive) setIsDragActive(true)
+    }
 
-            fileReader.onload = () => {
-                const fileURL = fileReader.result
+    const _handleDragLeave = (event: ReactDragEvent<HTMLDivElement>) => {
+        event.preventDefault()
 
-                setPreviewFiles([fileURL])
+        // Moving over a child of the area is not leaving it
+        if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+            setIsDragActive(false)
+        }
+    }
+
+    const _handleDrop = async (event: ReactDragEvent<HTMLDivElement>) => {
+        event.preventDefault()
+        event.stopPropagation()
+        setIsDragActive(false)
+
+        const { files = [] } = eventUploadFile(event.nativeEvent, maxSize)
+
+        const acceptedFiles = files.filter((file) => {
+            const isAccepted = _isFileAccepted(file)
+
+            if (!isAccepted) {
+                notifyError(`File ${file.name} is not a supported type`)
             }
 
-            fileReader.readAsDataURL(dataFilesDrop)
+            return isAccepted
         })
+
+        // A single upload only takes the first file
+        const dropFiles = isMulti ? acceptedFiles : acceptedFiles.slice(0, 1)
+
+        if (dropFiles.length > 0) {
+            await _handleConvertToFile(dropFiles)
+            await _handleChange(dropFiles)
+        }
     }
+    // END DRAG & DROP
 
     const _handleOnPaste = async (event: ClipboardEvent<HTMLDivElement>) => {
         event.preventDefault()
@@ -353,8 +391,6 @@ const FormUploadFile: FC<FormUploadFileProps> = (props) => {
                     },
                 ])
 
-                _handleDragDrop()
-
                 return () => URL.revokeObjectURL(objectUrl)
             }
 
@@ -375,8 +411,6 @@ const FormUploadFile: FC<FormUploadFileProps> = (props) => {
                 ])
             }
             reader.readAsDataURL(dataValue)
-
-            _handleDragDrop()
 
             return () => {
                 isActive = false
@@ -407,8 +441,6 @@ const FormUploadFile: FC<FormUploadFileProps> = (props) => {
         } else {
             setPreviewFiles([])
         }
-
-        _handleDragDrop()
     }, [dataValue])
 
     const conditionSingleUpload = !isMulti && previewFiles.length
@@ -556,13 +588,18 @@ const FormUploadFile: FC<FormUploadFileProps> = (props) => {
                 <div
                     ref={refDragArea}
                     className={
-                        'area-upload' + (conditionSingleUpload ? ' d-none' : '')
+                        'area-upload' +
+                        (conditionSingleUpload ? ' d-none' : '') +
+                        (isDragActive ? ' drop-active' : '')
                     }
+                    onDragOver={_handleDragOver}
+                    onDragLeave={_handleDragLeave}
+                    onDrop={_handleDrop}
                     onPaste={_handleOnPaste}
                     id={idAreaUpload}>
                     <div className="text-center">
                         <p className="fs-16 fw-400 text-neutral-200 mb-1">
-                            Area Paste File
+                            Drag & Drop or Paste File Here
                         </p>
 
                         {subTitle ? (

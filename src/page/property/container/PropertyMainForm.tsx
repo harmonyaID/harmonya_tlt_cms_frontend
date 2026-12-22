@@ -9,12 +9,12 @@ import SelectBaseOptionStaticCleaningFeeType from '@/common/dataForm/SelectBaseO
 import SelectBaseOptionStaticListingType from '@/common/dataForm/SelectBaseOptionStaticListingType.tsx'
 import SelectBaseOptionStaticSourceType from '@/common/dataForm/SelectBaseOptionStaticSourceType.tsx'
 import SelectBaseOptionStaticUnitType from '@/common/dataForm/SelectBaseOptionStaticUnitType.tsx'
+import SelectOptionPropertyArea from '@/common/dataForm/SelectOptionPropertyArea.tsx'
 import SelectOptionPropertyBedType from '@/common/dataForm/SelectOptionPropertyBedType.tsx'
 import SelectOptionPropertyRoomType from '@/common/dataForm/SelectOptionPropertyRoomType.tsx'
 import SelectOptionPropertySourceType from '@/common/dataForm/SelectOptionPropertySourceType.tsx'
-import SelectOptionPropertyTag from '@/common/dataForm/SelectOptionPropertyTag.tsx'
-import SelectOptionPropertyArea from '@/common/dataForm/SelectOptionPropertyArea.tsx'
 import SelectOptionPropertyStatus from '@/common/dataForm/SelectOptionPropertyStatus.tsx'
+import SelectOptionPropertyTag from '@/common/dataForm/SelectOptionPropertyTag.tsx'
 import SelectOptionPropertyType from '@/common/dataForm/SelectOptionPropertyType.tsx'
 import PreviewFileModalLogic from '@/common/misc/PreviewFileModal.logic.tsx'
 import Card from '@/component/card/Card.tsx'
@@ -180,7 +180,9 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                     isRequired
                                                 />
                                             </GeneralRowForm>
-                                            <GeneralRowForm label="Status" isRequired>
+                                            <GeneralRowForm
+                                                label="Status"
+                                                isRequired>
                                                 <SelectOptionPropertyStatus
                                                     name="statusId"
                                                     isUseHook
@@ -478,6 +480,7 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                                             <SelectOptionPropertyBedType
                                                                                 label="Bed Type"
                                                                                 name="bedTypeId"
+                                                                                placeholder="Select Bed Type"
                                                                                 isUseHook
                                                                                 ids={[
                                                                                     ...(vm.bedTypeId

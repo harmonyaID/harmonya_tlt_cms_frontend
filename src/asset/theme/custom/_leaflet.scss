@@ -1,3 +1,10 @@
 .leaflet-pane {
   z-index: 3!important;
 }
+
+// Keep every map layer (zoom buttons and attribution use z-index 1000) inside
+// the map's own stacking context, so the map stays below the fixed form footer.
+.leaflet-container {
+  isolation: isolate;
+  z-index: 0;
+}
