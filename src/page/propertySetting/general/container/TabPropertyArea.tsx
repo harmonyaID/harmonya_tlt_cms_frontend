@@ -9,7 +9,7 @@ import {
 
 const TabPropertyArea = () => (
     <TabSimpleSettingCRUD
-        title="Area g"
+        title="Area"
         apiCRUD={apiPropertyArea}
         apiTrash={{
             list: getPropertyAreaTrash,

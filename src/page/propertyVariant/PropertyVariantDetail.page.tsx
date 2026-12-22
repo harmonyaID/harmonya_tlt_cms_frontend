@@ -30,8 +30,9 @@ import PropertySpaceInfo from '@/page/propertyVariant/component/PropertySpaceInf
 import PropertyTitleInfo from '@/page/propertyVariant/component/PropertyTitleInfo.tsx'
 import PropertyTabPhotos from '@/page/property/container/PropertyTabPhotos.tsx'
 import {
+    orderPhotosProperty as orderPhotosPropertyVariant,
     removePhotosProperty as removePhotosPropertyVariant,
-    uploadPhotosProperty as uploadPhotosPropertyVariant,
+    uploadPhotosBulkProperty as uploadPhotosPropertyVariant,
 } from '@/service/api/propertyVariant.api.ts'
 import PropertyTabReview from '@/page/propertyVariant/container/PropertyTabReview.tsx'
 import usePropertyDetail from '@/page/propertyVariant/hook/usePropertyDetail.hook.ts'
@@ -889,6 +890,7 @@ const PropertyVariantDetailPage = () => {
                                     onSuccess={__reloadPhotos}
                                     apiUpload={uploadPhotosPropertyVariant}
                                     apiRemove={removePhotosPropertyVariant}
+                                    apiOrder={orderPhotosPropertyVariant}
                                 />,
                             ),
                             objectTabContent(
