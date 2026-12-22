@@ -2,6 +2,12 @@ import { createStore } from 'zustand/vanilla'
 import { isSuccess } from '@/helper/base/condition.helper'
 import { ResDataType, StoreStateType } from '@/store/_coreStore/_store.type.ts'
 
+// A list fetched longer ago than this is loaded again the next time a
+// component that uses the store is mounted, so options follow the latest
+// setting data without a page refresh. Mounts inside this window (many selects
+// of the same store on one form) share one request.
+const STALE_TIME = 3000
+
 type UrlAPIFunction = (search: any) => Promise<ResDataType>
 
 export const createStoreWithAPI = (
@@ -15,21 +21,36 @@ export const createStoreWithAPI = (
         __isReload: false,
         __pagination: {},
         __search: {},
+        __lastFetchAt: 0,
 
         // Reduce / Handle
         __handleGet: () => {
-            const { __isLoading, __list = [], __isReload, __search } = get()
+            const {
+                __isLoading,
+                __list = [],
+                __isReload,
+                __search,
+                __lastFetchAt = 0,
+            } = get()
 
-            if ((!__isLoading && __list.length < 1) || __isReload) {
+            const isStale = Date.now() - __lastFetchAt > STALE_TIME
+
+            if (
+                (!__isLoading && (__list.length < 1 || isStale)) ||
+                __isReload
+            ) {
+                // The current list stays in place while the new one is loading
                 set((state) => ({
                     ...state,
                     __isLoading: true,
                     __isReload: false,
+                    __lastFetchAt: Date.now(),
                 }))
 
                 urlAPI(__search).then((resData) => {
-                    let newDataList = []
-                    let newPagination = {}
+                    // A failed reload keeps the list that is already shown
+                    let newDataList = get().__list || []
+                    let newPagination = get().__pagination || {}
 
                     if (isSuccess(resData)) {
                         newDataList = parameterByList

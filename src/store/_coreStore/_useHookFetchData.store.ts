@@ -1,5 +1,4 @@
 import { useLayoutEffect } from 'react'
-import { isEmpty } from 'lodash'
 import { useStore } from 'zustand'
 import { defaultConfigParam } from '@/store/_coreStore/_dataConfig.store.ts'
 import {
@@ -34,10 +33,10 @@ const useHookFetchDataStore = (
     }
 
     useLayoutEffect(() => {
-        if (!__isLoading && isEmpty(__list)) {
-            if (config.isRunByDefault) {
-                __handleGet()
-            }
+        // Always ask the store: it loads when the list is empty or stale
+        // (e.g. the data was changed on a setting page), and skips otherwise.
+        if (!__isLoading && config.isRunByDefault) {
+            __handleGet()
         }
     }, [])
 
