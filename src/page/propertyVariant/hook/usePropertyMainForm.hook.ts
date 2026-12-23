@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useParams } from 'react-router'
 import { isArray, isEmpty, isObject } from 'lodash'
+import { notifyError } from '@/helper/base/notifyGeneral.helper.ts'
 import useNestedFormHook from '@/hook/base/useNestedForm.hook.ts'
 import useDetailFormRequestHook from '@/hook/useDetailFormRequest.hook.ts'
 import useLocationStateHook from '@/hook/useLocationState.hook.ts'
@@ -276,6 +277,22 @@ const usePropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
         : false
 
     const _handleSubmit = () => {
+        // The summary uses the text editor, which the browser cannot validate
+        // as a required input, so it is checked here before sending.
+        const isSummaryEmpty = (formRequest?.descriptions || []).some(
+            (vm) =>
+                !String(vm?.summary || '')
+                    .replace(/<[^>]*>/g, '')
+                    .replace(/&nbsp;/g, ' ')
+                    .trim(),
+        )
+
+        if (isSummaryEmpty) {
+            notifyError('Description summary is required')
+
+            return
+        }
+
         return __handleSubmit({
             apiCall: () =>
                 isEdit
