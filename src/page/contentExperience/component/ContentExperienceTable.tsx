@@ -122,7 +122,9 @@ const ContentExperienceTable = ({
                                         </TblPointData>
 
                                         <TblPointData title="Whatsapp">
-                                            {vm?.whatsapp || '-'}
+                                            {vm?.contactInfo?.whatsapp ||
+                                                vm?.whatsapp ||
+                                                '-'}
                                         </TblPointData>
                                     </td>
 

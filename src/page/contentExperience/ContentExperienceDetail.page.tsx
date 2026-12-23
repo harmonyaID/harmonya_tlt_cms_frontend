@@ -282,7 +282,9 @@ const ContentExperienceDetailPage = () => {
                                                     ),
                                                     objectListDetail(
                                                         'Whatsapp',
-                                                        __detail?.whatsapp ||
+                                                        __detail?.contactInfo
+                                                            ?.whatsapp ||
+                                                            __detail?.whatsapp ||
                                                             '-',
                                                     ),
                                                     objectListDetail(
