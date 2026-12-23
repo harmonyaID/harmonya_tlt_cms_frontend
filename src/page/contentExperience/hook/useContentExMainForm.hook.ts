@@ -24,7 +24,13 @@ const initMapForm = (passData) => {
         description: passData.description || '',
         additionalContent: passData.additionalContent || '',
         mapLocationUrl: passData.mapLocationUrl || '',
-        whatsapp: passData.whatsapp || '',
+        // whatsapp & email are sent inside contactInfo (old data may still
+        // have whatsapp on the root)
+        contactInfo: {
+            whatsapp:
+                passData?.contactInfo?.whatsapp || passData.whatsapp || '',
+            email: passData?.contactInfo?.email || passData.email || '',
+        },
         instagram: passData.instagram || '',
         website: passData.website || '',
         isActive: passData?.isActive ? 1 : 0,
@@ -49,7 +55,10 @@ const initForm = {
     description: '',
     additionalContent: '',
     mapLocationUrl: '',
-    whatsapp: '',
+    contactInfo: {
+        whatsapp: '',
+        email: '',
+    },
     instagram: '',
     website: '',
     isActive: defaultIsActive,
@@ -88,6 +97,7 @@ const useContentExMainFormHook = ({ isEdit = false }: { isEdit?: boolean }) => {
 
     const [formRequest, setFormRequest] = useState({
         ...initForm,
+        contactInfo: { ...initForm.contactInfo },
         author: __profile?.fullName || '',
     })
 
