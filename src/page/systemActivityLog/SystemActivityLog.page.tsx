@@ -6,8 +6,14 @@ import Pagination from '@/component/general/Pagination.tsx'
 import PreElement from '@/component/general/PreElement.tsx'
 import LoadingNotAvailable from '@/component/loading/LoadingNotAvailable.tsx'
 import { configDefaultPagination } from '@/config/pagination.config.ts'
-import { LOG_ACTION_BADGE, LOG_ACTION_ICON } from '@/config/systemActivityLog.config.ts'
-import { actionFormatDateStrict, oneTypeFormatDate } from '@/helper/actionFormatDate.helper.ts'
+import {
+    LOG_ACTION_BADGE,
+    LOG_ACTION_ICON,
+} from '@/config/systemActivityLog.config.ts'
+import {
+    actionFormatDateStrict,
+    oneTypeFormatDate,
+} from '@/helper/actionFormatDate.helper.ts'
 import { isShowPagination } from '@/helper/base/condition.helper.ts'
 import joinClassNameHelper from '@/helper/base/joinClassName.helper.ts'
 import useDataListHook from '@/hook/base/useDataList.hook.ts'
@@ -49,7 +55,9 @@ const SystemActivityLogPage = () => {
 
                 if (!acc[date]) {
                     acc[date] = {
-                        date: upperCase(actionFormatDateStrict(date, 'dddd, D MMMM YYYY')),
+                        date: upperCase(
+                            actionFormatDateStrict(date, 'dddd, D MMMM YYYY'),
+                        ),
                         logs: [],
                     }
                 }
@@ -137,11 +145,16 @@ const SystemActivityLogPage = () => {
                                                                     isSmall
                                                                     title={
                                                                         vm?.causedByName ||
-                                                                        '-'
+                                                                        'System'
                                                                     }
                                                                     subTitle={
-                                                                        vm?.createdAt ? oneTypeFormatDate(vm.createdAt, 'D MMMM YYYY') :
-                                                                        '-'
+                                                                        vm?.createdAt
+                                                                            ? actionFormatDateStrict(
+                                                                                  vm.createdAt,
+                                                                                  'D MMMM YYYY',
+                                                                                  'DD/MM/YYYY HH:mm',
+                                                                              )
+                                                                            : '-'
                                                                     }
                                                                 />
                                                             </div>
