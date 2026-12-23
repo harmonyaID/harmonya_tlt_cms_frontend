@@ -541,19 +541,36 @@ const ContentExMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                 isOnlyChoose
                                                 isMulti
                                                 isClearable
-                                                ids={__formRequest?.tagIds || []}
+                                                ids={
+                                                    __formRequest?.tagIds || []
+                                                }
                                                 dataList={__listTags}
                                                 dataActions={{
                                                     remove: __handleTagRemove,
                                                 }}
                                             />
 
-                                            <FormInput
-                                                label="Whatsapp"
-                                                name="whatsapp"
-                                                placeholder="e.g 628700xxxx"
-                                                isNumberOnly
-                                            />
+                                            {/* Saved in contactInfo. The email of contactInfo has no input for now */}
+                                            <WrapFormContext
+                                                formRequest={
+                                                    __formRequest?.contactInfo ||
+                                                    {}
+                                                }
+                                                actions={{
+                                                    change: (name, value) =>
+                                                        __handleChangeWithParent(
+                                                            name,
+                                                            value,
+                                                            'contactInfo',
+                                                        ),
+                                                }}>
+                                                <FormInput
+                                                    label="Whatsapp"
+                                                    name="whatsapp"
+                                                    placeholder="e.g 628700xxxx"
+                                                    isNumberOnly
+                                                />
+                                            </WrapFormContext>
 
                                             <FormInput
                                                 label="Instagram"
