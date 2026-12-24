@@ -20,7 +20,8 @@ import { apiProperty, updateProperty } from '@/service/api/property.api.ts'
 const mapFeatureDetail = (vm: any) => ({
     id: vm?.featureId ?? vm?.feature?.id ?? vm?.id,
     name: vm?.name ?? vm?.feature?.name ?? '',
-    hasValue: vm?.hasValue ?? vm?.feature?.hasValue ?? false,
+    // hasValue: vm?.hasValue ?? vm?.feature?.hasValue ?? false,
+    hasValue: true,
     value: vm?.value ?? '',
 })
 
@@ -231,19 +232,19 @@ const usePropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
     const _handleSubmit = () => {
         // The summary uses the text editor, which the browser cannot validate
         // as a required input, so it is checked here before sending.
-        const isSummaryEmpty = (formRequest?.descriptions || []).some(
-            (vm) =>
-                !String(vm?.summary || '')
-                    .replace(/<[^>]*>/g, '')
-                    .replace(/&nbsp;/g, ' ')
-                    .trim(),
-        )
-
-        if (isSummaryEmpty) {
-            notifyError('Description summary is required')
-
-            return
-        }
+        // const isSummaryEmpty = (formRequest?.descriptions || []).some(
+        //     (vm) =>
+        //         !String(vm?.summary || '')
+        //             .replace(/<[^>]*>/g, '')
+        //             .replace(/&nbsp;/g, ' ')
+        //             .trim(),
+        // )
+        //
+        // if (isSummaryEmpty) {
+        //     notifyError('Description summary is required')
+        //
+        //     return
+        // }
 
         return __handleSubmit({
             apiCall: () =>
