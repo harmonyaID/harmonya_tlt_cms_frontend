@@ -499,6 +499,12 @@ const ContentExMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                 />
                                             )}
 
+                                            <FormInput
+                                                label="Map Address"
+                                                name="mapLocationUrl"
+                                                placeholder="e.g Jl.Seminnyak No 23"
+                                            />
+
                                             <FormRadioButtonMulti
                                                 label="Status Active"
                                                 name="isActive"
@@ -583,12 +589,6 @@ const ContentExMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                 name="website"
                                                 placeholder="e.g https://www.3monkeys.com"
                                                 type="url"
-                                            />
-
-                                            <FormInput
-                                                label="Map Location Url"
-                                                name="mapLocationUrl"
-                                                placeholder="e.g https://maps.google.com/?q=-8.123,115.456"
                                             />
                                         </div>
                                     </Card>
