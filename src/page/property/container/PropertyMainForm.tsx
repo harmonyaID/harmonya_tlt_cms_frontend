@@ -964,40 +964,26 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                         'descriptions',
                                                     ),
                                             }}>
-                                            <GeneralRowForm
-                                                label="Language"
-                                                isRequired>
-                                                <SelectBaseOptionLanguage
-                                                    name="language"
-                                                    isRequired
-                                                />
+                                            <GeneralRowForm label="Language">
+                                                <SelectBaseOptionLanguage name="language" />
                                             </GeneralRowForm>
 
-                                            <GeneralRowForm
-                                                label="Title"
-                                                isRequired>
+                                            <GeneralRowForm label="Title">
                                                 <FormInput
                                                     // label="Title"
                                                     name="title"
-                                                    required
                                                     placeholder="e.g Primary"
                                                 />
                                             </GeneralRowForm>
-                                            <GeneralRowForm
-                                                label="Channel"
-                                                isRequired>
+                                            <GeneralRowForm label="Channel">
                                                 <FormInput
                                                     name="channel"
-                                                    required
                                                     placeholder="e.g Primary"
                                                 />
                                             </GeneralRowForm>
-                                            <GeneralRowForm
-                                                label="The Space"
-                                                isRequired>
+                                            <GeneralRowForm label="The Space">
                                                 <FormInput
                                                     name="theSpace"
-                                                    required
                                                     placeholder="e.g Primary"
                                                 />
                                             </GeneralRowForm>
@@ -1014,61 +1000,44 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                             {/*    />*/}
                                             {/*</GeneralRowForm>*/}
 
-                                            <GeneralRowForm
-                                                label="Getting Around"
-                                                isRequired>
+                                            <GeneralRowForm label="Getting Around">
                                                 <FormInput
                                                     // label="Getting Around"
                                                     name="gettingAround"
-                                                    required
                                                     placeholder="e.g Car"
                                                 />
                                             </GeneralRowForm>
 
-                                            <GeneralRowForm
-                                                label="The Neighborhood"
-                                                isRequired>
+                                            <GeneralRowForm label="The Neighborhood">
                                                 <FormInput
                                                     // label="Getting Around"
                                                     name="theNeighborhood"
-                                                    required
                                                     placeholder="e.g Car"
                                                 />
                                             </GeneralRowForm>
 
-                                            <GeneralRowForm
-                                                label="Other Things To Note"
-                                                isRequired>
+                                            <GeneralRowForm label="Other Things To Note">
                                                 <FormTextArea
                                                     name="otherThingsToNote"
-                                                    required
                                                     placeholder="e.g Car"
                                                 />
                                             </GeneralRowForm>
 
-                                            <GeneralRowForm
-                                                label="Guest Access"
-                                                isRequired>
+                                            <GeneralRowForm label="Guest Access">
                                                 <FormInput
                                                     // label="Guest Access"
                                                     name="guestAccess"
-                                                    required
                                                     placeholder="e.g Root"
                                                 />
                                             </GeneralRowForm>
 
-                                            <GeneralRowForm
-                                                label="Summary"
-                                                isRequired>
+                                            <GeneralRowForm label="Summary">
                                                 {/*<FormTextArea*/}
                                                 {/*    name="summary"*/}
                                                 {/*    placeholder="e.g Root"*/}
                                                 {/*/>*/}
 
-                                                <FormTinyMCE
-                                                    name="summary"
-                                                    required
-                                                />
+                                                <FormTinyMCE name="summary" />
                                             </GeneralRowForm>
                                         </WrapFormContext>
                                     </div>
