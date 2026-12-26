@@ -115,6 +115,13 @@ const ExpTypeMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                             />
                                         </GeneralRowForm>
 
+                                        <GeneralRowForm label="Excerpt">
+                                            <FormTinyMCE
+                                                name="excerpt"
+                                                placeholder="e.g Nestled along a pristine stretch of coastline in Nusa Lembongan."
+                                            />
+                                        </GeneralRowForm>
+
                                         <GeneralRowForm label="Featured Image">
                                             {__previewFeaturedImage ? (
                                                 <>
