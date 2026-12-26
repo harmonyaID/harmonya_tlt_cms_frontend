@@ -184,6 +184,17 @@ const ExperienceAreaPage = () => {
                                         ),
                                     ),
                                     objectListDetail(
+                                        'Excerpt',
+                                        __detail.excerpt ? (
+                                            <RenderHtml
+                                                className="bg-neutral-500 py-2 px-3 rounded-2 text-break"
+                                                html={__detail.excerpt}
+                                            />
+                                        ) : (
+                                            '-'
+                                        ),
+                                    ),
+                                    objectListDetail(
                                         'Blogs',
                                         __detail.blogs?.map((blog) => (
                                             <li key={blog.id}>{blog.title}</li>
