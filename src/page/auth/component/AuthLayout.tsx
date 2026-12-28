@@ -2,7 +2,7 @@ import FooterBranding from '@/component/general/FooterBranding.tsx'
 
 const AuthLayout = (props: any) => {
     const classBackground =
-        new Date().getHours() <= 17 ? 'wp-image' : 'wp-image-night'
+        new Date().getHours() <= 17 ? 'wp-image-auth' : 'wp-image-night'
 
     return (
         <>
