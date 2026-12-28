@@ -1,13 +1,17 @@
 import { isEmpty } from 'lodash'
 import { initSEOFormConfig, mapSEOFormConfig } from '@/config/SEOForm.config.ts'
+import keepKeysForFormData from '@/helper/keepKeysForFormData.helper.ts'
+
+// 0 is a real value (e.g. order 0, discount 0): only null / undefined is empty
+const keepZero = (value: any) => value ?? ''
 
 export const propertyMapFormAddress = (passData: Record<string, any> = {}) => ({
     buildingName: passData.buildingName || '',
     typeId: passData?.type?.id || '',
     areaId: passData?.area?.id || '',
     address: passData.address || '',
-    latitude: passData.latitude || '',
-    longitude: passData.longitude || '',
+    latitude: keepZero(passData.latitude),
+    longitude: keepZero(passData.longitude),
     zipCode: passData.zipCode || '',
 })
 
@@ -15,9 +19,9 @@ export const propertyMapFormRoom = (passData: Record<string, any> = {}) => ({
     ...(passData?.id ? { id: passData.id } : {}),
     roomTypeId: passData?.roomType?.id || '',
     bedTypeId: passData?.bedType?.id || '',
-    bedCount: passData.bedCount || '',
+    bedCount: keepZero(passData.bedCount),
     label: passData.label || '',
-    order: passData.order || '',
+    order: keepZero(passData.order),
 })
 
 export const propertyMapFormDesc = (passData: Record<string, any> = {}) => ({
@@ -99,6 +103,9 @@ export const propertyInitForm = {
     isNewVilla: 0,
 
     whyYoullLoveThis: [],
+
+    // Full experience objects chosen for this property (optional)
+    experiences: [],
 }
 
 export const propertyMapInitForm = (passData) => ({
@@ -106,11 +113,11 @@ export const propertyMapInitForm = (passData) => ({
     propertyTypeId: passData?.type?.id || '',
     unitTypeId: passData?.unitType?.id || '',
     listingTypeId: passData?.listingType?.id || '',
-    occupancy: passData?.occupancy || '',
+    occupancy: keepZero(passData?.occupancy),
     statusId: passData?.status?.id || '',
     cleaningStatusId: passData?.cleaningStatus?.id || '',
     sourceTypeId: passData?.sourceType?.id || '',
-    currency: 'AUD',
+    currency: passData?.currency || 'AUD',
     addresses: !isEmpty(passData.addresses)
         ? passData.addresses.map((vm) => propertyMapFormAddress(vm))
         : [],
@@ -126,18 +133,20 @@ export const propertyMapInitForm = (passData) => ({
     availability: {
         defaultAvailabilityId:
             passData?.availability?.defaultAvailability?.id || '',
-        advanceNoticeValue: passData?.availability?.advanceNoticeValue || '',
+        advanceNoticeValue: keepZero(
+            passData?.availability?.advanceNoticeValue,
+        ),
         advanceNoticeUnitId:
             passData?.availability?.advanceNoticeUnit?.id || '',
-        minLengthOfStay: passData?.availability?.minLengthOfStay || '',
-        maxLengthOfStay: passData?.availability?.maxLengthOfStay || '',
+        minLengthOfStay: keepZero(passData?.availability?.minLengthOfStay),
+        maxLengthOfStay: keepZero(passData?.availability?.maxLengthOfStay),
     },
     pricing: {
-        weekdayBasePrice: passData?.pricing?.weekdayBasePrice || '',
-        cleaningFee: passData?.pricing?.cleaningFee || '',
+        weekdayBasePrice: keepZero(passData?.pricing?.weekdayBasePrice),
+        cleaningFee: keepZero(passData?.pricing?.cleaningFee),
         cleaningFeeTypeId: passData?.pricing?.cleaningFeeType?.id || '',
-        weeklyDiscount: passData?.pricing?.weeklyDiscount || '',
-        monthlyDiscount: passData?.pricing?.monthlyDiscount || '',
+        weeklyDiscount: keepZero(passData?.pricing?.weeklyDiscount),
+        monthlyDiscount: keepZero(passData?.pricing?.monthlyDiscount),
     },
     descriptions: !isEmpty(passData.descriptions)
         ? passData.descriptions.map((vm) => propertyMapFormDesc(vm))
@@ -152,4 +161,9 @@ export const propertyMapInitForm = (passData) => ({
     isPopular: passData.isPopular ? 1 : 0,
     isNewVilla: passData.isNewVilla ? 1 : 0,
     whyYoullLoveThis: passData?.whyYoullLoveThis || [],
+
+    // keepKeysForFormData: multipart drops null / empty values, see the helper
+    experiences: Array.isArray(passData?.experiences)
+        ? keepKeysForFormData(passData.experiences)
+        : [],
 })

@@ -16,6 +16,13 @@ import {
 import propertyPath from '@/path/property.path.ts'
 import { apiProperty, updateProperty } from '@/service/api/property.api.ts'
 
+// Ids of the amenities already saved on the property, so they are sent back
+// when the form is saved again
+const mapAmenityIds = (passData: any = {}) =>
+    (passData?.amenityIds || passData?.amenities || [])
+        .map((vm) => vm?.id ?? vm)
+        .filter((vm) => vm !== undefined && vm !== null && vm !== '')
+
 // Normalize feature from API detail: { featureId | feature.id | id, name, hasValue, value }
 const mapFeatureDetail = (vm: any) => ({
     id: vm?.featureId ?? vm?.feature?.id ?? vm?.id,
@@ -193,9 +200,8 @@ const usePropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                     tagIds: !isEmpty(res.tags)
                         ? res.tags.map((vm) => vm.id)
                         : [],
-                    amenityIds: !isEmpty(res.amenityIds)
-                        ? res.amenityIds.map((vm) => vm.id)
-                        : [],
+                    // The detail only has "amenities" (objects), not "amenityIds"
+                    amenityIds: mapAmenityIds(res),
                     features: mapFeaturesToForm(res?.features || []),
                 })
 

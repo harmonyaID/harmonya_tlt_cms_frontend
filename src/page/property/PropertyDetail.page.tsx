@@ -10,11 +10,14 @@ import { BtnPrimary } from '@/component/general/Button.tsx'
 import NavBreadcrumb from '@/component/general/NavBreadcrumb.tsx'
 import PageTitle from '@/component/general/PageTitle.tsx'
 import PreElement from '@/component/general/PreElement.tsx'
+import RenderHtml from '@/component/general/RenderHtml.tsx'
+import { NotAvailable } from '@/component/general/TextDefault.tsx'
 import TextTrueOrFalse from '@/component/general/TextTrueOrFalse.tsx'
 import LoadingStatePreviewData from '@/component/loading/LoadingStatePreviewData.tsx'
 import { objectListDetail } from '@/config/objectList.config.ts'
 import { objectTab, objectTabContent } from '@/config/objectNavTab.config.ts'
 import { formatDateTimeByTlt } from '@/helper/actionFormatDate.helper.ts'
+import PropertyExperienceTable from '@/page/property/component/PropertyExperienceTable.tsx'
 import PropertySpaceInfo from '@/page/property/component/PropertySpaceInfo.tsx'
 import PropertyTabPhotos from '@/page/property/container/PropertyTabPhotos.tsx'
 import PropertyTabReview from '@/page/property/container/PropertyTabReview.tsx'
@@ -174,6 +177,7 @@ const PropertyDetailPage = () => {
                             objectTab('Pricing', 'tabPricing'),
                             objectTab('Photos', 'tabPhotos'),
                             objectTab('Review', 'tabReview'),
+                            objectTab('Experience', 'tabExperience'),
                             objectTab('SEO Information', 'tabSEOInformation'),
                             // objectTab('Calender', 'tabCalender'),
                         ]}
@@ -191,8 +195,16 @@ const PropertyDetailPage = () => {
                                                                 'Status Active',
                                                                 <TextTrueOrFalse
                                                                     value={
-                                                                        Number(__detail?.status?.id) === 1 ||
-                                                                        __detail?.status?.name === 'Active'
+                                                                        Number(
+                                                                            __detail
+                                                                                ?.status
+                                                                                ?.id,
+                                                                        ) ===
+                                                                            1 ||
+                                                                        __detail
+                                                                            ?.status
+                                                                            ?.name ===
+                                                                            'Active'
                                                                     }
                                                                 />,
                                                             ),
@@ -406,7 +418,10 @@ const PropertyDetailPage = () => {
                                                                                 ),
                                                                                 objectTabContent(
                                                                                     'Area',
-                                                                                    vm?.area?.name || '-',
+                                                                                    vm
+                                                                                        ?.area
+                                                                                        ?.name ||
+                                                                                        '-',
                                                                                 ),
                                                                                 objectTabContent(
                                                                                     'Longitude & Latitude',
@@ -669,11 +684,11 @@ const PropertyDetailPage = () => {
                                                                                     '-',
                                                                             ),
                                                                             objectTabContent(
-                                                                                'Summary',
-                                                                                vm?.summary ? (
+                                                                                'Other Things To Note',
+                                                                                vm?.otherThingsToNote ? (
                                                                                     <PreElement
                                                                                         children={
-                                                                                            vm.summary
+                                                                                            vm.otherThingsToNote
                                                                                         }
                                                                                     />
                                                                                 ) : (
@@ -681,11 +696,11 @@ const PropertyDetailPage = () => {
                                                                                 ),
                                                                             ),
                                                                             objectTabContent(
-                                                                                'Other Things To Note',
-                                                                                vm?.otherThingsToNote ? (
-                                                                                    <PreElement
-                                                                                        children={
-                                                                                            vm.otherThingsToNote
+                                                                                'Summary',
+                                                                                vm?.summary ? (
+                                                                                    <RenderHtml
+                                                                                        html={
+                                                                                            vm.summary
                                                                                         }
                                                                                     />
                                                                                 ) : (
@@ -796,6 +811,22 @@ const PropertyDetailPage = () => {
                             objectTabContent(
                                 '',
                                 <PropertyTabReview propertyId={__id} />,
+                            ),
+                            objectTabContent(
+                                '',
+                                <>
+                                    <h5 className="fw-500 fs-16 text-neutral-100 mb-3">
+                                        Experiences
+                                    </h5>
+
+                                    {__detail?.experiences?.length ? (
+                                        <PropertyExperienceTable
+                                            list={__detail.experiences}
+                                        />
+                                    ) : (
+                                        <NotAvailable />
+                                    )}
+                                </>,
                             ),
                             objectTabContent(
                                 '',
