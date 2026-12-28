@@ -15,6 +15,7 @@ import { BtnPrimary } from '@/component/general/Button.tsx'
 import NavBreadcrumb from '@/component/general/NavBreadcrumb.tsx'
 import PageTitle from '@/component/general/PageTitle.tsx'
 import PreElement from '@/component/general/PreElement.tsx'
+import RenderHtml from '@/component/general/RenderHtml.tsx'
 import { NotAvailable } from '@/component/general/TextDefault.tsx'
 import TextTrueOrFalse from '@/component/general/TextTrueOrFalse.tsx'
 import LoadingStatePreviewData from '@/component/loading/LoadingStatePreviewData.tsx'
@@ -766,18 +767,6 @@ const PropertyVariantDetailPage = () => {
                                                                                     '-',
                                                                             ),
                                                                             objectTabContent(
-                                                                                'Summary',
-                                                                                vm?.summary ? (
-                                                                                    <PreElement
-                                                                                        children={
-                                                                                            vm.summary
-                                                                                        }
-                                                                                    />
-                                                                                ) : (
-                                                                                    '-'
-                                                                                ),
-                                                                            ),
-                                                                            objectTabContent(
                                                                                 'Other Things To Note',
                                                                                 vm?.otherThingsToNote ? (
                                                                                     <PreElement
@@ -785,6 +774,14 @@ const PropertyVariantDetailPage = () => {
                                                                                             vm.otherThingsToNote
                                                                                         }
                                                                                     />
+                                                                                ) : (
+                                                                                    '-'
+                                                                                ),
+                                                                            ),
+                                                                            objectTabContent(
+                                                                                'Summary',
+                                                                                vm?.summary ? (
+                                                                                    <RenderHtml html={vm.summary} />
                                                                                 ) : (
                                                                                     '-'
                                                                                 ),

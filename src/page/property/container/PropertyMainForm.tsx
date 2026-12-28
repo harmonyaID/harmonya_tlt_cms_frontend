@@ -9,6 +9,7 @@ import SelectBaseOptionStaticCleaningFeeType from '@/common/dataForm/SelectBaseO
 import SelectBaseOptionStaticListingType from '@/common/dataForm/SelectBaseOptionStaticListingType.tsx'
 import SelectBaseOptionStaticSourceType from '@/common/dataForm/SelectBaseOptionStaticSourceType.tsx'
 import SelectBaseOptionStaticUnitType from '@/common/dataForm/SelectBaseOptionStaticUnitType.tsx'
+import SelectOptionExperiencePaged from '@/common/dataForm/SelectOptionExperiencePaged.tsx'
 import SelectOptionPropertyArea from '@/common/dataForm/SelectOptionPropertyArea.tsx'
 import SelectOptionPropertyBedType from '@/common/dataForm/SelectOptionPropertyBedType.tsx'
 import SelectOptionPropertyRoomType from '@/common/dataForm/SelectOptionPropertyRoomType.tsx'
@@ -1040,6 +1041,56 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                 <FormTinyMCE name="summary" />
                                             </GeneralRowForm>
                                         </WrapFormContext>
+                                    </div>
+                                </div>
+                            </CardDropdown>
+
+                            <CardDropdown title="Experiences" isShow>
+                                <div className="row">
+                                    <div className="col-md-10">
+                                        <GeneralRowForm label="Experiences">
+                                            <SelectOptionExperiencePaged
+                                                id="select-experience-property"
+                                                dataList={
+                                                    __formRequest?.experiences ||
+                                                    []
+                                                }
+                                                actions={{
+                                                    choose: (experience) =>
+                                                        __setFormRequest(
+                                                            (prev: any) => ({
+                                                                ...prev,
+                                                                experiences: [
+                                                                    ...(prev.experiences ||
+                                                                        []),
+                                                                    experience,
+                                                                ],
+                                                            }),
+                                                        ),
+                                                    reorder: (experiences) =>
+                                                        __setFormRequest(
+                                                            (prev: any) => ({
+                                                                ...prev,
+                                                                experiences,
+                                                            }),
+                                                        ),
+                                                    remove: (experience) =>
+                                                        __setFormRequest(
+                                                            (prev: any) => ({
+                                                                ...prev,
+                                                                experiences: (
+                                                                    prev.experiences ||
+                                                                    []
+                                                                ).filter(
+                                                                    (vm) =>
+                                                                        vm.id !==
+                                                                        experience.id,
+                                                                ),
+                                                            }),
+                                                        ),
+                                                }}
+                                            />
+                                        </GeneralRowForm>
                                     </div>
                                 </div>
                             </CardDropdown>

@@ -9,9 +9,15 @@ const useComponentInputConfigHook = (
     propsName: string,
     propsValue: any,
 ) => {
+    const ctxValue = !_.isEmpty(ctx.__value)
+        ? ctx.__value[propsName]
+        : undefined
+
+    // 0 is a real value (order 0, discount 0, ...), it must not be treated as
+    // empty: otherwise the input stays blank on edit and "0" cannot be typed
     const dataValue =
-        !_.isEmpty(ctx.__value) && ctx.__value[propsName] && _.isNull(onChange)
-            ? ctx.__value[propsName]
+        (ctxValue || ctxValue === 0) && _.isNull(onChange)
+            ? ctxValue
             : propsValue
 
     const _handleChange: any = (event: ChangeEvent<HTMLInputElement>) => {
