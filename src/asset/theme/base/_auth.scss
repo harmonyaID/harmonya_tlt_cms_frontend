@@ -5,7 +5,7 @@
     padding-left: 10px;
     padding-right: 10px;
 
-    .wp-image {
+    .wp-image-auth {
         background: linear-gradient(
                 0deg,
                 //rgba(0, 0, 0, 1) 0%,
@@ -63,7 +63,7 @@
     padding-right: 45px;
 }
 
-.wp-image {
+.wp-image-auth {
     background: linear-gradient(
             0deg,
             rgba(0, 0, 0, 1) 0%,
@@ -79,7 +79,7 @@
 
 @include media-breakpoint-up(lg) {
     .login-wrapper {
-        .wp-image {padding: 80px 80px 67px;
+        .wp-image-auth {padding: 80px 80px 67px;
         }
         .wp-auth {
             padding: 80px 40px 4px;
@@ -89,7 +89,7 @@
 
 @include media-breakpoint-between(md, lg) {
     .login-wrapper {
-        .wp-image {
+        .wp-image-auth {
             padding: 80px 40px 67px;
         }
         .wp-auth {
