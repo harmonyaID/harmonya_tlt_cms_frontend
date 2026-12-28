@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useParams } from 'react-router'
 import { isArray, isEmpty, isObject } from 'lodash'
-import { notifyError } from '@/helper/base/notifyGeneral.helper.ts'
 import useNestedFormHook from '@/hook/base/useNestedForm.hook.ts'
 import useDetailFormRequestHook from '@/hook/useDetailFormRequest.hook.ts'
 import useLocationStateHook from '@/hook/useLocationState.hook.ts'
@@ -16,11 +15,20 @@ import {
 import propertyVariantPath from '@/path/propertyVariant.path.ts'
 import { apiPropertyVariant } from '@/service/api/propertyVariant.api.ts'
 
+// Ids of the amenities already saved on the property, so they are sent back
+// when the form is saved again
+const mapAmenityIds = (passData: any = {}) =>
+    (passData?.amenityIds || passData?.amenities || [])
+        .map((vm) => vm?.id ?? vm)
+        .filter((vm) => vm !== undefined && vm !== null && vm !== '')
+
 // Normalize feature from API detail: { featureId | feature.id | id, name, hasValue, value }
 const mapFeatureDetail = (vm: any) => ({
     id: vm?.featureId ?? vm?.feature?.id ?? vm?.id,
     name: vm?.name ?? vm?.feature?.name ?? '',
-    hasValue: vm?.hasValue ?? vm?.feature?.hasValue ?? false,
+    // Same as the property form: a saved feature always shows its value
+    // input, the detail response does not always carry "hasValue"
+    hasValue: true,
     value: vm?.value ?? '',
 })
 
@@ -194,9 +202,8 @@ const usePropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                     tagIds: !isEmpty(res.tags)
                         ? res.tags.map((vm) => vm.id)
                         : [],
-                    amenityIds: !isEmpty(res.amenityIds)
-                        ? res.amenityIds.map((vm) => vm.id)
-                        : [],
+                    // The detail only has "amenities" (objects), not "amenityIds"
+                    amenityIds: mapAmenityIds(res),
                     features: mapFeaturesToForm(res?.features || []),
                 })
 
@@ -246,9 +253,8 @@ const usePropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                 tagIds: !isEmpty(passData.tags)
                     ? passData.tags.map((vm) => vm.id)
                     : [],
-                amenityIds: !isEmpty(passData.amenityIds)
-                    ? passData.amenityIds.map((vm) => vm.id)
-                    : [],
+                // The detail only has "amenities" (objects), not "amenityIds"
+                amenityIds: mapAmenityIds(passData),
                 features: mapFeaturesToForm(passData?.features || []),
 
                 parentProperty: passData || {},
@@ -277,22 +283,6 @@ const usePropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
         : false
 
     const _handleSubmit = () => {
-        // The summary uses the text editor, which the browser cannot validate
-        // as a required input, so it is checked here before sending.
-        const isSummaryEmpty = (formRequest?.descriptions || []).some(
-            (vm) =>
-                !String(vm?.summary || '')
-                    .replace(/<[^>]*>/g, '')
-                    .replace(/&nbsp;/g, ' ')
-                    .trim(),
-        )
-
-        if (isSummaryEmpty) {
-            notifyError('Description summary is required')
-
-            return
-        }
-
         return __handleSubmit({
             apiCall: () =>
                 isEdit
