@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useParams } from 'react-router'
 import { isArray, isEmpty, isObject } from 'lodash'
 import { initSEOFormConfig, mapSEOFormConfig } from '@/config/SEOForm.config.ts'
 import { useGlobalPrivateContext } from '@/context/GlobalPrivate.context.tsx'
 import { textSlug } from '@/helper/convertText.helper.ts'
+import { getDeletedIds, pickIds } from '@/helper/deletedIds.helper.ts'
 import { formatDatePublish } from '@/helper/formatDate.helper.ts'
 import useNestedFormHook from '@/hook/base/useNestedForm.hook.ts'
 import useDetailFormRequestHook from '@/hook/useDetailFormRequest.hook.ts'
@@ -87,6 +88,14 @@ const useContentOfferMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
 
     const nestedForm = useNestedFormHook(formRequest, setFormRequest)
 
+    // Ids saved on the server when the edit form was opened, used to build
+    // the "delete...Ids" params on submit
+    const refSaved = useRef<Record<string, any[]>>({
+        propertyIds: [],
+        tagIds: [],
+        categoryIds: [],
+    })
+
     const _handleChangeTitle = (value) => {
         setFormRequest((prev) => {
             const newState = { ...prev }
@@ -122,6 +131,12 @@ const useContentOfferMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                     ...initMapForm(res),
                     author: res.author || __profile?.fullName || '',
                 })
+
+                refSaved.current = {
+                    propertyIds: pickIds(res?.properties),
+                    tagIds: pickIds(res?.tags),
+                    categoryIds: pickIds(res?.categories),
+                }
 
                 if (res?.thumbnail) {
                     setPreviewThumbnail(res.thumbnail)
@@ -247,10 +262,29 @@ const useContentOfferMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
             ),
         }
 
+        // relations saved before that were removed from the form (edit only)
+        const deleteParams = {
+            deletePropertyIds: getDeletedIds(
+                refSaved.current.propertyIds,
+                formRequest.propertyIds,
+            ),
+            deleteTagIds: getDeletedIds(
+                refSaved.current.tagIds,
+                formRequest.tagIds,
+            ),
+            deleteCategoryIds: getDeletedIds(
+                refSaved.current.categoryIds,
+                formRequest.categoryIds,
+            ),
+        }
+
         return __handleSubmit({
             apiCall: () =>
                 isEdit
-                    ? apiOfferContent.updateWithData(id, payload)
+                    ? apiOfferContent.updateWithData(id, {
+                          ...payload,
+                          ...deleteParams,
+                      })
                     : apiOfferContent.addWithData(payload),
             setIsLoading,
             isDirectToDetail: true,
