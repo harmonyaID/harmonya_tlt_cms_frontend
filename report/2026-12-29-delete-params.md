@@ -207,3 +207,92 @@ menjadi `wp-image-auth` di commit `993b1c0` (`fix: css wp-image`). Setelah commi
 tidak ada lagi CSS di project yang menyasar `.wp-image`, jadi `<figure class="wp-image">`
 dari text editor tidak lagi mendapat background image, baik di preview detail Blog
 maupun preview detail lain (semuanya memakai CSS global yang sama).
+
+## Rollback (jaga-jaga)
+
+Semua perubahan report ini ada di **satu commit**: `26c1752` (`fix: remove file array`)
+pada branch `feat/all`. Commit sebelumnya (kondisi aman): `993b1c0` (`fix: css wp-image`).
+
+### Prompt siap pakai (tempel ke Claude Code)
+
+**A. Balikkan semuanya**
+
+```text
+Balikkan semua perubahan param `delete...` dari report
+report/2026-12-29-delete-params.md. Perubahannya ada di commit 26c1752
+(branch feat/all). Commit itu juga menambahkan folder report/, jadi JANGAN pakai
+`git revert` mentah (report ikut terhapus). Kembalikan 10 file di tabel
+"File per modul" ke kondisi commit 993b1c0 dengan `git checkout 993b1c0 -- <file>`
+dan hapus src/helper/deletedIds.helper.ts. Jangan reset --hard, jangan force
+push. Kalau file yang sama sudah berubah lagi setelah commit itu, jangan
+di-checkout, tapi buang manual hanya bagian delete params (refSaved,
+_handleDeleteParams, import deletedIds.helper, `id` pada addresses
+dan descriptions) dan pertahankan perubahan lain. Folder report/ jangan dihapus.
+Setelah itu jalankan `npx tsc --noEmit -p .` dan `npx vite build`, lalu
+laporkan hasilnya. Jangan ubah apa pun selain itu dan jangan push.
+```
+
+**B. Balikkan satu modul saja** (ganti `<MODUL>` dengan nomor/nama modul di report)
+
+```text
+Baca report/2026-12-29-delete-params.md. Balikkan perubahan param `delete...`
+hanya untuk modul <MODUL> ke kondisi commit 993b1c0, modul lain jangan disentuh.
+Ambil isi file modul itu dari 993b1c0 (`git checkout 993b1c0 -- <file>`), tapi
+kalau file itu sudah punya perubahan lain setelah 26c1752, buang bagian delete
+params saja secara manual. `src/helper/deletedIds.helper.ts` jangan dihapus
+selama masih dipakai modul lain. Jalankan `npx tsc --noEmit -p .` lalu laporkan.
+Jangan commit dan jangan push.
+```
+
+**C. Matikan satu param saja** (kalau backend menolak satu param tertentu)
+
+```text
+Baca report/2026-12-29-delete-params.md. Hentikan pengiriman param <NAMA_PARAM>
+pada modul <MODUL> saja, param lain tetap dikirim. Jangan ubah yang lain.
+Jalankan `npx tsc --noEmit -p .` lalu laporkan. Jangan commit dan jangan push.
+```
+
+### Perintah manual (tanpa Claude)
+
+```bash
+# balikkan semuanya ke kondisi sebelum perubahan (folder report/ tetap ada)
+git checkout 993b1c0 -- \
+  src/page/boat/hook/useBoatMainForm.hook.ts \
+  src/page/property/hook/usePropertyMainForm.hook.ts \
+  src/page/property/param/propertyMainForm.param.ts \
+  src/page/propertyVariant/hook/usePropertyMainForm.hook.ts \
+  src/page/propertyVariant/param/propertyMainForm.param.ts \
+  src/page/contentExperience/hook/useContentExMainForm.hook.ts \
+  src/page/experienceArea/hook/useExpAreaMainForm.hook.ts \
+  src/page/experienceType/hook/useExpTypeMainForm.hook.ts \
+  src/page/contentBlog/hook/useContentBlogMainForm.hook.ts \
+  src/page/contentOffer/hook/useContentOfferMainForm.hook.ts
+git rm src/helper/deletedIds.helper.ts
+npx tsc --noEmit -p .
+git commit -m "revert: delete params"
+
+# atau balikkan satu file saja
+git checkout 993b1c0 -- src/page/boat/hook/useBoatMainForm.hook.ts
+```
+
+Jangan pakai `git revert 26c1752` langsung: commit itu juga berisi folder `report/`,
+jadi report ini ikut terhapus. Perintah di atas hanya aman selama 10 file itu belum
+diubah lagi setelah `26c1752`; kalau sudah, pakai prompt A.
+
+File per modul untuk rollback sebagian:
+
+| Modul | File |
+| --- | --- |
+| Boat | `src/page/boat/hook/useBoatMainForm.hook.ts` |
+| Property | `src/page/property/hook/usePropertyMainForm.hook.ts`, `src/page/property/param/propertyMainForm.param.ts` |
+| Property Variant | `src/page/propertyVariant/hook/usePropertyMainForm.hook.ts`, `src/page/propertyVariant/param/propertyMainForm.param.ts` |
+| Experience | `src/page/contentExperience/hook/useContentExMainForm.hook.ts` |
+| Experience Area | `src/page/experienceArea/hook/useExpAreaMainForm.hook.ts` |
+| Experience Type | `src/page/experienceType/hook/useExpTypeMainForm.hook.ts` |
+| Blog | `src/page/contentBlog/hook/useContentBlogMainForm.hook.ts` |
+| Offer | `src/page/contentOffer/hook/useContentOfferMainForm.hook.ts` |
+| Bersama (semua modul) | `src/helper/deletedIds.helper.ts` |
+
+Catatan: Property dan Property Variant sekarang mengirim `id` pada `addresses` dan
+`descriptions`. Kalau backend sudah menyesuaikan diri dengan itu, rollback frontend
+perlu dikabari ke backend juga.
