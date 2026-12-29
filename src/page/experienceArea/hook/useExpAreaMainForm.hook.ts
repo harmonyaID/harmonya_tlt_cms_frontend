@@ -1,6 +1,11 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useParams } from 'react-router'
 import { initSEOFormConfig, mapSEOFormConfig } from '@/config/SEOForm.config.ts'
+import {
+    getDeleteAllFlag,
+    getDeletedIds,
+    pickIds,
+} from '@/helper/deletedIds.helper.ts'
 import useNestedFormHook from '@/hook/base/useNestedForm.hook.ts'
 import useDetailFormRequestHook from '@/hook/useDetailFormRequest.hook.ts'
 import useLocationStateHook from '@/hook/useLocationState.hook.ts'
@@ -55,12 +60,19 @@ const initMapForm = (passData) => ({
     propertyIds: passData?.properties?.length
         ? passData.properties.map((vm) => vm.id)
         : passData?.propertyIds || [],
-    blogIds: passData?.blogIds || [],
+    // ids from the saved objects when the response has no id list
+    blogIds: passData?.blogIds?.length
+        ? passData.blogIds
+        : pickIds(passData?.blogs),
     tagIds: passData?.tags?.length
         ? passData.tags.map((vm) => vm.id)
         : passData?.tagIds || [],
-    experienceSection1Ids: passData?.experienceSection1Ids || [],
-    experienceSection2Ids: passData?.experienceSection2Ids || [],
+    experienceSection1Ids: passData?.experienceSection1Ids?.length
+        ? passData.experienceSection1Ids
+        : pickIds(passData?.experienceSection1),
+    experienceSection2Ids: passData?.experienceSection2Ids?.length
+        ? passData.experienceSection2Ids
+        : pickIds(passData?.experienceSection2),
     experienceSection1TypeId: '',
     experienceSection2TypeId: '',
 
@@ -100,6 +112,17 @@ const useExpAreaMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
     )
 
     const nestedForm = useNestedFormHook(formRequest, setFormRequest)
+
+    // Data saved on the server when the edit form was opened, used to build
+    // the "delete..." params on submit
+    const refSaved = useRef<Record<string, any[]>>({
+        tagIds: [],
+        experienceSection1Ids: [],
+        experienceSection2Ids: [],
+        propertyIds: [],
+        blogIds: [],
+        customInformations: [],
+    })
 
     const _handleRemoveMapImage = () => {
         nestedForm.setFormRequest((prevState) => ({
@@ -380,8 +403,27 @@ const useExpAreaMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
         isManualSetFormRequest: true,
         handleSetFormRequest: (res) => {
             if (isEdit) {
+                const mappedForm = initMapForm(res)
+
                 //@ts-ignore
-                setFormRequest(initMapForm(res))
+                setFormRequest(mappedForm)
+
+                refSaved.current = {
+                    tagIds: pickIds(mappedForm.tagIds),
+                    experienceSection1Ids: pickIds(
+                        mappedForm.experienceSection1Ids,
+                    ),
+                    experienceSection2Ids: pickIds(
+                        mappedForm.experienceSection2Ids,
+                    ),
+                    propertyIds: pickIds(mappedForm.propertyIds),
+                    blogIds: pickIds(mappedForm.blogIds),
+                    // a copy: the form list is changed in place when items
+                    // are added / removed
+                    customInformations: [
+                        ...(mappedForm.customInformations || []),
+                    ],
+                }
 
                 if (res.featuredImage) {
                     setPreviewFeaturedImage(res.featuredImage)
@@ -435,11 +477,44 @@ const useExpAreaMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
         ? dataDetail.__isLoadingDetailFormRequest
         : false
 
+    // "delete..." params, only for edit: relations saved before that were
+    // removed from the form
+    const _handleDeleteParams = () => ({
+        deleteTagIds: getDeletedIds(
+            refSaved.current.tagIds,
+            formRequest.tagIds,
+        ),
+        deleteExperienceSection1Ids: getDeletedIds(
+            refSaved.current.experienceSection1Ids,
+            formRequest.experienceSection1Ids,
+        ),
+        deleteExperienceSection2Ids: getDeletedIds(
+            refSaved.current.experienceSection2Ids,
+            formRequest.experienceSection2Ids,
+        ),
+        deletePropertyIds: getDeletedIds(
+            refSaved.current.propertyIds,
+            formRequest.propertyIds,
+        ),
+        deleteBlogIds: getDeletedIds(
+            refSaved.current.blogIds,
+            formRequest.blogIds,
+        ),
+        // 1 = all custom informations were cleared
+        deleteCustomInformations: getDeleteAllFlag(
+            refSaved.current.customInformations,
+            formRequest.customInformations,
+        ),
+    })
+
     const _handleSubmit = () => {
         return __handleSubmit({
             apiCall: () =>
                 isEdit
-                    ? apiExperienceArea.updateWithData(id, formRequest)
+                    ? apiExperienceArea.updateWithData(id, {
+                          ...formRequest,
+                          ..._handleDeleteParams(),
+                      })
                     : apiExperienceArea.addWithData(formRequest),
             setIsLoading,
             isDirectToDetail: false,

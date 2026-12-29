@@ -5,6 +5,8 @@ import { initSEOFormConfig, mapSEOFormConfig } from '@/config/SEOForm.config.ts'
 const keepZero = (value: any) => value ?? ''
 
 export const propertyMapFormAddress = (passData: Record<string, any> = {}) => ({
+    // id of a saved address, needed for deleteAddressIds
+    ...(passData?.id ? { id: passData.id } : {}),
     buildingName: passData.buildingName || '',
     typeId: passData?.type?.id || '',
     areaId: passData?.area?.id || '',
@@ -24,6 +26,8 @@ export const propertyMapFormRoom = (passData: Record<string, any> = {}) => ({
 })
 
 export const propertyMapFormDesc = (passData: Record<string, any> = {}) => ({
+    // id of a saved description, needed for deleteDescriptionIds
+    ...(passData?.id ? { id: passData.id } : {}),
     channel: passData.channel || '',
     language: passData.language || '',
     title: passData.title || '',

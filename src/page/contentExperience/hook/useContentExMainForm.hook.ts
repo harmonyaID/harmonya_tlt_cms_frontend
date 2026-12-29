@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useParams } from 'react-router'
 import { isArray, isEmpty, isNumber, isObject } from 'lodash'
 import { initSEOFormConfig, mapSEOFormConfig } from '@/config/SEOForm.config.ts'
 import { useGlobalPrivateContext } from '@/context/GlobalPrivate.context.tsx'
+import { getDeletedIds, pickIds } from '@/helper/deletedIds.helper.ts'
 import useNestedFormHook from '@/hook/base/useNestedForm.hook.ts'
 import useDetailFormRequestHook from '@/hook/useDetailFormRequest.hook.ts'
 import useLocationStateHook from '@/hook/useLocationState.hook.ts'
@@ -107,6 +108,10 @@ const useContentExMainFormHook = ({ isEdit = false }: { isEdit?: boolean }) => {
 
     const nestedForm = useNestedFormHook(formRequest, setFormRequest)
 
+    // Tag ids saved on the server when the edit form was opened, used to
+    // build "deleteTagIds" on submit
+    const refSavedTagIds = useRef<any[]>([])
+
     const _handleTagChoose = (newTag) => {
         if (!isEmpty(newTag)) {
             const checkData = isArray(newTag)
@@ -164,6 +169,8 @@ const useContentExMainFormHook = ({ isEdit = false }: { isEdit?: boolean }) => {
                     tagIds: (res?.tags || []).map((vm) => vm.id),
                 })
 
+                refSavedTagIds.current = pickIds(res?.tags)
+
                 if (res?.tags && res?.tags.length) {
                     setListTags(res.tags)
                 }
@@ -189,12 +196,20 @@ const useContentExMainFormHook = ({ isEdit = false }: { isEdit?: boolean }) => {
         : false
 
     const _handlePrepareData = (): any => {
-        const updated = { ...formRequest }
+        const updated: any = { ...formRequest }
 
         updated.photos = updated.photos
             .filter((vm) => !('id' in vm))
             .map((vm) => vm.file)
         updated.catalogs = updated.catalogs.filter((vm) => !('id' in vm))
+
+        if (isEdit) {
+            // tags saved before that were removed from the form
+            updated.deleteTagIds = getDeletedIds(
+                refSavedTagIds.current,
+                formRequest.tagIds,
+            )
+        }
 
         return updated
     }
