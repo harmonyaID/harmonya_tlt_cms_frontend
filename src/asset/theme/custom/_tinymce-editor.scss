@@ -1,10 +1,99 @@
-@import url('https://fonts.googleapis.com/css2?family=Oswald&display=swap');
+// Stylesheet loaded inside the TinyMCE iframe (see FormTinyMCE.tsx).
+// Mirrors the Blog Detail body (.wp-content-blog .render-content) of
+// harmonya_tlt_website. Keep in sync with that repo's theme.scss,
+// base/_typography.scss and base/_variables.scss.
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Oswald&display=swap');
 
-body {
-  font-family: Helvetica, Arial, sans-serif;
-  font-size: 14px;
+$primary: #138F8F;
+$content-color: #555555;
+$heading-font: 'TT Drugs Trial', sans-serif;
+
+// Bootstrap overrides used by the website
+$font-family-base: 'Nunito Sans', sans-serif;
+$font-family-sans-serif: 'Nunito Sans', sans-serif;
+$font-family-monospace: 'Nunito Sans', sans-serif;
+$font-weight-base: 300;
+$body-color: $content-color;
+
+// Only the variables and base reset, no components
+@import '~bootstrap/scss/functions';
+@import '~bootstrap/scss/variables';
+@import '~bootstrap/scss/variables-dark';
+@import '~bootstrap/scss/maps';
+@import '~bootstrap/scss/mixins';
+@import '~bootstrap/scss/root';
+@import '~bootstrap/scss/reboot';
+
+@font-face {
+  font-family: 'TT Drugs Trial';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../font/tt-drugs-trial/TTDrugsTrialRegular.ttf') format('truetype');
 }
 
+@font-face {
+  font-family: 'TT Drugs Trial';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../font/tt-drugs-trial/TTDrugsTrialItalic.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'TT Drugs Trial';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../font/tt-drugs-trial/TTDrugsTrialBold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'TT Drugs Trial';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../font/tt-drugs-trial/TTDrugsTrialBoldItalic.ttf') format('truetype');
+}
+
+* {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+body {
+  // width of the blog column on a large screen
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $heading-font;
+  font-weight: normal;
+  text-transform: uppercase;
+}
+
+// Desktop sizes on purpose: the editor is often narrower than the website
+h1 { font-size: 4rem; }
+h2 { font-size: 3rem; }
+h3 { font-size: 2.5rem; }
+h4 { font-size: 2rem; }
+h5 { font-size: 1.5rem; }
+h6 { font-size: 1.25rem; }
+
+a,
+a:hover {
+  color: $primary;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+// The website has no styles for these blocks yet; kept so authors can see them
 .info-block {
   padding: 16px 20px;
   margin: 20px 0;
@@ -14,10 +103,6 @@ body {
   color: rgba(85, 85, 85, 1);
   border-left: 4px solid hsl(180 35% 45%);
   border-radius: 6px;
-}
-
-p {
-  margin: 0;
 }
 
 .warning-block {

@@ -108,6 +108,7 @@ const FormTinyMCE = ({
                         statusbar: false,
                         resize: false,
                         placeholder: placeholder,
+                        content_css: CustomCSS,
                     }}
                 />
             ) : (
