@@ -1,6 +1,11 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useParams } from 'react-router'
 import { initSEOFormConfig, mapSEOFormConfig } from '@/config/SEOForm.config.ts'
+import {
+    getDeleteAllFlag,
+    getDeletedIds,
+    pickIds,
+} from '@/helper/deletedIds.helper.ts'
 import useNestedFormHook from '@/hook/base/useNestedForm.hook.ts'
 import useDetailFormRequestHook from '@/hook/useDetailFormRequest.hook.ts'
 import useLocationStateHook from '@/hook/useLocationState.hook.ts'
@@ -102,6 +107,13 @@ const useBoatMainFormHook = ({ isEdit = false }: { isEdit?: boolean }) => {
 
     const nestedForm = useNestedFormHook(formRequest, setFormRequest)
 
+    // Data saved on the server when the edit form was opened, used to build
+    // the "delete..." params on submit
+    const refSaved = useRef<{ customInformations: any[]; schedule: any[] }>({
+        customInformations: [],
+        schedule: [],
+    })
+
     const dataDetail = useDetailFormRequestHook({
         urlAPI: () => apiBoat.detail(id),
         formRequest,
@@ -111,6 +123,13 @@ const useBoatMainFormHook = ({ isEdit = false }: { isEdit?: boolean }) => {
             if (isEdit) {
                 //@ts-ignore
                 setFormRequest(initMapForm(res))
+
+                refSaved.current = {
+                    customInformations: pickIds(res?.customInformations),
+                    // a copy: the form list is changed in place when items
+                    // are added / removed
+                    schedule: res?.schedule?.length ? [...res.schedule] : [],
+                }
 
                 if (res?.photos?.length > 0) {
                     setLisPreviousPhotos(
@@ -340,11 +359,28 @@ const useBoatMainFormHook = ({ isEdit = false }: { isEdit?: boolean }) => {
     }
     // End Handle Schedule
 
+    // "delete..." params, only for edit
+    const _handleDeleteParams = () => ({
+        // custom information (with id) removed from the form
+        deleteCustomInformationIds: getDeletedIds(
+            refSaved.current.customInformations,
+            formRequest.customInformations,
+        ),
+        // 1 = the whole schedule was cleared
+        deleteSchedule: getDeleteAllFlag(
+            refSaved.current.schedule,
+            formRequest.schedule,
+        ),
+    })
+
     const _handleSubmit = () => {
         return __handleSubmit({
             apiCall: () =>
                 isEdit
-                    ? apiBoat.updateWithData(id, formRequest)
+                    ? apiBoat.updateWithData(id, {
+                          ...formRequest,
+                          ..._handleDeleteParams(),
+                      })
                     : apiBoat.addWithData(formRequest),
             setIsLoading,
             isDirectToDetail: true,

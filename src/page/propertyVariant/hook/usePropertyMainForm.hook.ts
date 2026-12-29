@@ -1,6 +1,11 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useParams } from 'react-router'
 import { isArray, isEmpty, isObject } from 'lodash'
+import {
+    getDeleteAllFlag,
+    getDeletedIds,
+    pickIds,
+} from '@/helper/deletedIds.helper.ts'
 import useNestedFormHook from '@/hook/base/useNestedForm.hook.ts'
 import useDetailFormRequestHook from '@/hook/useDetailFormRequest.hook.ts'
 import useLocationStateHook from '@/hook/useLocationState.hook.ts'
@@ -54,6 +59,17 @@ const usePropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
     const [isLoading, setIsLoading] = useState(false)
 
     const nestedForm = useNestedFormHook(formRequest, setFormRequest)
+
+    // Data saved on the server when the edit form was opened, used to build
+    // the "delete..." params on submit
+    const refSaved = useRef<Record<string, any[]>>({
+        amenityIds: [],
+        tagIds: [],
+        featureIds: [],
+        addressIds: [],
+        descriptionIds: [],
+        whyYoullLoveThis: [],
+    })
 
     const [seoThumbnail, setSetSEOThumbnail] = useState('')
 
@@ -196,8 +212,7 @@ const usePropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
         // isHideSidebar: true,
         handleSetFormRequest: (res) => {
             if (isEdit) {
-                //@ts-ignore
-                setFormRequest({
+                const mappedForm: any = {
                     ...propertyMapInitForm(res),
                     tagIds: !isEmpty(res.tags)
                         ? res.tags.map((vm) => vm.id)
@@ -205,7 +220,21 @@ const usePropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                     // The detail only has "amenities" (objects), not "amenityIds"
                     amenityIds: mapAmenityIds(res),
                     features: mapFeaturesToForm(res?.features || []),
-                })
+                }
+
+                //@ts-ignore
+                setFormRequest(mappedForm)
+
+                refSaved.current = {
+                    amenityIds: pickIds(mappedForm.amenityIds),
+                    tagIds: pickIds(mappedForm.tagIds),
+                    featureIds: pickIds(mappedForm.features, 'featureId'),
+                    addressIds: pickIds(mappedForm.addresses),
+                    descriptionIds: pickIds(mappedForm.descriptions),
+                    // a copy: the form list is changed in place when items
+                    // are added / removed
+                    whyYoullLoveThis: [...(mappedForm.whyYoullLoveThis || [])],
+                }
 
                 setListFeatures((res?.features || []).map(mapFeatureDetail))
 
@@ -250,6 +279,14 @@ const usePropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                 ...mappedForm,
                 // Rooms copied from parent must be created as new rooms
                 rooms: mappedForm.rooms.map(({ id, ...room }: any) => room),
+                // Same for addresses & descriptions: their ids belong to the
+                // parent property, not to this new variant
+                addresses: mappedForm.addresses.map(
+                    ({ id, ...address }: any) => address,
+                ),
+                descriptions: mappedForm.descriptions.map(
+                    ({ id, ...description }: any) => description,
+                ),
                 tagIds: !isEmpty(passData.tags)
                     ? passData.tags.map((vm) => vm.id)
                     : [],
@@ -282,11 +319,44 @@ const usePropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
         ? dataDetail.__isLoadingDetailFormRequest
         : false
 
+    // "delete..." params, only for edit: data saved before that was removed
+    // from the form. deleteRoomIds is already kept in formRequest.
+    const _handleDeleteParams = () => ({
+        deleteAmenityIds: getDeletedIds(
+            refSaved.current.amenityIds,
+            formRequest.amenityIds,
+        ),
+        deleteTagIds: getDeletedIds(
+            refSaved.current.tagIds,
+            formRequest.tagIds,
+        ),
+        deleteFeatureIds: getDeletedIds(
+            refSaved.current.featureIds,
+            pickIds(formRequest.features, 'featureId'),
+        ),
+        deleteAddressIds: getDeletedIds(
+            refSaved.current.addressIds,
+            formRequest.addresses,
+        ),
+        deleteDescriptionIds: getDeletedIds(
+            refSaved.current.descriptionIds,
+            formRequest.descriptions,
+        ),
+        // 1 = all "why you'll love this" items were cleared
+        deleteWhyYoullLoveThis: getDeleteAllFlag(
+            refSaved.current.whyYoullLoveThis,
+            formRequest.whyYoullLoveThis,
+        ),
+    })
+
     const _handleSubmit = () => {
         return __handleSubmit({
             apiCall: () =>
                 isEdit
-                    ? apiPropertyVariant.updateWithData(id, formRequest)
+                    ? apiPropertyVariant.updateWithData(id, {
+                          ...formRequest,
+                          ..._handleDeleteParams(),
+                      })
                     : apiPropertyVariant.addWithData(formRequest),
             setIsLoading,
             isDirectToDetail: true,
