@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useParams } from 'react-router'
 import { initSEOFormConfig, mapSEOFormConfig } from '@/config/SEOForm.config.ts'
+import { getDeletedIds, pickIds } from '@/helper/deletedIds.helper.ts'
 import useNestedFormHook from '@/hook/base/useNestedForm.hook.ts'
 import useDetailFormRequestHook from '@/hook/useDetailFormRequest.hook.ts'
 import useLocationStateHook from '@/hook/useLocationState.hook.ts'
@@ -57,6 +58,10 @@ const useExpTypeMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
     const [isLoading, setIsLoading] = useState(false)
 
     const nestedForm = useNestedFormHook(formRequest, setFormRequest)
+
+    // Blog ids saved on the server when the edit form was opened, used to
+    // build "deleteBlogIds" on submit
+    const refSavedBlogIds = useRef<any[]>([])
     // END MAIN FROM
 
     // START SEO
@@ -116,6 +121,8 @@ const useExpTypeMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                 //@ts-ignore
                 setFormRequest(initMapForm(res))
 
+                refSavedBlogIds.current = pickIds(res?.blogs)
+
                 setListBlogs(res.blogs)
 
                 if (res.featuredImage) {
@@ -174,7 +181,14 @@ const useExpTypeMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
         return __handleSubmit({
             apiCall: () =>
                 isEdit
-                    ? apiExperienceType.updateWithData(id, formRequest)
+                    ? apiExperienceType.updateWithData(id, {
+                          ...formRequest,
+                          // blogs saved before that were removed from the form
+                          deleteBlogIds: getDeletedIds(
+                              refSavedBlogIds.current,
+                              formRequest.blogIds,
+                          ),
+                      })
                     : apiExperienceType.addWithData(formRequest),
             setIsLoading,
             isDirectToDetail: false,

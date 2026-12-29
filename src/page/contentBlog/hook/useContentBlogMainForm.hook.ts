@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router'
 import { isArray, isEmpty, isObject } from 'lodash'
 import { initSEOFormConfig, mapSEOFormConfig } from '@/config/SEOForm.config.ts'
 import { useGlobalPrivateContext } from '@/context/GlobalPrivate.context.tsx'
 import { textSlug } from '@/helper/convertText.helper.ts'
+import { getDeletedIds, pickIds } from '@/helper/deletedIds.helper.ts'
 import { formatDatePublish } from '@/helper/formatDate.helper.ts'
 import useNestedFormHook from '@/hook/base/useNestedForm.hook.ts'
 import useDetailFormRequestHook from '@/hook/useDetailFormRequest.hook.ts'
@@ -83,6 +84,15 @@ const useContentBlogMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
     const [listAffiliates, setListAffiliates] = useState<any[]>([])
 
     const nestedForm = useNestedFormHook(formRequest, setFormRequest)
+
+    // Ids saved on the server when the edit form was opened, used to build
+    // the "delete...Ids" params on submit
+    const refSaved = useRef<Record<string, any[]>>({
+        categoryIds: [],
+        tagIds: [],
+        propertyIds: [],
+        affiliateIds: [],
+    })
 
     const _handleChangeTitle = (value) => {
         setFormRequest((prev) => {
@@ -284,6 +294,13 @@ const useContentBlogMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                     author: res.author || __profile?.fullName || '',
                 })
 
+                refSaved.current = {
+                    categoryIds: pickIds(res?.categories),
+                    tagIds: pickIds(res?.tags),
+                    propertyIds: pickIds(res?.properties),
+                    affiliateIds: pickIds(res?.affiliates),
+                }
+
                 if (res?.tags && res?.tags.length) {
                     setlistTags(res?.tags)
                 }
@@ -330,14 +347,34 @@ const useContentBlogMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
         return payload
     }
 
+    // relations saved before that were removed from the form (edit only)
+    const _handleDeleteParams = () => ({
+        deleteCategoryIds: getDeletedIds(
+            refSaved.current.categoryIds,
+            formRequest.categoryIds,
+        ),
+        deleteTagIds: getDeletedIds(
+            refSaved.current.tagIds,
+            formRequest.tagIds,
+        ),
+        deletePropertyIds: getDeletedIds(
+            refSaved.current.propertyIds,
+            formRequest.propertyIds,
+        ),
+        deleteAffiliateIds: getDeletedIds(
+            refSaved.current.affiliateIds,
+            formRequest.affiliateIds,
+        ),
+    })
+
     const _handleSubmit = () => {
         return __handleSubmit({
             apiCall: () =>
                 isEdit
-                    ? apiBlogContent.updateWithData(
-                          id,
-                          _withClearedLists(formRequest),
-                      )
+                    ? apiBlogContent.updateWithData(id, {
+                          ..._withClearedLists(formRequest),
+                          ..._handleDeleteParams(),
+                      })
                     : apiBlogContent.addWithData(formRequest),
             setIsLoading,
             isDirectToDetail: true,
