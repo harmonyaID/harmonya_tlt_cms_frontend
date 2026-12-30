@@ -36,6 +36,9 @@ import { Loading } from '@/component/general/TextDefault.tsx'
 import FormWrap from '@/component/wrapping/Form.wrap.tsx'
 import { objectNavBread } from '@/config/objectNavBread.config.ts'
 import { WrapFormContext } from '@/context/Form.context.tsx'
+import LabelFromGuesty, {
+    isFeatureFromGuesty,
+} from '@/page/propertyVariant/component/LabelFromGuesty.tsx'
 import usePropertyMainForm from '@/page/propertyVariant/hook/usePropertyMainForm.hook.ts'
 import {
     propertyMapFormAddress,
@@ -172,7 +175,9 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                 />
                                             </GeneralRowForm>
                                             <GeneralRowForm
-                                                label="Property Type"
+                                                label={
+                                                    <LabelFromGuesty label="Property Type" />
+                                                }
                                                 isRequired>
                                                 <SelectOptionPropertyType
                                                     name="propertyTypeId"
@@ -216,7 +221,9 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                 />
                                             </GeneralRowForm>
                                             <GeneralRowForm
-                                                label="Status"
+                                                label={
+                                                    <LabelFromGuesty label="Status" />
+                                                }
                                                 isRequired>
                                                 <SelectOptionPropertyStatus
                                                     name="statusId"
@@ -230,7 +237,9 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                 <SelectBaseOptionStaticListingType />
                                             </GeneralRowForm>
                                             <GeneralRowForm
-                                                label="Occupancy"
+                                                label={
+                                                    <LabelFromGuesty label="Occupancy" />
+                                                }
                                                 isRequired>
                                                 <FormInput
                                                     name="occupancy"
@@ -304,13 +313,29 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                                             ),
                                                                     }}>
                                                                     <FormInput
-                                                                        label="Building Name"
+                                                                        label={
+                                                                            <LabelFromGuesty
+                                                                                label="Building Name"
+                                                                                isShow={
+                                                                                    index ===
+                                                                                    0
+                                                                                }
+                                                                            />
+                                                                        }
                                                                         name="buildingName"
                                                                         placeholder="e.g Ruko"
                                                                     />
 
                                                                     <SelectOptionPropertyArea
-                                                                        label="Area"
+                                                                        label={
+                                                                            <LabelFromGuesty
+                                                                                label="Area"
+                                                                                isShow={
+                                                                                    index ===
+                                                                                    0
+                                                                                }
+                                                                            />
+                                                                        }
                                                                         name="areaId"
                                                                         isUseHook
                                                                     />
@@ -322,7 +347,15 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
 
                                                                         <div className="col-md-6">
                                                                             <FormInput
-                                                                                label="Zip Code"
+                                                                                label={
+                                                                                    <LabelFromGuesty
+                                                                                        label="Zip Code"
+                                                                                        isShow={
+                                                                                            index ===
+                                                                                            0
+                                                                                        }
+                                                                                    />
+                                                                                }
                                                                                 name="zipCode"
                                                                                 isNumberOnly
                                                                                 placeholder="e.g 80023"
@@ -361,14 +394,30 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
 
                                                                         <div className="col-md-6">
                                                                             <FormInput
-                                                                                label="Latitude"
+                                                                                label={
+                                                                                    <LabelFromGuesty
+                                                                                        label="Latitude"
+                                                                                        isShow={
+                                                                                            index ===
+                                                                                            0
+                                                                                        }
+                                                                                    />
+                                                                                }
                                                                                 name="latitude"
                                                                                 placeholder="e.g -8.679556"
                                                                             />
                                                                         </div>
                                                                         <div className="col-md-6">
                                                                             <FormInput
-                                                                                label="Longitude"
+                                                                                label={
+                                                                                    <LabelFromGuesty
+                                                                                        label="Longitude"
+                                                                                        isShow={
+                                                                                            index ===
+                                                                                            0
+                                                                                        }
+                                                                                    />
+                                                                                }
                                                                                 name="longitude"
                                                                                 placeholder="e.g 115.446632"
                                                                             />
@@ -376,7 +425,15 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                                     </div>
 
                                                                     <FormTextArea
-                                                                        label="Address"
+                                                                        label={
+                                                                            <LabelFromGuesty
+                                                                                label="Address"
+                                                                                isShow={
+                                                                                    index ===
+                                                                                    0
+                                                                                }
+                                                                            />
+                                                                        }
                                                                         name="address"
                                                                         placeholder="e.g Jl Purba, Denpasar Bali"
                                                                     />
@@ -420,21 +477,27 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                             ),
                                                     }}>
                                                     <FormInput
-                                                        label="Host Name"
+                                                        label={
+                                                            <LabelFromGuesty label="Host Name" />
+                                                        }
                                                         name="hostName"
                                                         placeholder="e.g Lonjong"
                                                     />
                                                     <div className="row">
                                                         <div className="col-md-6">
                                                             <FormInput
-                                                                label="Wifi Name"
+                                                                label={
+                                                                    <LabelFromGuesty label="Wifi Name" />
+                                                                }
                                                                 name="wifiName"
                                                                 placeholder="e.g Beach Tonic Top"
                                                             />
                                                         </div>
                                                         <div className="col-md-6">
                                                             <FormInputPassword
-                                                                label="Wifi Password"
+                                                                label={
+                                                                    <LabelFromGuesty label="Wifi Password" />
+                                                                }
                                                                 name="wifiPassword"
                                                                 placeholder="e.g tonic1234"
                                                             />
@@ -578,27 +641,37 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                             ),
                                                     }}>
                                                     <SelectBaseOptionStaticAvailabilityType
-                                                        label="Default Availability"
+                                                        label={
+                                                            <LabelFromGuesty label="Default Availability" />
+                                                        }
                                                         name="defaultAvailabilityId"
                                                     />
 
                                                     <div className="row">
                                                         <div className="col-md-6">
                                                             <FormInput
-                                                                label="Advance Notice Value"
+                                                                label={
+                                                                    <LabelFromGuesty label="Advance Notice Value" />
+                                                                }
                                                                 name="advanceNoticeValue"
                                                                 placeholder="e.g tonic1234"
                                                             />
                                                         </div>
                                                         <div className="col-md-6">
-                                                            <SelectBaseOptionStaticAdvanceNoticeUnit label="Advance Notice Unit" />
+                                                            <SelectBaseOptionStaticAdvanceNoticeUnit
+                                                                label={
+                                                                    <LabelFromGuesty label="Advance Notice Unit" />
+                                                                }
+                                                            />
                                                         </div>
                                                     </div>
 
                                                     <div className="row">
                                                         <div className="col-md-6">
                                                             <FormInput
-                                                                label="Min Length Of Stay"
+                                                                label={
+                                                                    <LabelFromGuesty label="Min Length Of Stay" />
+                                                                }
                                                                 name="minLengthOfStay"
                                                                 placeholder="e.g 324"
                                                                 isNumberOnly
@@ -606,7 +679,9 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                         </div>
                                                         <div className="col-md-6">
                                                             <FormInput
-                                                                label="Max Length Of Stay"
+                                                                label={
+                                                                    <LabelFromGuesty label="Max Length Of Stay" />
+                                                                }
                                                                 name="maxLengthOfStay"
                                                                 placeholder="e.g 2122"
                                                                 isNumberOnly
@@ -618,7 +693,9 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
 
                                             <GeneralRowForm label="Pricing">
                                                 <FormInput
-                                                    label="Currency"
+                                                    label={
+                                                        <LabelFromGuesty label="Currency" />
+                                                    }
                                                     name="currency"
                                                     required
                                                     disabled
@@ -638,7 +715,9 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                             ),
                                                     }}>
                                                     <FormInput
-                                                        label="Weekday BasePrice"
+                                                        label={
+                                                            <LabelFromGuesty label="Weekday BasePrice" />
+                                                        }
                                                         name="weekdayBasePrice"
                                                         placeholder="e.g 3"
                                                     />
@@ -649,7 +728,9 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                         </div>
                                                         <div className="col-md-6">
                                                             <FormInput
-                                                                label="Cleaning Fee"
+                                                                label={
+                                                                    <LabelFromGuesty label="Cleaning Fee" />
+                                                                }
                                                                 name="cleaningFee"
                                                                 placeholder="e.g 2"
                                                             />
@@ -659,7 +740,9 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                     <div className="row">
                                                         <div className="col-md-6">
                                                             <FormInput
-                                                                label="Weekly Discount"
+                                                                label={
+                                                                    <LabelFromGuesty label="Weekly Discount" />
+                                                                }
                                                                 name="weeklyDiscount"
                                                                 placeholder="e.g 20"
                                                             />
@@ -667,7 +750,9 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
 
                                                         <div className="col-md-6">
                                                             <FormInput
-                                                                label="Monthly Discount"
+                                                                label={
+                                                                    <LabelFromGuesty label="Monthly Discount" />
+                                                                }
                                                                 name="monthlyDiscount"
                                                                 placeholder="e.g 20"
                                                             />
@@ -676,7 +761,10 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                 </WrapFormContext>
                                             </GeneralRowForm>
 
-                                            <GeneralRowForm label="Tags">
+                                            <GeneralRowForm
+                                                label={
+                                                    <LabelFromGuesty label="Tags" />
+                                                }>
                                                 <SelectOptionPropertyTag
                                                     name="tagIds"
                                                     nameOfChange="changeTags"
@@ -705,7 +793,10 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                 />
                                             </GeneralRowForm>
 
-                                            <GeneralRowForm label="Amenities">
+                                            <GeneralRowForm
+                                                label={
+                                                    <LabelFromGuesty label="Amenities" />
+                                                }>
                                                 <SearchPropertyAmenities
                                                     isOnlyChoose
                                                     isUseHook={false}
@@ -788,9 +879,14 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                                     className="hstack gap-3 justify-content-between align-items-center border-dashed border-neutral-400 border-1 py-2"
                                                                     key={vm.id}>
                                                                     <h6 className="fw-400 mb-0">
-                                                                        {
-                                                                            vm.name
-                                                                        }
+                                                                        <LabelFromGuesty
+                                                                            label={
+                                                                                vm.name
+                                                                            }
+                                                                            isShow={isFeatureFromGuesty(
+                                                                                vm.name,
+                                                                            )}
+                                                                        />
                                                                     </h6>
 
                                                                     <div className="hstack gap-2 flex-shrink-0">
@@ -1058,7 +1154,10 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                                     />
                                                                 </GeneralRowForm>
 
-                                                                <GeneralRowForm label="Title">
+                                                                <GeneralRowForm
+                                                                    label={
+                                                                        <LabelFromGuesty label="Title" />
+                                                                    }>
                                                                     <FormInput
                                                                         // label="Title"
                                                                         name="title"
@@ -1071,7 +1170,10 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                                         placeholder="e.g Primary"
                                                                     />
                                                                 </GeneralRowForm>
-                                                                <GeneralRowForm label="The Space">
+                                                                <GeneralRowForm
+                                                                    label={
+                                                                        <LabelFromGuesty label="The Space" />
+                                                                    }>
                                                                     <FormInput
                                                                         name="theSpace"
                                                                         placeholder="e.g Primary"
@@ -1090,7 +1192,10 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                                 {/*    />*/}
                                                                 {/*</GeneralRowForm>*/}
 
-                                                                <GeneralRowForm label="Getting Around">
+                                                                <GeneralRowForm
+                                                                    label={
+                                                                        <LabelFromGuesty label="Getting Around" />
+                                                                    }>
                                                                     <FormInput
                                                                         // label="Getting Around"
                                                                         name="gettingAround"
@@ -1098,7 +1203,10 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                                     />
                                                                 </GeneralRowForm>
 
-                                                                <GeneralRowForm label="The Neighborhood">
+                                                                <GeneralRowForm
+                                                                    label={
+                                                                        <LabelFromGuesty label="The Neighborhood" />
+                                                                    }>
                                                                     <FormInput
                                                                         // label="Getting Around"
                                                                         name="theNeighborhood"
@@ -1106,14 +1214,20 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                                     />
                                                                 </GeneralRowForm>
 
-                                                                <GeneralRowForm label="Other Things To Note">
+                                                                <GeneralRowForm
+                                                                    label={
+                                                                        <LabelFromGuesty label="Other Things To Note" />
+                                                                    }>
                                                                     <FormTextArea
                                                                         name="otherThingsToNote"
                                                                         placeholder="e.g Car"
                                                                     />
                                                                 </GeneralRowForm>
 
-                                                                <GeneralRowForm label="Guest Access">
+                                                                <GeneralRowForm
+                                                                    label={
+                                                                        <LabelFromGuesty label="Guest Access" />
+                                                                    }>
                                                                     <FormInput
                                                                         // label="Guest Access"
                                                                         name="guestAccess"
@@ -1121,7 +1235,10 @@ const PropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
                                                                     />
                                                                 </GeneralRowForm>
 
-                                                                <GeneralRowForm label="Summary">
+                                                                <GeneralRowForm
+                                                                    label={
+                                                                        <LabelFromGuesty label="Summary" />
+                                                                    }>
                                                                     {/*<FormTextArea*/}
                                                                     {/*    name="summary"*/}
                                                                     {/*    placeholder="e.g Root"*/}

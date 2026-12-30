@@ -31,6 +31,10 @@ import PropertyBoxInfo from '@/page/propertyVariant/component/PropertyBoxInfo.ts
 import PropertySpaceInfo from '@/page/propertyVariant/component/PropertySpaceInfo.tsx'
 import PropertyTitleInfo from '@/page/propertyVariant/component/PropertyTitleInfo.tsx'
 import PropertyTabPhotos from '@/page/property/container/PropertyTabPhotos.tsx'
+import LabelFromGuesty, {
+    BadgeFromGuesty,
+    isFeatureFromGuesty,
+} from '@/page/propertyVariant/component/LabelFromGuesty.tsx'
 import {
     orderPhotosProperty as orderPhotosPropertyVariant,
     removePhotosProperty as removePhotosPropertyVariant,
@@ -244,7 +248,7 @@ const PropertyVariantDetailPage = () => {
                                                             ),
 
                                                             objectTabContent(
-                                                                'Status Active',
+                                                                <LabelFromGuesty label="Status Active" />,
                                                                 <TextTrueOrFalse
                                                                     value={
                                                                         Number(
@@ -268,7 +272,7 @@ const PropertyVariantDetailPage = () => {
                                                                     '-',
                                                             ),
                                                             objectTabContent(
-                                                                'Property Type',
+                                                                <LabelFromGuesty label="Property Type" />,
                                                                 __detail?.type
                                                                     ?.name ||
                                                                     '-',
@@ -285,12 +289,12 @@ const PropertyVariantDetailPage = () => {
                                                                 guestyId || '-',
                                                             ),
                                                             objectTabContent(
-                                                                'Property Size',
+                                                                <LabelFromGuesty label="Property Size" />,
                                                                 __detail?.propertySize ||
                                                                     '-',
                                                             ),
                                                             objectTabContent(
-                                                                'Occupancy',
+                                                                <LabelFromGuesty label="Occupancy" />,
                                                                 __detail?.occupancy ||
                                                                     '-',
                                                             ),
@@ -302,7 +306,7 @@ const PropertyVariantDetailPage = () => {
                                                                     '-',
                                                             ),
                                                             objectTabContent(
-                                                                'Room Type',
+                                                                <LabelFromGuesty label="Room Type" />,
                                                                 __detail
                                                                     ?.roomType
                                                                     ?.name ||
@@ -316,12 +320,12 @@ const PropertyVariantDetailPage = () => {
                                                                     '-',
                                                             ),
                                                             objectTabContent(
-                                                                'Currency',
+                                                                <LabelFromGuesty label="Currency" />,
                                                                 __detail?.currency ||
                                                                     '-',
                                                             ),
                                                             objectTabContent(
-                                                                'Tags',
+                                                                <LabelFromGuesty label="Tags" />,
                                                                 __detail?.tags &&
                                                                     __detail
                                                                         ?.tags
@@ -351,7 +355,7 @@ const PropertyVariantDetailPage = () => {
                                                                 ),
                                                             ),
                                                             objectTabContent(
-                                                                'Amenities',
+                                                                <LabelFromGuesty label="Amenities" />,
                                                                 __detail?.amenities &&
                                                                     __detail
                                                                         ?.amenities
@@ -392,23 +396,35 @@ const PropertyVariantDetailPage = () => {
                                                                                 dataBadge,
                                                                                 index,
                                                                             ) => (
-                                                                                <BadgeStatusGeneral
+                                                                                <span
+                                                                                    className="hstack gap-1"
                                                                                     key={
                                                                                         index
-                                                                                    }
-                                                                                    value={
-                                                                                        (dataBadge?.name ??
+                                                                                    }>
+                                                                                    <BadgeStatusGeneral
+                                                                                        value={
+                                                                                            (dataBadge?.name ??
+                                                                                                dataBadge
+                                                                                                    ?.feature
+                                                                                                    ?.name) +
+                                                                                            (dataBadge?.value
+                                                                                                ? ': ' +
+                                                                                                  dataBadge.value
+                                                                                                : '')
+                                                                                        }
+                                                                                        className="text-bg-tint-500"
+                                                                                        inTable
+                                                                                    />
+
+                                                                                    {isFeatureFromGuesty(
+                                                                                        dataBadge?.name ??
                                                                                             dataBadge
                                                                                                 ?.feature
-                                                                                                ?.name) +
-                                                                                        (dataBadge?.value
-                                                                                            ? ': ' +
-                                                                                              dataBadge.value
-                                                                                            : '')
-                                                                                    }
-                                                                                    className="text-bg-tint-500"
-                                                                                    inTable
-                                                                                />
+                                                                                                ?.name,
+                                                                                    ) ? (
+                                                                                        <BadgeFromGuesty />
+                                                                                    ) : null}
+                                                                                </span>
                                                                             ),
                                                                         )}
                                                                     </div>
@@ -476,12 +492,24 @@ const PropertyVariantDetailPage = () => {
                                                                             }
                                                                             list={[
                                                                                 objectTabContent(
-                                                                                    'Address',
+                                                                                    <LabelFromGuesty
+                                                                                        label="Address"
+                                                                                        isShow={
+                                                                                            index ===
+                                                                                            0
+                                                                                        }
+                                                                                    />,
                                                                                     vm?.address ||
                                                                                         '-',
                                                                                 ),
                                                                                 objectTabContent(
-                                                                                    'Building Name',
+                                                                                    <LabelFromGuesty
+                                                                                        label="Building Name"
+                                                                                        isShow={
+                                                                                            index ===
+                                                                                            0
+                                                                                        }
+                                                                                    />,
                                                                                     vm?.buildingName ||
                                                                                         '-',
                                                                                 ),
@@ -493,14 +521,26 @@ const PropertyVariantDetailPage = () => {
                                                                                         '-',
                                                                                 ),
                                                                                 objectTabContent(
-                                                                                    'Area',
+                                                                                    <LabelFromGuesty
+                                                                                        label="Area"
+                                                                                        isShow={
+                                                                                            index ===
+                                                                                            0
+                                                                                        }
+                                                                                    />,
                                                                                     vm
                                                                                         ?.area
                                                                                         ?.name ||
                                                                                         '-',
                                                                                 ),
                                                                                 objectTabContent(
-                                                                                    'Longitude & Latitude',
+                                                                                    <LabelFromGuesty
+                                                                                        label="Longitude & Latitude"
+                                                                                        isShow={
+                                                                                            index ===
+                                                                                            0
+                                                                                        }
+                                                                                    />,
                                                                                     <>
                                                                                         {vm.longitude ||
                                                                                             '-'}{' '}
@@ -510,7 +550,13 @@ const PropertyVariantDetailPage = () => {
                                                                                     </>,
                                                                                 ),
                                                                                 objectTabContent(
-                                                                                    'Zip Code',
+                                                                                    <LabelFromGuesty
+                                                                                        label="Zip Code"
+                                                                                        isShow={
+                                                                                            index ===
+                                                                                            0
+                                                                                        }
+                                                                                    />,
                                                                                     vm?.zipCode ||
                                                                                         '-',
                                                                                 ),
@@ -641,12 +687,12 @@ const PropertyVariantDetailPage = () => {
                                                     <HorizontalLoopDataLogic
                                                         list={[
                                                             objectTabContent(
-                                                                'Advance Notice Value',
+                                                                <LabelFromGuesty label="Advance Notice Value" />,
                                                                 availability?.advanceNoticeValue ||
                                                                     '-',
                                                             ),
                                                             objectTabContent(
-                                                                'Advance Notice Unit',
+                                                                <LabelFromGuesty label="Advance Notice Unit" />,
                                                                 availability
                                                                     ?.advanceNoticeUnit
                                                                     ?.name ||
@@ -663,19 +709,19 @@ const PropertyVariantDetailPage = () => {
                                                                     '-',
                                                             ),
                                                             objectTabContent(
-                                                                'Default Availability',
+                                                                <LabelFromGuesty label="Default Availability" />,
                                                                 availability
                                                                     ?.defaultAvailability
                                                                     ?.name ||
                                                                     '-',
                                                             ),
                                                             objectTabContent(
-                                                                'Max Length Of Stay',
+                                                                <LabelFromGuesty label="Max Length Of Stay" />,
                                                                 availability?.maxLengthOfStay ||
                                                                     '-',
                                                             ),
                                                             objectTabContent(
-                                                                'Min Length Of Stay',
+                                                                <LabelFromGuesty label="Min Length Of Stay" />,
                                                                 availability?.minLengthOfStay ||
                                                                     '-',
                                                             ),
@@ -702,37 +748,37 @@ const PropertyVariantDetailPage = () => {
                                                                     '-',
                                                             ),
                                                             objectTabContent(
-                                                                'Host Name',
+                                                                <LabelFromGuesty label="Host Name" />,
                                                                 guestInfo?.hostName ||
                                                                     '-',
                                                             ),
                                                             objectTabContent(
-                                                                'House Manual',
+                                                                <LabelFromGuesty label="House Manual" />,
                                                                 guestInfo?.houseManual ||
                                                                     '-',
                                                             ),
                                                             objectTabContent(
-                                                                'Interaction With Guests',
+                                                                <LabelFromGuesty label="Interaction With Guests" />,
                                                                 guestInfo?.interactionWithGuests ||
                                                                     '-',
                                                             ),
                                                             objectTabContent(
-                                                                'Parking Instructions',
+                                                                <LabelFromGuesty label="Parking Instructions" />,
                                                                 guestInfo?.parkingInstructions ||
                                                                     '-',
                                                             ),
                                                             objectTabContent(
-                                                                'Trash Instructions',
+                                                                <LabelFromGuesty label="Trash Instructions" />,
                                                                 guestInfo?.trashInstructions ||
                                                                     '-',
                                                             ),
                                                             objectTabContent(
-                                                                'Wifi Name',
+                                                                <LabelFromGuesty label="Wifi Name" />,
                                                                 guestInfo?.wifiName ||
                                                                     '-',
                                                             ),
                                                             objectTabContent(
-                                                                'Wifi Password',
+                                                                <LabelFromGuesty label="Wifi Password" />,
                                                                 guestInfo?.wifiPassword ||
                                                                     '-',
                                                             ),
@@ -750,7 +796,7 @@ const PropertyVariantDetailPage = () => {
                                                                     <HorizontalLoopDataLogic
                                                                         list={[
                                                                             objectTabContent(
-                                                                                'Title',
+                                                                                <LabelFromGuesty label="Title" />,
                                                                                 vm?.title ||
                                                                                     '-',
                                                                             ),
@@ -765,27 +811,27 @@ const PropertyVariantDetailPage = () => {
                                                                                     '-',
                                                                             ),
                                                                             objectTabContent(
-                                                                                'Getting Around',
+                                                                                <LabelFromGuesty label="Getting Around" />,
                                                                                 vm?.gettingAround ||
                                                                                     '-',
                                                                             ),
                                                                             objectTabContent(
-                                                                                'Guest Access',
+                                                                                <LabelFromGuesty label="Guest Access" />,
                                                                                 vm?.guestAccess ||
                                                                                     '-',
                                                                             ),
                                                                             objectTabContent(
-                                                                                'The Neighborhood',
+                                                                                <LabelFromGuesty label="The Neighborhood" />,
                                                                                 vm?.theNeighborhood ||
                                                                                     '-',
                                                                             ),
                                                                             objectTabContent(
-                                                                                'The Space',
+                                                                                <LabelFromGuesty label="The Space" />,
                                                                                 vm?.theSpace ||
                                                                                     '-',
                                                                             ),
                                                                             objectTabContent(
-                                                                                'Other Things To Note',
+                                                                                <LabelFromGuesty label="Other Things To Note" />,
                                                                                 vm?.otherThingsToNote ? (
                                                                                     <PreElement
                                                                                         children={
@@ -797,7 +843,7 @@ const PropertyVariantDetailPage = () => {
                                                                                 ),
                                                                             ),
                                                                             objectTabContent(
-                                                                                'Summary',
+                                                                                <LabelFromGuesty label="Summary" />,
                                                                                 vm?.summary ? (
                                                                                     <RenderHtml
                                                                                         html={
@@ -837,14 +883,14 @@ const PropertyVariantDetailPage = () => {
                                                                     '-',
                                                             ),
                                                             objectTabContent(
-                                                                'Cleaning Fee',
+                                                                <LabelFromGuesty label="Cleaning Fee" />,
                                                                 _handleFormatPrice(
                                                                     pricing?.cleaningFee ||
                                                                         '-',
                                                                 ),
                                                             ),
                                                             objectTabContent(
-                                                                'Extra Person Fee',
+                                                                <LabelFromGuesty label="Extra Person Fee" />,
                                                                 pricing?.extraPersonFee ||
                                                                     '-',
                                                             ),
@@ -854,7 +900,7 @@ const PropertyVariantDetailPage = () => {
                                                                     '-',
                                                             ),
                                                             objectTabContent(
-                                                                'Monthly Discount',
+                                                                <LabelFromGuesty label="Monthly Discount" />,
                                                                 _handleFormatPrice(
                                                                     pricing?.monthlyDiscount ||
                                                                         '-',
@@ -866,27 +912,27 @@ const PropertyVariantDetailPage = () => {
                                                                     '-',
                                                             ),
                                                             objectTabContent(
-                                                                'Security Deposit Fee',
+                                                                <LabelFromGuesty label="Security Deposit Fee" />,
                                                                 _handleFormatPrice(
                                                                     pricing?.securityDepositFee ||
                                                                         '-',
                                                                 ),
                                                             ),
                                                             objectTabContent(
-                                                                'Weekday Base Price',
+                                                                <LabelFromGuesty label="Weekday Base Price" />,
                                                                 _handleFormatPrice(
                                                                     pricing?.weekdayBasePrice,
                                                                 ),
                                                             ),
                                                             objectTabContent(
-                                                                'Weekend Base Price',
+                                                                <LabelFromGuesty label="Weekend Base Price" />,
                                                                 _handleFormatPrice(
                                                                     pricing?.weekendBasePrice ||
                                                                         '-',
                                                                 ),
                                                             ),
                                                             objectTabContent(
-                                                                'Weekly Discount',
+                                                                <LabelFromGuesty label="Weekly Discount" />,
                                                                 _handleFormatPrice(
                                                                     pricing?.weeklyDiscount ||
                                                                         '-',
