@@ -92,7 +92,7 @@ export interface FormInputTimePickerProps extends InputHTMLAttributes<HTMLInputE
 export interface FormInputProps extends InputHTMLAttributes<HTMLInputElement> {
     id?: string
     name: string
-    label?: string
+    label?: string | ReactNode
     required?: boolean
     className?: string
     classNameInput?: string
@@ -124,7 +124,7 @@ export interface FormInputCurrencyProps extends FormInputProps {
 export interface FormInputPasswordProps extends InputHTMLAttributes<HTMLInputElement> {
     id?: string
     name?: string
-    label?: string
+    label?: string | ReactNode
     required?: boolean
     readOnly?: boolean
     className?: string
@@ -203,7 +203,7 @@ export interface FormSelectOptionProps extends InputHTMLAttributes<HTMLSelectEle
     name: string
     value?: any
     id?: string
-    label?: string
+    label?: string | ReactNode
     className?: string
     classNameSelect?: string
     disabled?: boolean
@@ -228,7 +228,7 @@ export interface FormTextAreaProps {
     id?: string
     name: string
     className?: string
-    label?: string
+    label?: string | ReactNode
     required?: boolean
     disabled?: boolean
     classNameInput?: string
@@ -311,7 +311,7 @@ export interface FileType extends Blob {
 
 // Form Label
 export interface LabelProps {
-    label?: string
+    label?: string | ReactNode
     dataId?: string
     required?: boolean
 }
