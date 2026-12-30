@@ -358,14 +358,12 @@ const TabTLTTestimonial = () => {
                             <FormInput
                                 label="Position"
                                 name="position"
-                                required
                                 placeholder="e.g Marketing"
                             />
 
                             <FormInput
                                 label="Company"
                                 name="company"
-                                required
                                 placeholder="e.g XYW Ltd"
                             />
 
