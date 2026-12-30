@@ -11,6 +11,7 @@ import SectionPreviewSEOInformation from '@/common/misc/SectionPreviewSEOInforma
 import Card from '@/component/card/Card.tsx'
 import CardNavTab from '@/component/card/CardNavTab.tsx'
 import { BadgeStatusGeneral } from '@/component/general/Badge.tsx'
+import LocationPicker from '@/component/form/LocationPickert.tsx'
 import { BtnPrimary } from '@/component/general/Button.tsx'
 import NavBreadcrumb from '@/component/general/NavBreadcrumb.tsx'
 import PageTitle from '@/component/general/PageTitle.tsx'
@@ -515,6 +516,23 @@ const PropertyVariantDetailPage = () => {
                                                                                 ),
                                                                             ]}
                                                                         />
+
+                                                                        {/* Map preview, same map as the address form */}
+                                                                        {vm?.latitude &&
+                                                                        vm?.longitude ? (
+                                                                            <LocationPicker
+                                                                                className="mt-3"
+                                                                                height={
+                                                                                    250
+                                                                                }
+                                                                                latitude={
+                                                                                    vm.latitude
+                                                                                }
+                                                                                longitude={
+                                                                                    vm.longitude
+                                                                                }
+                                                                            />
+                                                                        ) : null}
                                                                     </div>
                                                                 )
                                                             },
@@ -781,7 +799,11 @@ const PropertyVariantDetailPage = () => {
                                                                             objectTabContent(
                                                                                 'Summary',
                                                                                 vm?.summary ? (
-                                                                                    <RenderHtml html={vm.summary} />
+                                                                                    <RenderHtml
+                                                                                        html={
+                                                                                            vm.summary
+                                                                                        }
+                                                                                    />
                                                                                 ) : (
                                                                                     '-'
                                                                                 ),
