@@ -1,3 +1,4 @@
+import { ReactNode } from 'react'
 import { BaseSelectOptionWithHookProps } from '@/common/dataForm/type/dataForm.type.ts'
 
 export interface SelectOptionGeneralProps extends BaseSelectOptionWithHookProps {
@@ -9,7 +10,7 @@ export interface SelectOptionGeneralProps extends BaseSelectOptionWithHookProps 
 
 export interface SelectBaseOptionProps {
     name?: string
-    label?: string
+    label?: string | ReactNode
     isRequired?: boolean
     selectEmpty?: string
     [key: string]: any
