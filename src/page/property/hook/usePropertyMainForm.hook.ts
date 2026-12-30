@@ -317,14 +317,20 @@ const usePropertyMainForm = ({ isEdit = false }: { isEdit?: boolean }) => {
         //     return
         // }
 
+        // experienceIds: ids of the experiences chosen in the "Experiences" card
+        const dataRequest = {
+            ...formRequest,
+            experienceIds: pickIds((formRequest as any).experiences),
+        }
+
         return __handleSubmit({
             apiCall: () =>
                 isEdit
                     ? apiProperty.updateWithData(id, {
-                          ...formRequest,
+                          ...dataRequest,
                           ..._handleDeleteParams(),
                       })
-                    : apiProperty.addWithData(formRequest),
+                    : apiProperty.addWithData(dataRequest),
             setIsLoading,
             isDirectToDetail: true,
         })
