@@ -20,7 +20,8 @@ const pinIcon = L.icon({
 type Props = {
     lat: number | null
     lng: number | null
-    onPick: (lat: number, lng: number) => void
+    /** Without onPick the map is a read-only preview */
+    onPick?: (lat: number, lng: number) => void
     center: [number, number]
     zoom: number
     height: number
@@ -49,6 +50,26 @@ function Recenter({ lat, lng }: { lat: number; lng: number }) {
     return null
 }
 
+// Recalculate the map size when its container is resized or becomes visible
+// (e.g. the map sits inside a tab that was hidden on first render)
+function AutoResize() {
+    const map = useMap()
+
+    useEffect(() => {
+        const container = map.getContainer()
+
+        if (typeof ResizeObserver === 'undefined') return
+
+        const observer = new ResizeObserver(() => map.invalidateSize())
+
+        observer.observe(container)
+
+        return () => observer.disconnect()
+    }, [map])
+
+    return null
+}
+
 export default function LocationPickerMap({ lat, lng, onPick, center, zoom, height }: Props) {
     const hasPin = typeof lat === 'number' && typeof lng === 'number'
 
@@ -56,14 +77,16 @@ export default function LocationPickerMap({ lat, lng, onPick, center, zoom, heig
         <MapContainer
             center={hasPin ? [lat, lng] : center}
             zoom={zoom}
-            scrollWheelZoom
+            scrollWheelZoom={!!onPick}
             style={{ height, width: '100%' }}>
             <TileLayer
                 attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             />
 
-            <ClickHandler onPick={onPick} />
+            <AutoResize />
+
+            {onPick && <ClickHandler onPick={onPick} />}
 
             {hasPin && (
                 <>
