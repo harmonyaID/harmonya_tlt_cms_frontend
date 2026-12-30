@@ -414,14 +414,12 @@ const TabTLTReview = () => {
                             <FormInput
                                 label="Position"
                                 name="position"
-                                required
                                 placeholder="e.g Marketing"
                             />
 
                             <FormInput
                                 label="Company"
                                 name="company"
-                                required
                                 placeholder="e.g XYW Ltd"
                             />
 
@@ -486,7 +484,6 @@ const TabTLTReview = () => {
                                 }}>
                                 <FormUploadFileWithActionPreviewLogic
                                     label="New Photos"
-                                    required
                                     isUseInputDesc={false}
                                     isUseDefaultLabel={false}
                                     formName="photos"
