@@ -5,6 +5,7 @@ import TopBlogViewsCard from '@/page/analytics/component/TopBlogViewsCard.tsx'
 import TopPropertyViewsCard from '@/page/analytics/component/TopPropertyViewsCard.tsx'
 import TopBoatInquiriesCard from '@/page/analytics/component/TopBoatInquiriesCard.tsx'
 import PropertyRatedCard from '@/page/analytics/component/PropertyRatedCard.tsx'
+import TopByCountryCard from '@/page/analytics/component/TopByCountryCard.tsx'
 
 const AnalyticsPage = () => {
     const { __detail, __isLoading } = useDataDetailHook({
@@ -40,6 +41,9 @@ const AnalyticsPage = () => {
                         properties={analytics.highestRatedProperties}
                         title="Highest Review Property "
                     />
+                </div>
+                <div className="col-12 col-md-4">
+                    <TopByCountryCard countries={analytics.topCountries} />
                 </div>
             </div>
             {/*<div className="mt-4">*/}
