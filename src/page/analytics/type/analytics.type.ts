@@ -24,10 +24,17 @@ export type RatedProperties = {
     totalReviews: number
 }
 
+export type TopByCountry = {
+    country: string
+    countryCode: string
+    totalVisitors: number
+}
+
 export type Analytics = {
     highestRatedProperties: RatedProperties[]
     lowestRatedProperties: RatedProperties[]
     topBlogViews: TopBlogViews[]
     topBoatInquiries: TopBoatInquiries[]
     topPropertyViews: TopPropertyViews[]
+    topCountries: TopByCountry[]
 }
